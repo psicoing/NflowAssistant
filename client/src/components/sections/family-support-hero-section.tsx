@@ -198,47 +198,54 @@ export default function FamilySupportHeroSection() {
               </div>
             </div>
 
-            {/* Botones de acceso rápido */}
-            <div className="flex flex-wrap justify-center items-center gap-3 mt-6">
+            {/* Quick access */}
+            <nav aria-label="Accesos rápidos" className="mt-7 overflow-hidden rounded-[1.75rem] border border-[#c9ded6] bg-[#f4f8f5] p-4 shadow-[0_18px_45px_rgba(24,68,61,0.08)] sm:p-5">
+              <div className="mb-3 flex items-center justify-between px-1">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#47786c]">Explora NUXA</p>
+                <span className="hidden text-xs text-[#78938a] sm:inline">Información y recursos</span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <Link 
                 href="/novedades"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="group flex min-h-[68px] items-center gap-3 rounded-2xl border border-[#d9e8e2] bg-white px-3.5 py-3 text-left text-[#214f48] shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#8db7a8] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#548b7b] focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <Sparkles className="w-5 h-5" />
-                <span>Novedades</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6f1ec] text-[#3d7969]"><Sparkles className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Novedades</span><span className="mt-0.5 block text-[11px] text-[#718b82]">Lo nuevo en NUXA</span></span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#79a293] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </Link>
 
               <Link 
                 href="/recursos-gratuitos"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="group flex min-h-[68px] items-center gap-3 rounded-2xl border border-[#d9e8e2] bg-white px-3.5 py-3 text-left text-[#214f48] shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#8db7a8] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#548b7b] focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <BookOpen className="w-5 h-5" />
-                <span>Recursos Gratuitos</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf0dc] text-[#6f8051]"><BookOpen className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Recursos Gratuitos</span><span className="mt-0.5 block text-[11px] text-[#718b82]">Guías para acompañarte</span></span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#79a293] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </Link>
 
               <a 
                 href="#technical-strengths"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="group flex min-h-[68px] items-center gap-3 rounded-2xl border border-[#d9e8e2] bg-white px-3.5 py-3 text-left text-[#214f48] shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#8db7a8] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#548b7b] focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
                 onClick={(e) => {
                   e.preventDefault();
                   document.getElementById('technical-strengths')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <Cpu className="w-5 h-5" />
-                <span>Cómo funciona</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f8ebd9] text-[#a76d31]"><Cpu className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Cómo funciona</span><span className="mt-0.5 block text-[11px] text-[#718b82]">Conoce el enfoque</span></span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#79a293] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </a>
               
               <button 
                 onClick={() => setIsLegalNoticeOpen(true)}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="group flex min-h-[68px] w-full items-center gap-3 rounded-2xl border border-[#d9e8e2] bg-white px-3.5 py-3 text-left text-[#214f48] shadow-sm transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-[#8db7a8] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#548b7b] focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Aviso Legal Usuarios</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f7e9df] text-[#a76746]"><AlertTriangle className="h-5 w-5" /></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Aviso Legal Usuarios</span><span className="mt-0.5 block text-[11px] text-[#718b82]">Información importante</span></span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#79a293] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
               </button>
-            </div>
+              </div>
+            </nav>
 
             </div>
 

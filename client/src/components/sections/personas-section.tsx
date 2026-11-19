@@ -1,47 +1,28 @@
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { Star } from "lucide-react";
-import adolescentesImage from "@assets/nuxa-personas-adolescentes.webp";
-import padresImage from "@assets/nuxa-personas-padres.webp";
-import empresasImage from "@assets/nuxa-personas-empresas.webp";
-import laboralImage from "@assets/nuxa-personas-laboral.webp";
+import PersonaIllustration from "./persona-illustration";
 
 const personas = [
   {
     id: "adolescentes",
     title: "Adolescentes", 
     description: "Apoyo para gestionar emociones, estrés escolar y relaciones sociales",
-    bgColor: "bg-gradient-to-br from-orange-500 to-orange-600",
-    appName: "NUXA",
-    subtitle: "Salud Mental",
-    image: adolescentesImage
   },
   {
     id: "padres",
     title: "Padres y Madres",
     description: "Orientación para comprender y apoyar el desarrollo emocional de tus hijos",
-    bgColor: "bg-gradient-to-br from-orange-500 to-orange-600", 
-    appName: "NUXA",
-    subtitle: "Salud Mental Familiar",
-    image: padresImage
   },
   {
     id: "empresas",
     title: "Empresas",
     description: "Servicio de desarrollo personalizado de apps con IA para la transformación digital de tu empresa",
-    bgColor: "bg-gradient-to-br from-yellow-500 to-yellow-600",
-    appName: "JOBDA",
-    subtitle: "SELECCIÓN DE PERSONAL",
-    image: empresasImage
   },
   {
     id: "laboral",
     title: "Salud Laboral", 
     description: "Soporte para el manejo del estrés, ansiedad y desafíos en el entorno profesional",
-    bgColor: "bg-gradient-to-br from-orange-500 to-orange-600",
-    appName: "NUXA", 
-    subtitle: "SALUD MENTAL LABORAL",
-    image: laboralImage
   }
 ];
 
@@ -65,15 +46,13 @@ export default function PersonasSection() {
             return (
               <div 
                 key={persona.id}
-                className="group cursor-pointer"
+                className="group"
               >
                 {/* Illustrated NUXA package */}
-                <div className="relative mb-5 overflow-hidden rounded-[1.25rem] border border-[#6d9d8c]/35 bg-[#20494a]">
-                  <img
-                    src={persona.image}
-                    alt={`NUXA: ${persona.title}. ${persona.subtitle}`}
-                    className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
-                    loading="lazy"
+                <div className="relative mb-5 overflow-hidden rounded-[1.25rem] border border-[#6d9d8c]/35 bg-[#20494a] shadow-[0_12px_28px_rgba(10,38,36,0.18)] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none">
+                  <PersonaIllustration
+                    persona={persona.id as "adolescentes" | "padres" | "empresas" | "laboral"}
+                    label={`${persona.title}: ilustración de bienestar emocional`}
                   />
                 </div>
 
