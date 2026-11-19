@@ -44,6 +44,7 @@ import InsNeuronmegSection from "@/components/sections/ins-neuronmeg-section";
 import NuxaBrandEvolutionSection from "@/components/sections/nuxa-brand-evolution-section";
 import NuxaPhonesShowcaseSection from "@/components/sections/nuxa-phones-showcase-section";
 import HomepageProfessionalDialog from "@/components/sections/homepage-professional-dialog";
+import EmergencyAccessSection from "@/components/sections/emergency-access-section";
 import { 
   NuxaRobotForestSection,
   NuxaRobotZenSection,
@@ -451,6 +452,8 @@ export default function Home() {
         <NuxaRobotForestSection />
 
         <HomepageConversionBlock />
+
+        <EmergencyAccessSection />
 
         <AudienceSection />
 
