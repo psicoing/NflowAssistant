@@ -4,22 +4,22 @@ import { useLanguageContext } from "@/components/LanguageProvider";
 
 const emergencyCopy = {
   es: {
-    label: "Ayuda urgente · Internacional",
-    title: "Teléfonos de ayuda en el mundo",
+    label: "Líneas de ayuda",
+    title: "Teléfonos de asistencia",
     action: "Consultar por país",
-    note: "Líneas de urgencias y apoyo emocional por país, con acceso a directorios internacionales.",
+    note: "Asistencia por país y directorios internacionales.",
   },
   en: {
-    label: "Urgent help · International",
-    title: "Helplines around the world",
+    label: "Helplines",
+    title: "Support numbers",
     action: "Find by country",
-    note: "Emergency and emotional support lines by country, with access to international directories.",
+    note: "Support by country and international directories.",
   },
   fr: {
-    label: "Aide urgente · International",
-    title: "Lignes d’aide dans le monde",
+    label: "Lignes d’aide",
+    title: "Numéros d’assistance",
     action: "Consulter par pays",
-    note: "Numéros d’urgence et de soutien émotionnel par pays, avec accès à des annuaires internationaux.",
+    note: "Assistance par pays et annuaires internationaux.",
   },
 } as const;
 
