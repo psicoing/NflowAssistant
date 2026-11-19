@@ -27,42 +27,36 @@ export default function Footer() {
               <a href="/fr/" className="hover:underline">France · FR</a>
               <a href="/es/editorial-policy" className="hover:underline">Política editorial</a>
             </nav>
-            <div className="flex space-x-3">
-              <a 
-                href="https://www.linkedin.com/in/empordajobs/"
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://insneuronmeg.xyz"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-teal-500 transition-colors"
-                aria-label="LinkedIn"
+                className="inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-teal-700/60 bg-teal-950/50 px-3 text-xs font-semibold text-teal-100 transition-colors hover:border-teal-400 hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"
+                aria-label="INS NEURONMEG (abre en una pestaña nueva)"
+                title="INS NEURONMEG"
               >
-                <Linkedin className="w-4 h-4 text-gray-400 hover:text-white" />
+                INS
               </a>
               <a 
                 href="https://jobda.org/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-teal-500 transition-colors"
-                aria-label="Jobda"
+                className="inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-teal-700/60 bg-teal-950/50 px-3 text-xs font-semibold text-teal-100 transition-colors hover:border-teal-400 hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"
+                aria-label="JOBDA (abre en una pestaña nueva)"
+                title="JOBDA"
               >
-                <span className="text-gray-400 hover:text-white text-xs font-semibold">JB</span>
+                JB
               </a>
               <a 
-                href="https://appia.jobda.es/"
+                href="https://www.linkedin.com/in/empordajobs/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-teal-500 transition-colors"
-                aria-label="Appia"
+                className="inline-flex h-11 min-w-11 items-center justify-center rounded-xl border border-teal-700/60 bg-teal-950/50 px-3 text-xs font-semibold text-teal-100 transition-colors hover:border-teal-400 hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"
+                aria-label="LinkedIn (abre en una pestaña nueva)"
+                title="LinkedIn"
               >
-                <span className="text-gray-400 hover:text-white text-xs font-semibold">AP</span>
-              </a>
-              <a 
-                href="https://neuronmeg.net/"
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-teal-500 transition-colors"
-                aria-label="Neuronmeg"
-              >
-                <span className="text-gray-400 hover:text-white text-xs font-semibold">IN</span>
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
