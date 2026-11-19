@@ -66,7 +66,7 @@ export default function PreciosSection() {
                   </li>
                   <li className="flex items-center gap-2 text-sm text-gray-700">
                     <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
-                    Soporte por email
+                    Asistencia automatizada con el robot NUXA
                   </li>
                 </ul>
                 <Button 

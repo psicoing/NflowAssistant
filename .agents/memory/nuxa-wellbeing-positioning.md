@@ -6,6 +6,15 @@ description: Commercial and conversational positioning; presentation modes must 
 Keep NUXA’s conversational identity as an AI emotional wellbeing assistant, not
 a licensed psychologist or replacement for clinical treatment.
 
+NUXA's assistance is fully automated through its robot; the €2.99 plan must not
+promise follow-up or support by email.
+
+**Why:** The user clarified that email follow-up in the pricing description was
+incorrect and that NUXA is assisted by its robot.
+
+**How to apply:** Describe the automated assistance accurately in plan copy.
+Do not confuse transactional emails with a promised email support service.
+
 The user wants the homepage to highlight NUXA's noteworthy technical capabilities,
 not people's opinions or testimonials.
 
