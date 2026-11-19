@@ -1,25 +1,25 @@
-import { Phone } from "lucide-react";
+import { Globe, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguageContext } from "@/components/LanguageProvider";
 
 const emergencyCopy = {
   es: {
-    label: "Ayuda urgente",
-    title: "Teléfonos de emergencia",
-    action: "Ver teléfonos",
-    note: "Acceso a líneas de ayuda de tu país",
+    label: "Ayuda urgente · Internacional",
+    title: "Teléfonos de ayuda en el mundo",
+    action: "Consultar por país",
+    note: "Líneas de urgencias y apoyo emocional por país, con acceso a directorios internacionales.",
   },
   en: {
-    label: "Urgent help",
-    title: "Emergency helplines",
-    action: "View helplines",
-    note: "Find support lines in your country",
+    label: "Urgent help · International",
+    title: "Helplines around the world",
+    action: "Find by country",
+    note: "Emergency and emotional support lines by country, with access to international directories.",
   },
   fr: {
-    label: "Aide urgente",
-    title: "Numéros d’urgence",
-    action: "Voir les numéros",
-    note: "Accédez aux lignes d’aide de votre pays",
+    label: "Aide urgente · International",
+    title: "Lignes d’aide dans le monde",
+    action: "Consulter par pays",
+    note: "Numéros d’urgence et de soutien émotionnel par pays, avec accès à des annuaires internationaux.",
   },
 } as const;
 
@@ -45,7 +45,8 @@ export default function EmergencyAccessSection() {
             <Phone className="h-5 w-5" strokeWidth={2} />
           </span>
           <div className="min-w-0">
-            <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#a5362d]">
+            <p className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#a5362d]">
+              <Globe aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               {content.label}
             </p>
             <h2 id="emergency-access-title" className="mt-0.5 text-base font-semibold leading-tight tracking-[-0.02em] sm:text-lg">
