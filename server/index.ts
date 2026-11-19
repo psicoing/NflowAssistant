@@ -1167,7 +1167,7 @@ app.use((req, res, next) => {
   const originalResJson = res.json;
   res.json = function (bodyJson, ...args) {
     // Stripe contact responses contain personal addresses, not log data.
-    if (!path.startsWith("/api/admin/stripe-contacts") && !path.startsWith("/api/auth/google")) capturedJsonResponse = bodyJson;
+    if (!path.startsWith("/api/admin/stripe-contacts") && !path.startsWith("/api/admin/investors") && !path.startsWith("/api/auth/google")) capturedJsonResponse = bodyJson;
     return originalResJson.apply(res, [bodyJson, ...args]);
   };
 

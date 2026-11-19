@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import StripeContactsPanel from "@/components/admin/StripeContactsPanel";
+import InvestorsPanel from "@/components/admin/InvestorsPanel";
 import AdminUserMetricsPanel from "@/components/admin/AdminUserMetricsPanel";
 import type { AdminUserMetrics } from "../../../shared/admin-user-metrics";
 import { parseEmpresaCsv, empresaImportSummary, type EmpresaCsvPreview } from "../../../shared/empresa-csv";
@@ -1114,6 +1115,7 @@ export default function AdminDashboard() {
               <TabsTrigger value="empresas" className="data-[state=active]:bg-orange-600 shrink-0 text-xs sm:text-sm px-3" onClick={() => { fetchEmpresas(); checkResendDomain(); fetchEmpresaCampaignHistory(); }}>🏢 Empresas</TabsTrigger>
               <TabsTrigger value="stripe" className="data-[state=active]:bg-orange-600 shrink-0 text-xs sm:text-sm px-3">Stripe</TabsTrigger>
               <TabsTrigger value="probadores" className="data-[state=active]:bg-orange-600 shrink-0 text-xs sm:text-sm px-3">Probadores</TabsTrigger>
+              <TabsTrigger value="inversores" className="data-[state=active]:bg-orange-600 shrink-0 text-xs sm:text-sm px-3">Inversores</TabsTrigger>
               <TabsTrigger value="voz" className="data-[state=active]:bg-orange-600 shrink-0 text-xs sm:text-sm px-3">📞 Demo Voz IA</TabsTrigger>
             </TabsList>
           </div>
@@ -3789,6 +3791,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="probadores">
             <StripeContactsPanel key="commercial-probadores" audience="probadores" />
+          </TabsContent>
+
+          <TabsContent value="inversores">
+            <InvestorsPanel />
           </TabsContent>
 
           {/* ── DEMO DE LLAMADA CON IA POR VOZ ── */}
