@@ -6,6 +6,17 @@ description: Commercial and conversational positioning; presentation modes must 
 Keep NUXA’s conversational identity as an AI emotional wellbeing assistant, not
 a licensed psychologist or replacement for clinical treatment.
 
+The international helplines banner must show Spanish, English and French
+simultaneously, using its width, rather than switching its message by language.
+Keep the wording brief: “Líneas de ayuda” and “Teléfonos de asistencia” with
+their translations.
+
+**Why:** The user clarified that “in three languages” meant visible together,
+not only a translation selected by the language switcher.
+
+**How to apply:** Preserve simultaneous multilingual visibility on desktop and
+mobile when revising this banner; keep the existing helplines access.
+
 NUXA's assistance is fully automated through its robot; the €2.99 plan must not
 promise follow-up or support by email.
 

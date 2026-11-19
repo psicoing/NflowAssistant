@@ -1,4 +1,4 @@
-import { Globe, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguageContext } from "@/components/LanguageProvider";
 
@@ -7,19 +7,16 @@ const emergencyCopy = {
     label: "Líneas de ayuda",
     title: "Teléfonos de asistencia",
     action: "Consultar por país",
-    note: "Asistencia por país y directorios internacionales.",
   },
   en: {
     label: "Helplines",
     title: "Support numbers",
     action: "Find by country",
-    note: "Support by country and international directories.",
   },
   fr: {
     label: "Lignes d’aide",
     title: "Numéros d’assistance",
     action: "Consulter par pays",
-    note: "Assistance par pays et annuaires internationaux.",
   },
 } as const;
 
@@ -37,22 +34,27 @@ export default function EmergencyAccessSection() {
         href="/recursos?helplines=true"
         className="group mx-auto flex max-w-6xl flex-col gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9362e] focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbf4f1] sm:flex-row sm:items-center sm:justify-between sm:gap-6"
       >
-        <div className="flex min-w-0 items-center gap-3.5">
+        <h2 id="emergency-access-title" className="sr-only">
+          Líneas de ayuda · Helplines · Lignes d’aide
+        </h2>
+        <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
           <span
             aria-hidden="true"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#dca79d] bg-[#f6e6e1] text-[#a5362d]"
           >
             <Phone className="h-5 w-5" strokeWidth={2} />
           </span>
-          <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#a5362d]">
-              <Globe aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-              {content.label}
-            </p>
-            <h2 id="emergency-access-title" className="mt-0.5 text-base font-semibold leading-tight tracking-[-0.02em] sm:text-lg">
-              {content.title}
-            </h2>
-            <p className="mt-1 text-xs leading-snug text-[#78635e] sm:text-sm">{content.note}</p>
+          <div className="grid min-w-0 flex-1 grid-cols-1 divide-y divide-[#ead0cb] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {(["es", "en", "fr"] as const).map((lang) => (
+              <div key={lang} lang={lang} className="min-w-0 py-2 first:pt-0 last:pb-0 md:px-5 md:py-0 md:first:pl-0 md:last:pr-0">
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.1em] text-[#a5362d]">
+                  {emergencyCopy[lang].label}
+                </p>
+                <p className="mt-1 text-sm font-semibold leading-snug tracking-[-0.02em] lg:text-base">
+                  {emergencyCopy[lang].title}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <span
