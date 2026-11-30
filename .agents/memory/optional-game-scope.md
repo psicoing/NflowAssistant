@@ -5,11 +5,15 @@ description: Preferencias del propietario para el acceso y alcance del pequeño 
 
 El propietario eligió un puzle de recorrer casillas con una línea y obstáculos,
 antes que un jardín. Quiere un pequeño cuadrado reconocible como juego, de unos
-«2 × 2» centímetros como referencia visual, arriba en el inicio, no un banner grande.
-Al pulsarlo se abre el juego dentro de la app, accesible sin registro.
+«2 × 2» centímetros como referencia visual. Al pulsarlo se abre el juego dentro
+de la app, accesible sin registro.
 
-**Why:** Aprobó esa propuesta y precisó que el acceso debía ser una miniatura
-pequeña, no una franja grande ni el tablero completo ocupando la portada.
+El acceso debe quedar justo debajo del banner principal «Un psicólogo en tu
+bolsillo», en tres bloques afines a la app: el cuadrado del juego, por qué lo
+hemos puesto y las reglas.
+
+**Why:** El propietario aprobó el juego y después pidió expresamente esa
+ubicación y distribución, sustituyendo la miniatura aislada encima de la portada.
 
 **How to apply:** Conservar el juego opcional y separado de los requisitos de
 registro de los demás servicios. No ampliar esta aprobación a un jardín,
