@@ -191,3 +191,17 @@ mtime_ms = 1796040289451
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/c86ba8a8-0087-4503-a560-e56d2a3a9d4b/e4230341-b0ee-49a3-9560-1106a65c7d31"
 storage_version_token = "1796040341178561"
 content_type = "text/html"
+
+[[outputs]]
+id = "JEznzDliDAkPm38Ty7c4h"
+uri = "file://.local/evaluations/neuropsi-python-first-cycle.html"
+type = "html"
+title = "Primer ciclo Python de NEUROPSI: implementación y pruebas"
+description = "Funcionamiento, pruebas técnicas, fallo inicial de la revisión, caso real completado y límites pendientes."
+logical_id = "7c6bdf12-5aef-43f5-a9ac-465fc9d87ed9"
+content_hash = "sha256:779c213117e390a233d2c3a8293fbbae8207ec690492db66427d96622c532fc9"
+size = 5581
+mtime_ms = 1796056822316
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/7c6bdf12-5aef-43f5-a9ac-465fc9d87ed9/14948b92-91db-48a3-b800-cdf50f6fd2e3"
+storage_version_token = "1796056952416091"
+content_type = "text/html"

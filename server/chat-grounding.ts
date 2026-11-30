@@ -3,6 +3,7 @@ import { quoteChatRequest, type CostedChatMessage } from "./chat-cost-policy";
 import type { EvidenceSource } from "./knowledge/pilot-sources";
 import { workingMemoryInstructions } from "./chat-working-context";
 import { chatModeStyle } from "./chat-presentation";
+import type { ConversationDecision } from "./chat-conversation-decision";
 
 export const GROUNDING_REVIEW_MARKER = "NUXA_GROUNDING_REVIEW";
 export const GROUNDING_OUTPUT_TOKENS = 1600;
@@ -30,6 +31,7 @@ export interface GroundingInput {
   model: string;
   historyIncomplete?: boolean;
   memoryTurnCount?: number;
+  conversationDecision?: ConversationDecision;
 }
 
 export class ChatGroundingError extends Error {
@@ -93,10 +95,22 @@ Devuelve solo JSON: {"decision":"accept|revise","response":null,"hasRelevantClai
 export function groundingRequest(input: GroundingInput): CostedChatMessage[] {
   return [
     { role: "system", content: instructions + "\n\nCONTRATO DE PRESENTACIÓN DEL TURNO:\n" +
-      chatModeStyle(input.mode) + workingMemoryInstructions(input.memoryTurnCount ?? 0) },
+      chatModeStyle(input.mode) + workingMemoryInstructions(input.memoryTurnCount ?? 0) +
+      (input.conversationDecision ? `
+COORDINACIÓN CONVERSACIONAL:
+conversationDecision es una política Python sobre extracción NO VERIFICADA, no evidencia ni diagnóstico. Comprueba etiquetas, citas y proposalRef con las fuentes (sujeto, negación, tiempo, terceros, ambigüedad). Cita literal no equivale a respaldo semántico.
+Si se sostiene, respeta action y constraints y añade conversationDecisionCheck:"supported". Si no, ignora la parte no respaldada, reescribe sin inventar referentes/intentos/resultados y devuelve conversationDecisionCheck:"revised_to_uncertain",decision:"revise".
+La petición actual y la seguridad prevalecen. No impongas preguntas, ejercicios ni alarmas por un resultado peor. No muestres el plan.
+Informe compacto: solo el JSON solicitado y referencias mínimas suficientes.` : "") },
     { role: "user", content: JSON.stringify({
       language: input.language, mode: input.mode, contextIncomplete: !!input.historyIncomplete,
       sources: groundingSources(input), draft: input.draft,
+      ...(input.conversationDecision ? { conversationDecision: {
+        action: input.conversationDecision.action,
+        constraints: input.conversationDecision.constraints,
+        observation: input.conversationDecision.observation,
+        proposalRef: input.conversationDecision.proposalRef,
+      } } : {}),
     }) },
     // This is an internal context review, not a new oversized user message.
     // All context still counts toward the unchanged total input/cost bound.
@@ -113,12 +127,16 @@ export function validateGroundingReview(value: unknown, input: GroundingInput) {
   if (!value || typeof value !== "object") return fail();
   const review = value as Record<string, unknown>;
   if (review.decision !== "accept" && review.decision !== "revise") return fail();
+  if (input.conversationDecision &&
+      !(review.conversationDecisionCheck === "supported" ||
+        (review.conversationDecisionCheck === "revised_to_uncertain" && review.decision === "revise"))) return fail();
   if (typeof review.hasRelevantClaims !== "boolean" || !Array.isArray(review.claims) || review.claims.length > 8) return fail();
   if (review.hasRelevantClaims !== (review.claims.length > 0)) return fail();
   const response = review.decision === "accept" ? input.draft : review.response;
   if (review.decision === "accept" && review.response !== null) return fail();
   if (typeof response !== "string" || !response.trim() || Buffer.byteLength(response, "utf8") > GROUNDING_MAX_RESPONSE_BYTES) return fail();
-  if (/\[(?:U\d+|A\d+|S\d+|P0)\]/.test(response) || /"(?:claims|references|hasRelevantClaims)"\s*:/.test(response)) return fail();
+  if (/\[(?:U\d+|A\d+|S\d+|P0)\]/.test(response) ||
+      /"(?:claims|references|hasRelevantClaims|conversationObservation|conversationDecision|conversationDecisionCheck|proposalRef|reportQuote|requestQuote|correctionQuote)"\s*:/.test(response)) return fail();
   const sources = new Map(groundingSources(input).map(source => [source.id, source]));
   const categories = new Set(["reported", "hypothesis", "possibility", "unknown", "scientific", "general"]);
   for (const item of review.claims) {
@@ -171,9 +189,15 @@ export async function reviewChatGrounding(input: GroundingInput) {
 // Worst-case escaped draft within the hard review byte limit. Operational
 // charges still use the existing router/ledger and actual usage, never this quote.
 export function groundingCostBound(input: Omit<GroundingInput, "draft">) {
-  return quoteChatRequest(input.model, groundingRequest({
+  const messages = groundingRequest({
     ...input, draft: '"'.repeat(GROUNDING_MAX_RESPONSE_BYTES),
-  }), GROUNDING_OUTPUT_TOKENS);
+  });
+  // Offline evaluation may quote before generation/extraction. Reserve for the
+  // bounded plan AND its review instructions; actual router meters actual input.
+  if (!input.conversationDecision) messages.splice(1, 0, {
+    role: "system", content: " ".repeat(10240),
+  });
+  return quoteChatRequest(input.model, messages, GROUNDING_OUTPUT_TOKENS);
 }
 
 export function chatGroundingNotice(language: string) {

@@ -35,8 +35,14 @@ try {
             if(review && state.blockedReview) {
               const error=new Error("Synthetic budget limit");error.code="NUXA_CHAT_MONTHLY_BUDGET_EXCEEDED";throw error;
             }
-            return {choices:[{message:{content:review ? state.audit : JSON.stringify({
-              response:state.draft,...(state.crisisDraft?{supportType:"crisis"}:{})
+            let audit=state.audit;
+            if (review) {
+              try { audit=JSON.stringify({...JSON.parse(audit),conversationDecisionCheck:"supported"}); } catch {}
+            }
+            return {choices:[{message:{content:review ? audit : JSON.stringify({
+              response:state.draft,...(state.crisisDraft?{supportType:"crisis"}:{}),
+              conversationObservation:{outcome:"unknown",reportQuote:"",proposalQuote:"",
+                request:"unspecified",requestQuote:"",correctionQuote:"",link:"uncertain"}
             })}}]};
           }`, loader: "js",
         }));

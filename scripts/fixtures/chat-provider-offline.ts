@@ -20,10 +20,27 @@ export const offlineChatBudgetPlugin: Plugin = {
         // This does NOT prove semantic grounding of their fixture responses.
         if (request.messages[0]?.content.startsWith("NUXA_GROUNDING_REVIEW")) {
           return {choices:[{message:{content:JSON.stringify({
-            decision:"accept",response:null,hasRelevantClaims:false,claims:[]
+            decision:"accept",response:null,hasRelevantClaims:false,claims:[],
+            conversationDecisionCheck:"supported"
           })}}]};
         }
-        return createChatAiClient().chat.completions.create(request);
+        const completion = await createChatAiClient().chat.completions.create(request);
+        const message=completion.choices[0]?.message;
+        // Old structural suites do not simulate semantic extraction. Supply an
+        // explicit unknown fixture, not a claim about the mocked user's state.
+        if (message?.content) {
+          try {
+            const data=JSON.parse(message.content);
+            if (data && !Object.hasOwn(data,"conversationObservation")) {
+              data.conversationObservation={
+                outcome:"unknown",reportQuote:"",proposalQuote:"",
+                request:"unspecified",requestQuote:"",correctionQuote:"",link:"uncertain"
+              };
+              message.content=JSON.stringify(data);
+            }
+          } catch {}
+        }
+        return completion;
       }`,
       loader: "js",
       resolveDir: new URL("../../", import.meta.url).pathname,

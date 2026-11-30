@@ -58,8 +58,11 @@ try {
             return {choices:[{message:{content:JSON.stringify(review ? {
               decision:state.revise ? "revise" : "accept",
               response:state.revise ? fixture : null,
-              hasRelevantClaims:false,claims:[]
-            } : {response:fixture})}}]};
+              hasRelevantClaims:false,claims:[],conversationDecisionCheck:"supported"
+            } : {response:fixture,conversationObservation:{
+              outcome:"unknown",reportQuote:"",proposalQuote:"",
+              request:"unspecified",requestQuote:"",correctionQuote:"",link:"uncertain"
+            }})}}]};
           }`, loader: "js",
         }));
       },

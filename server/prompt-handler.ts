@@ -13,6 +13,7 @@ import { chatEvidenceInstructions, needsUrgentConversationSupport, resolveEviden
 import { scientificAnalysisInstructions, scientificEvidenceEngine } from "./knowledge/scientific-engine";
 import { compactChatPresentation } from "./chat-presentation";
 import { conversationStrategyInstructions } from "./chat-conversation-strategy";
+import { conversationDecisionInstructions, decideConversation, ConversationDecisionError } from "./chat-conversation-decision";
 import { prepareChatWorkingContext, workingMemoryInstructions } from "./chat-working-context";
 import { routedChatCompletion } from "./chat-completion-router";
 import { chatCostLimitMessage } from "./chat-policy";
@@ -755,11 +756,12 @@ FORMATO JSON:
     const evidence = chatEvidenceInstructions(sources);
     const conceptualAnalysis = scientificAnalysisInstructions(retrieval);
     const conversationalStrategy = conversationStrategyInstructions() + workingMemoryInstructions(memoryTurnCount);
+    const decisionContract = urgentContext ? "" : "\n\n" + conversationDecisionInstructions();
     const contextBoundary = historyIncomplete
       ? "\nLÍMITE DEL CONTEXTO DE ESTA CONVERSACIÓN: algunos turnos anteriores no caben en el historial enviado. No es una síntesis completa ni demuestra que no hubo correcciones, intentos o resultados. No reconstruyas lo omitido ni atribuyas un resultado a una propuesta ausente; si un dato cambia la orientación, acláralo brevemente sin retrasar la ayuda urgente."
       : "";
     const evidenceReminder = sources.length ? " Usa citas solo cuando aporten valor; no impongas libros ni secciones." : "";
-    return `${commonPolicy}\n\n${conceptualAnalysis}\n${evidence}\n\n${conversationalStrategy}${contextBoundary}\n\nFORMATO DE PRESENTACIÓN:\n${presentation}\n\nRECORDATORIO: Las reglas comunes de identidad, personalización, seguridad y base documental de NUXA prevalecen sobre cualquier estructura o ejemplo anterior.${evidenceReminder}`;
+    return `${commonPolicy}\n\n${conceptualAnalysis}\n${evidence}\n\n${conversationalStrategy}${contextBoundary}\n\nFORMATO DE PRESENTACIÓN:\n${presentation}${decisionContract}\n\nRECORDATORIO: Las reglas comunes de identidad, personalización, seguridad y base documental de NUXA prevalecen sobre cualquier estructura o ejemplo anterior.${evidenceReminder}`;
   } catch (error) {
     console.error("Error al construir instrucciones de NUXA:", error);
     throw error;
@@ -805,15 +807,14 @@ export async function generateChatResponse(userMessage: string, history: Message
     }
 
     // Logging para debug
-    console.log("Raw OpenAI response (first 200 chars):", responseContent.substring(0, 200));
+    console.log("Respuesta estructurada de NUXA recibida");
     
     // Parsear JSON con manejo robusto de errores
     let parsedResponse;
     try {
       parsedResponse = JSON.parse(responseContent);
     } catch (parseError) {
-      console.error("Error parsing OpenAI JSON response:", parseError);
-      console.error("Full response content:", responseContent);
+      console.error("Respuesta de NUXA rechazada: JSON inválido");
       throw new Error("La respuesta de OpenAI no es un JSON válido o fue truncada");
     }
     
@@ -825,10 +826,14 @@ export async function generateChatResponse(userMessage: string, history: Message
     if (!resolvedResponse) throw new Error("La respuesta de NUXA no contiene texto después de validar las referencias");
     // Do not delay urgent human-help guidance with a second provider request.
     if (urgentContext || parsedResponse.supportType === "crisis") return resolvedResponse;
+    const conversationDecision = await decideConversation(
+      parsedResponse.conversationObservation, conversationHistory, userMessage,
+    );
     const review = await reviewChatGrounding({
       draft: resolvedResponse, history: conversationHistory, userMessage, profile: userProfile,
       sources, language: userLanguage, mode: chatMode, model: chatModel, historyIncomplete,
       memoryTurnCount: context.memoryTurnCount,
+      conversationDecision,
     });
     const reviewedResponse = resolveEvidenceCitations(review.response, sources);
     if (!reviewedResponse.trim()) throw new ChatGroundingError();
@@ -846,7 +851,7 @@ export async function generateChatResponse(userMessage: string, history: Message
  */
 export async function processUserMessage(userMessage: string, history: Message[], userProfile?: any, userLanguage: string = 'es', chatMode: string = 'classic'): Promise<ChatResponse> {
   try {
-    console.log(`Procesando mensaje de usuario: "${userMessage.substring(0, 30)}..." modo: ${chatMode}`);
+    console.log(`Procesando mensaje de NUXA, modo: ${chatMode}`);
     
     // FILTRO DE PROTECCIÓN: Detectar consultas fuera del ámbito de psicología
     const safetySignal = needsUrgentConversationSupport(userMessage, history);
@@ -891,7 +896,7 @@ export async function processUserMessage(userMessage: string, history: Message[]
     };
   } catch (error: any) {
     console.error("Error al procesar mensaje:", error);
-    if (error instanceof ChatGroundingError) {
+    if (error instanceof ChatGroundingError || error instanceof ConversationDecisionError) {
       return {
         content: chatGroundingNotice(userLanguage), supportType: "general",
         countsTowardQuestionQuota: false, responseKind: "automatic", aiUnavailable: false,

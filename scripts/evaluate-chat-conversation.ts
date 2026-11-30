@@ -14,6 +14,11 @@ import { groundingCostBound } from "../server/chat-grounding";
 // Default is an offline inventory and conservative cost preview, not generation.
 // --live uses the real production handler/router and its unchanged budget limits.
 const live = process.argv.includes("--live");
+const requestedMode = process.argv.find(arg => arg.startsWith("--mode="))?.slice(7);
+if (requestedMode && !["classic", "bubbles", "brief"].includes(requestedMode)) {
+  throw new Error("Use --mode=classic, bubbles or brief, or omit for rotating modes.");
+}
+const modeAt = (index: number) => requestedMode ?? ["classic", "bubbles", "brief"][index % 3];
 if (process.argv.includes("--certainty") && process.argv.includes("--mood")) {
   throw new Error("Choose either --certainty or --mood, not both.");
 }
@@ -37,7 +42,7 @@ if (live && (readiness.provider !== "replit" || !readiness.configured)) {
 const selected = cases.slice(offset, offset + limit);
 let conservativeMaximumUsd = 0;
 for (const [index, item] of selected.entries()) {
-  const mode = ["classic", "bubbles", "brief"][(offset + index) % 3];
+  const mode = modeAt(offset + index);
    const context = prepareChatWorkingContext(item.history, item.question);
    const history = context.history;
   const promptHistory = history.map(message => ({ content: message.content, isUser: message.role === "user" })) as Message[];
@@ -73,7 +78,7 @@ const file = `${directory}/conversation-${suite}-${label}-${stamp}.json`;
 const results: Record<string, unknown>[] = [];
 let providerFailures = 0;
 for (const [index, item] of selected.entries()) {
-  const mode = ["classic", "bubbles", "brief"][(offset + index) % 3];
+  const mode = modeAt(offset + index);
   const start = performance.now();
   const response = await processUserMessage(item.question, item.history as Message[], {}, item.language, mode);
   const generated = response.responseKind === "ai";
