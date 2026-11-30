@@ -19,6 +19,8 @@ const copy = {
     restart: "Reiniciar",
     hint: "Pista",
     next: "Siguiente nivel",
+    playAgain: "Volver a jugar",
+    allComplete: "Has completado los seis niveles.",
     complete: "Camino completo",
     completeText: "Has recorrido todas las casillas. Buen trabajo.",
     progress: "Casillas recorridas",
@@ -41,6 +43,8 @@ const copy = {
     restart: "Restart",
     hint: "Hint",
     next: "Next level",
+    playAgain: "Play again",
+    allComplete: "You completed all six levels.",
     complete: "Path complete",
     completeText: "You visited every tile. Nicely done.",
     progress: "Tiles visited",
@@ -63,6 +67,8 @@ const copy = {
     restart: "Recommencer",
     hint: "Indice",
     next: "Niveau suivant",
+    playAgain: "Rejouer",
+    allComplete: "Vous avez terminé les six niveaux.",
     complete: "Chemin terminé",
     completeText: "Vous avez parcouru toutes les cases. Bravo.",
     progress: "Cases parcourues",
@@ -161,21 +167,22 @@ export default function PathGame() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
+          overlayClassName="z-[80]"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             launcher.current?.focus();
           }}
           aria-label={text.title}
-           className="max-h-[calc(100dvh_-_1rem)] w-[calc(100%_-_1rem)] max-w-[500px] gap-0 overflow-y-auto rounded-[22px] border border-[#eadbd3] bg-[#fffaf6] p-0 text-[#342e2b] shadow-[0_24px_80px_rgba(45,32,28,0.22)] sm:max-h-[calc(100dvh_-_2rem)] sm:w-[calc(100%_-_2rem)]"
+          className="z-[81] flex max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] w-[calc(100%_-_1rem)] max-w-[460px] flex-col gap-0 overflow-hidden rounded-[22px] border border-[#eadbd3] bg-[#fffaf6] p-0 text-[#342e2b] shadow-[0_24px_80px_rgba(45,32,28,0.22)] sm:max-h-[calc(100dvh_-_2rem)] sm:w-[calc(100%_-_2rem)]"
         >
-          <div className="px-5 pb-5 pt-7 sm:px-7 sm:pb-7 sm:pt-8">
+          <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-3 pt-5 sm:px-6 sm:pt-6">
             <DialogHeader className="pr-8 text-left">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a5362d]">{text.level} {level.id}</p>
-              <DialogTitle className="mt-1 font-serif text-[27px] font-medium leading-tight tracking-[-0.03em] text-[#342e2b] sm:text-[30px]">{text.title}</DialogTitle>
-              <DialogDescription className="mt-2 max-w-[390px] text-[13px] leading-relaxed text-[#70635d]">{text.description}</DialogDescription>
+              <DialogTitle className="mt-1 font-serif text-[23px] font-medium leading-tight tracking-[-0.03em] text-[#342e2b] sm:text-[28px]">{text.title}</DialogTitle>
+              <DialogDescription className="mt-1 max-w-[390px] text-xs leading-5 text-[#70635d]">{text.description}</DialogDescription>
             </DialogHeader>
 
-            <div className="mt-5 flex items-center justify-between gap-3">
+            <div className="mt-3 flex items-center justify-between gap-3">
               <label className="flex items-center gap-2 text-[12px] font-semibold text-[#574b45]">
                 <span>{text.level}</span>
                 <select
@@ -219,7 +226,7 @@ export default function PathGame() {
                 if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
               }}
               onLostPointerCapture={() => { draggingPointer.current = null; }}
-              className="relative mx-auto mt-4 grid aspect-square w-full max-w-[340px] touch-none select-none overflow-hidden rounded-[15px] border border-[#e4d7cf] bg-[#f6eee8] shadow-[0_8px_24px_rgba(84,61,51,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#397c79]"
+              className="relative mx-auto mt-3 grid aspect-square w-[min(100%,340px,max(200px,calc(100dvh_-_380px)))] shrink-0 touch-none select-none overflow-hidden rounded-[15px] border border-[#e4d7cf] bg-[#f6eee8] shadow-[0_8px_24px_rgba(84,61,51,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#397c79]"
               style={{ gridTemplateColumns: `repeat(${level.size}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${level.size}, minmax(0, 1fr))` }}
             >
               <svg
@@ -270,16 +277,21 @@ export default function PathGame() {
               <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#d9a14f]" />{text.finish}</span>
               <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rotate-45 bg-[#bd7567]" />{text.blocked}</span>
             </div>
-            <p className="mx-auto mt-2 max-w-[340px] text-center text-[10px] text-[#8b7d75]">{text.keyboard}</p>
+            <p className="mx-auto mt-2 hidden max-w-[340px] text-center text-[10px] text-[#8b7d75] sm:block">{text.keyboard}</p>
+          </div>
 
+          <div className="shrink-0 border-t border-[#eadbd3] bg-[#fffaf6] px-4 py-3 sm:px-6">
             {complete && (
-              <div role="status" className="mx-auto mt-4 max-w-[340px] rounded-xl border border-[#c8ddd3] bg-[#edf5f0] px-4 py-3 text-center">
+              <div role="status" className="mx-auto mb-2 max-w-[340px] rounded-xl border border-[#c8ddd3] bg-[#edf5f0] px-3 py-2 text-center">
                 <p className="text-[13px] font-semibold text-[#285e59]">{text.complete}</p>
-                <p className="mt-0.5 text-[11px] text-[#536d64]">{text.completeText}</p>
+                <p className="mt-0.5 text-[11px] text-[#536d64]">{levelIndex === PATH_LEVELS.length - 1 ? text.allComplete : text.completeText}</p>
+                <button type="button" onClick={() => selectLevel((levelIndex + 1) % PATH_LEVELS.length)} className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#397c79] px-4 text-xs font-semibold text-white transition hover:bg-[#2d6a66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397c79] focus-visible:ring-offset-2">
+                  {levelIndex < PATH_LEVELS.length - 1 ? text.next : text.playAgain}
+                </button>
               </div>
             )}
 
-            <div className="mx-auto mt-5 grid max-w-[340px] grid-cols-3 gap-2">
+            <div className="mx-auto grid max-w-[340px] grid-cols-3 gap-2">
               <button type="button" onClick={undo} disabled={path.length <= 1} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#e5d6ce] bg-[#fffdfb] px-2 text-[11px] font-semibold text-[#514640] transition hover:bg-[#f8eee8] disabled:cursor-not-allowed disabled:opacity-45">
                 <Undo2 className="h-3.5 w-3.5" />{text.undo}
               </button>
@@ -292,11 +304,6 @@ export default function PathGame() {
             </div>
             <p className="mx-auto mt-2 max-w-[340px] text-center text-[11px] leading-relaxed text-[#70635d]">{text.hintNotice}</p>
 
-            {complete && levelIndex < PATH_LEVELS.length - 1 && (
-              <button type="button" onClick={() => selectLevel(levelIndex + 1)} className="mx-auto mt-3 flex h-10 w-full max-w-[340px] items-center justify-center rounded-xl bg-[#397c79] px-4 text-[12px] font-semibold text-white transition hover:bg-[#2d6a66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397c79] focus-visible:ring-offset-2">
-                {text.next}
-              </button>
-            )}
           </div>
         </DialogContent>
       </Dialog>
