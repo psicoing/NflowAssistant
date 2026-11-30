@@ -23,3 +23,4 @@
 - [Estadísticas de usuarios](user-metrics-scope.md) — separar cuentas, clientes y actividad administrativa; no convertir visitas o falta de cobertura en altas o ceros.
 - [Acceso social](social-access-preservation.md) — Google debe añadir rapidez sin sustituir cuentas, condiciones, planes ni límites existentes.
 - [INS NEURONMEG](neuronmeg-service-boundary.md) — presencia de atención humana y enlaces al instituto, sin fusionar aplicaciones, cuentas ni historiales.
+- [Juego opcional](optional-game-scope.md) — puzle de recorridos público con miniatura cuadrada pequeña arriba en inicio, no un banner grande.

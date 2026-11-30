@@ -45,6 +45,7 @@ import NuxaBrandEvolutionSection from "@/components/sections/nuxa-brand-evolutio
 import NuxaPhonesShowcaseSection from "@/components/sections/nuxa-phones-showcase-section";
 import HomepageProfessionalDialog from "@/components/sections/homepage-professional-dialog";
 import EmergencyAccessSection from "@/components/sections/emergency-access-section";
+import PathGame from "@/components/game/PathGame";
 import { 
   NuxaRobotForestSection,
   NuxaRobotZenSection,
@@ -448,6 +449,10 @@ export default function Home() {
       <StructuredData type="WebApplication" data={NFlowWebAppData} />
       <Header showBanner={false} />
       <main className="pt-16">
+
+        <div className="mx-auto flex max-w-6xl justify-end px-4 py-2">
+          <PathGame />
+        </div>
 
         <NuxaRobotForestSection />
 
