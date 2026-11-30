@@ -10,7 +10,8 @@ const SLIDES = [
     tagline: "Un psicólogo en tu bolsillo",
     subtitle: "Tu app de salud mental y riesgos laborales",
     cta: "Pruébala gratis y sin tarjeta",
-    phoneLabel: "Llama al robot NUXA",
+    phoneLabel: "Asistente comercial de IA",
+    phoneDescription: "Información sobre NUXA",
   },
   {
     lang: "EN",
@@ -18,7 +19,8 @@ const SLIDES = [
     tagline: "A psychologist in your pocket",
     subtitle: "Your mental health & workplace wellbeing app",
     cta: "Try it free, no card required",
-    phoneLabel: "Call NUXA's AI assistant",
+    phoneLabel: "AI sales assistant",
+    phoneDescription: "Information about NUXA",
   },
   {
     lang: "FR",
@@ -26,7 +28,8 @@ const SLIDES = [
     tagline: "Un psychologue dans votre poche",
     subtitle: "Votre application de santé mentale et de risques psychosociaux",
     cta: "Essayez-la gratuitement, sans carte",
-    phoneLabel: "Appelez l'assistant IA NUXA",
+    phoneLabel: "Assistant commercial IA",
+    phoneDescription: "Informations sur NUXA",
   },
 ];
 
@@ -130,13 +133,16 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
               placement: "splash",
             })
           }
-          aria-label={`${slide.phoneLabel}: ${NUXA_VOICE_PHONE_DISPLAY}`}
+          aria-label={`${slide.phoneLabel}. ${slide.phoneDescription}: ${NUXA_VOICE_PHONE_DISPLAY}`}
           className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cyan-400/70 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.22)] transition-colors hover:border-cyan-300 hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-950"
         >
           <span aria-hidden="true">☎</span>
           <span>
             <span className="block text-[11px] font-medium uppercase tracking-wide text-cyan-300/80">
               {slide.phoneLabel}
+            </span>
+            <span className="block text-xs font-normal text-cyan-100">
+              {slide.phoneDescription}
             </span>
             <span className="block text-base tracking-wide" dir="ltr">
               {NUXA_VOICE_PHONE_DISPLAY}
