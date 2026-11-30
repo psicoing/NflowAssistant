@@ -26,6 +26,7 @@ export function prepareChatWorkingContext(history: Turn[], currentMessage: strin
   const original = boundedChatHistory(history, currentMessage);
   let selected = original;
   let memoryTurnCount = 0;
+  let recentStart = previous.length - original.length;
   if (original.length < previous.length) {
     const recent = boundedChatHistory(history, currentMessage, CHAT_HISTORY_BYTES - MEMORY_BYTES);
     const memory: CostedChatMessage[] = [];
@@ -47,7 +48,34 @@ export function prepareChatWorkingContext(history: Turn[], currentMessage: strin
     if (memory.length && userCount(candidate) > userCount(original)) {
       selected = candidate;
       memoryTurnCount = memory.length;
+      recentStart = previous.length - recent.length;
     }
+  }
+  // Spend only unused space restoring the contiguous dialogue immediately
+  // before the recent suffix. An extracted "that did not help" may otherwise
+  // survive without the assistant's proposal. Never sacrifice user corrections,
+  // skip an oversized turn, synthesize a summary or increase the byte budget.
+  if (memoryTurnCount) {
+    const memory = selected.slice(0, memoryTurnCount);
+    const recent = selected.slice(memoryTurnCount);
+    let remaining = CHAT_HISTORY_BYTES - bytes(selected);
+    for (let index = recentStart - 1; index >= 0; index--) {
+      const turn = previous[index];
+      if (turn.isUser) {
+        // Move an already retained user turn into its original dialogue, once.
+        // Stop at the extraction boundary rather than bypassing an omitted user.
+        if (!memory.length) break;
+        const retained = memory.pop()!;
+        recent.unshift(retained);
+      } else {
+        const size = Buffer.byteLength(turn.content, "utf8");
+        if (size > remaining) break;
+        remaining -= size;
+        recent.unshift({ role: "assistant", content: turn.content });
+      }
+    }
+    selected = [...memory, ...recent];
+    memoryTurnCount = memory.length;
   }
   if (bytes(selected) > CHAT_HISTORY_BYTES) throw new Error("Working context exceeds the historical byte bound.");
   const omittedUserTurns = previous.filter(turn => turn.isUser).length -

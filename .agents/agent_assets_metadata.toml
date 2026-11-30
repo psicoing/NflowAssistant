@@ -177,3 +177,17 @@ mtime_ms = 1793895413782
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/bd969b2f-7ba5-420a-a5f2-d925e7ad4dd3/1dc0a1e5-800e-4a16-8db2-5b84ab8107e9"
 storage_version_token = "1793895493455728"
 content_type = "text/markdown"
+
+[[outputs]]
+id = "S2XHNRyQsaUh_p9mlc60R"
+uri = "file://.local/evaluations/continuity-recovery-review.html"
+type = "html"
+title = "Comprobación de la mejora conversacional de NUXA"
+description = "Qué cambió, pruebas técnicas, comparación real antes y después y límites de la conclusión."
+logical_id = "c86ba8a8-0087-4503-a560-e56d2a3a9d4b"
+content_hash = "sha256:082c8ef2151db44717ffdde102b2a37df9311ea8289c049f9bf399b7bb5e6570"
+size = 4622
+mtime_ms = 1796040289451
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/c86ba8a8-0087-4503-a560-e56d2a3a9d4b/e4230341-b0ee-49a3-9560-1106a65c7d31"
+storage_version_token = "1796040341178561"
+content_type = "text/html"

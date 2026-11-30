@@ -7,6 +7,7 @@ import { build } from "esbuild";
 import { CHAT_HISTORY_BYTES, boundedChatHistory } from "../server/chat-cost-policy";
 import { conversationCases } from "./fixtures/chat-conversation-cases";
 import { moodFollowupCases } from "./fixtures/chat-mood-followup-cases";
+import { continuityRecoveryCases } from "./fixtures/chat-continuity-recovery-cases";
 import { installOfflineManagedChatConfiguration, offlineChatBudgetPlugin } from "./fixtures/chat-provider-offline";
 
 installOfflineManagedChatConfiguration();
@@ -33,6 +34,15 @@ try {
     }],
   });
   const { generateChatResponse } = await import(pathToFileURL(outfile).href);
+  for (const item of continuityRecoveryCases) {
+    for (const mode of ["classic", "bubbles", "brief"]) {
+      await generateChatResponse(item.question, item.history, {}, item.language, mode);
+      assert.deepEqual(requests.at(-1)!.messages.slice(1), [
+        ...item.history.map(turn => ({ role: turn.isUser ? "user" : "assistant", content: turn.content })),
+        { role: "user", content: item.question },
+      ], `${item.id}/${mode}: full proposal and outcome reach the generation boundary`);
+    }
+  }
   for (const item of conversationCases) {
     for (const mode of ["classic", "bubbles", "brief"]) {
       await generateChatResponse(item.question, item.history, {}, item.language, mode);
@@ -84,13 +94,11 @@ try {
     "Deduplicating the current turn is not context loss.");
   const manyTurns = Array.from({ length: 35 }, (_, index) => ({ isUser: index % 2 === 0, content: `Turno ${index}` }));
   await generateChatResponse(question, manyTurns, {}, "es", "classic");
-  assert(requests.at(-1)!.messages[0].content.includes("LÍMITE DEL CONTEXTO DE ESTA CONVERSACIÓN"));
-  assert(requests.at(-1)!.messages[0].content.includes("MEMORIA DE TRABAJO EXTRACTIVA"));
+  assert(!requests.at(-1)!.messages[0].content.includes("LÍMITE DEL CONTEXTO DE ESTA CONVERSACIÓN"));
+  assert(!requests.at(-1)!.messages[0].content.includes("MEMORIA DE TRABAJO EXTRACTIVA"));
   assert.deepEqual(requests.at(-1)!.messages.slice(1), [
-    // Existing working memory retains older USER turns, not their assistant gap.
-    { role: "user", content: manyTurns[0].content },
-    { role: "user", content: manyTurns[2].content },
-    ...manyTurns.slice(3).map(turn => ({ role: turn.isUser ? "user" : "assistant", content: turn.content })),
+    // Unused bytes restore proposals as well as corrections, in original order.
+    ...manyTurns.map(turn => ({ role: turn.isUser ? "user" : "assistant", content: turn.content })),
     { role: "user", content: question },
   ]);
   console.log(`PASS: ${conversationCases.length} continuity + ${moodFollowupCases.length} mood cases × 3 modes, actual provider-boundary prompt/history, shared safety/clarification rules, safety token limits, gap handling and deduplication. Mock responses are NOT a quality evaluation.`);

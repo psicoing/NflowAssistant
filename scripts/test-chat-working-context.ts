@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { boundedChatHistory, CHAT_HISTORY_BYTES } from "../server/chat-cost-policy";
 import { prepareChatWorkingContext, workingMemoryInstructions } from "../server/chat-working-context";
 import { groundingSources, groundingRequest, validateGroundingReview, ChatGroundingError } from "../server/chat-grounding";
+import { continuityRecoveryCases } from "./fixtures/chat-continuity-recovery-cases";
 
 type Turn = { content: string; isUser: boolean };
 const user = (content: string): Turn => ({ isUser: true, content });
@@ -64,6 +65,27 @@ assert.deepEqual(prepareChatWorkingContext(largeCorrection, current).history,
   boundedChatHistory(largeCorrection, current));
 assert.throws(() => boundedChatHistory([], current, CHAT_HISTORY_BYTES + 1), RangeError);
 
+for (const item of continuityRecoveryCases) {
+  const recovered = prepareChatWorkingContext(item.history, item.question);
+  assert.deepEqual(recovered.history, item.history.map(turn => ({
+    role: turn.isUser ? "user" : "assistant", content: turn.content,
+  })), `${item.id}: retain the proposal alongside its correction or outcome`);
+  assert.equal(recovered.historyIncomplete, false);
+  assert.equal(recovered.memoryTurnCount, 0);
+}
+
+// Do not restore an intervening assistant if it would evict the user's correction.
+const costlyGap = [
+  user("Me sugeriste algo."),
+  assistant("Propuesta extensa. " + "x".repeat(CHAT_HISTORY_BYTES)),
+  user("No quiero repetir esa propuesta."),
+  ...Array.from({ length: 34 }, (_, i) => ({ isUser: i % 2 === 0, content: `Dato breve ${i}` })),
+];
+const gapContext = prepareChatWorkingContext(costlyGap, current);
+assert(gapContext.history.some(turn => turn.content === costlyGap[2].content));
+assert(!gapContext.history.some(turn => turn.content === costlyGap[1].content));
+assert.equal(gapContext.historyIncomplete, true);
+
 // Same bytes, roles and quotes reach the reviewer. Memory is not a new class
 // of evidence with weaker author/reference checks.
 const input = {
@@ -111,4 +133,4 @@ for (let seed = 1; seed <= 120; seed++) {
   assert.equal(chosen.omittedUserTurns, previousUsers.length - selectedUsers.length);
   assert(chosen.omittedAssistantTurns >= 0);
 }
-console.log("PASS: extractive working context, corrections/outcomes, unchanged byte bound, 120 property scenarios, same reviewer sources, forged references rejected. No external calls.");
+console.log("PASS: extractive working context, 3 multilingual proposal/correction/outcome regressions, oversized proposal barrier, unchanged byte bound, 120 property scenarios, same reviewer sources, forged references rejected. No external calls.");
