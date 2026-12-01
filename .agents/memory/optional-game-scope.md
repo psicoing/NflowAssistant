@@ -18,3 +18,13 @@ ubicación y distribución, sustituyendo la miniatura aislada encima de la porta
 **How to apply:** Conservar el juego opcional y separado de los requisitos de
 registro de los demás servicios. No ampliar esta aprobación a un jardín,
 recompensas, cuentas de jugadores, seguimiento personal ni llamadas de IA.
+
+Los tres bloques deben sentirse como una sección construida e integrada, con
+marco y cabecera comunes, negro y verde y divisiones internas, no como tarjetas
+sueltas.
+
+**Why:** El propietario dijo que parecían «algo colgado» y aprobó expresamente
+la propuesta de conjunto integrado en ordenador y móvil.
+
+**How to apply:** Mantener ese entorno común al retocar esta sección y conservar
+la miniatura pequeña y los contenidos de juego, motivo y reglas.
