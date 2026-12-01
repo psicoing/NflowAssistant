@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ChatQuestionInput as Input } from "@/components/ui/chat-question-input";
+import { ChatAudioControl } from "@/components/ui/chat-audio-control";
+import { MAX_CHAT_QUESTION_LENGTH } from "@shared/chat-limits";
 import { Send, Bot, User, Loader2, Copy, RotateCcw, Clock, Brain, Heart, MessageCircle, CheckCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { Message } from "@shared/schema";
@@ -262,56 +264,6 @@ export default function ChatBubbleInterface({
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Auto-play TTS for new AI messages when voice is enabled
-  useEffect(() => {
-    if (!voiceEnabled || messages.length === 0 || isLoading) return;
-    
-    const lastMessage = messages[messages.length - 1];
-    if (!lastMessage.isUser && lastMessage.content) {
-      const timer = setTimeout(async () => {
-        try {
-          setIsPlayingAudio(true);
-          const cleanText = lastMessage.content
-            .replace(/\*\*([^*]+)\*\*/g, '$1')
-            .replace(/\*([^*]+)\*/g, '$1')
-            .replace(/#{1,3}\s*/g, '')
-            .slice(0, 4000);
-
-          const response = await fetch('/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ text: cleanText, voice: 'nova' })
-          });
-
-          if (!response.ok) throw new Error('TTS failed');
-
-          const audioBlob = await response.blob();
-          const audioUrl = URL.createObjectURL(audioBlob);
-          const audio = new Audio(audioUrl);
-          audioRef.current = audio;
-          
-          audio.onended = () => {
-            setIsPlayingAudio(false);
-            URL.revokeObjectURL(audioUrl);
-          };
-          audio.onerror = () => {
-            setIsPlayingAudio(false);
-            URL.revokeObjectURL(audioUrl);
-          };
-          
-          await audio.play();
-        } catch (error) {
-          console.error('TTS error:', error);
-          setIsPlayingAudio(false);
-        }
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [messages.length, voiceEnabled, isLoading]);
   
   // Estado para controlar cuántas burbujas mostrar de cada mensaje
   const [visibleBubbles, setVisibleBubbles] = useState<Record<number, number>>({});
@@ -331,14 +283,15 @@ export default function ChatBubbleInterface({
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     setInputValue(value);
     setCharacterCount(value.length);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && e.ctrlKey) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) {
+      e.preventDefault();
       handleSubmit(e);
     }
   };
@@ -901,20 +854,21 @@ export default function ChatBubbleInterface({
 
       {/* WhatsApp-style Input Area */}
       <div className="bg-gray-100 dark:bg-gray-800 px-3 py-2 border-t border-gray-300 dark:border-gray-700">
-        <form onSubmit={handleSubmit} className="flex items-center space-x-2">
+        <ChatAudioControl messages={messages} enabled={voiceEnabled} loading={isLoading} hydrating={isLoadingMessages} language={language} />
+        <form onSubmit={handleSubmit} className="flex items-end space-x-2">
           <div className="flex-1 relative">
             <Input
               value={inputValue}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
-              placeholder="Escribe un mensaje..."
+              placeholder={language === "en" ? "Write a message…" : language === "fr" ? "Écris un message…" : "Escribe un mensaje…"}
               disabled={isLoading}
-              maxLength={500}
-              className="w-full bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-full py-2.5 px-4 pr-16 text-sm"
+              maxLength={MAX_CHAT_QUESTION_LENGTH}
+              className="w-full bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-2xl py-2.5 px-4 pr-20 text-sm"
               data-testid="input-chat-message"
             />
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-xs text-gray-400 dark:text-gray-500">
-              {characterCount}/500
+              {characterCount}/{MAX_CHAT_QUESTION_LENGTH}
             </div>
           </div>
           

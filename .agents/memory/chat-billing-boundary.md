@@ -13,6 +13,19 @@ en openai, prefiero pagar a replit».
 No reactivar OpenAI directo ni el sistema dual sin una nueva petición del
 usuario. La voz queda fuera de esta decisión. No borrar reservas inciertas.
 
+## Compatibilidad del servicio de lectura
+
+No asumir que un proveedor que acepta el chat admite también la generación
+de voz. Comprobar la compatibilidad específica antes de reutilizarlo.
+
+**Why:** El 1 de diciembre de 2026 los registros del servicio publicado
+mostraban que el intermediario rechazaba la ruta de generación de voz como
+no compatible, aunque el chat escrito respondía.
+
+**How to apply:** Separar las comprobaciones de chat y audio. La compilación y
+las pruebas con audio simulado no demuestran que se oiga en un dispositivo
+real ni que el proveedor tenga facturación disponible.
+
 ## Preferencia anterior, sustituida por Replit como único proveedor del chat
 
 La preferencia anterior del usuario era un sistema dual: OpenAI primero

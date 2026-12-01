@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ChatQuestionInput as Input } from "@/components/ui/chat-question-input";
+import { ChatAudioControl } from "@/components/ui/chat-audio-control";
+import { MAX_CHAT_QUESTION_LENGTH } from "@shared/chat-limits";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Bot, User, Loader2, Copy, RotateCcw, Zap, Clock, Brain, Heart, Pause, Flower2, Sparkles, ArrowRight, Lightbulb, Users, Target } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -498,84 +500,6 @@ export default function ChatInterface({
   serviceNotice,
   language = "es"
 }: ChatInterfaceProps) {
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [playingMessageId, setPlayingMessageId] = useState<number | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Function to play TTS for a message
-  const playMessageAudio = async (text: string, messageId: number) => {
-    if (isPlayingAudio) {
-      // Stop current audio
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      setIsPlayingAudio(false);
-      setPlayingMessageId(null);
-      return;
-    }
-
-    try {
-      setIsPlayingAudio(true);
-      setPlayingMessageId(messageId);
-      
-      // Strip markdown formatting for cleaner audio
-      const cleanText = text
-        .replace(/\*\*([^*]+)\*\*/g, '$1')
-        .replace(/\*([^*]+)\*/g, '$1')
-        .replace(/#{1,3}\s*/g, '')
-        .replace(/\[([^\]]+)\]/g, '$1')
-        .replace(/☐/g, '')
-        .slice(0, 4000);
-
-      const response = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ text: cleanText, voice: 'nova' })
-      });
-
-      if (!response.ok) throw new Error('TTS failed');
-
-      const audioBlob = await response.blob();
-      const audioUrl = URL.createObjectURL(audioBlob);
-      
-      const audio = new Audio(audioUrl);
-      audioRef.current = audio;
-      
-      audio.onended = () => {
-        setIsPlayingAudio(false);
-        setPlayingMessageId(null);
-        URL.revokeObjectURL(audioUrl);
-      };
-      
-      audio.onerror = () => {
-        setIsPlayingAudio(false);
-        setPlayingMessageId(null);
-        URL.revokeObjectURL(audioUrl);
-      };
-
-      await audio.play();
-    } catch (error) {
-      console.error('Error playing audio:', error);
-      setIsPlayingAudio(false);
-      setPlayingMessageId(null);
-    }
-  };
-
-  // Auto-play new AI messages when voice is enabled
-  useEffect(() => {
-    if (!voiceEnabled || messages.length === 0 || isLoading) return;
-    
-    const lastMessage = messages[messages.length - 1];
-    if (!lastMessage.isUser && lastMessage.content) {
-      // Small delay to ensure message is rendered
-      const timer = setTimeout(() => {
-        playMessageAudio(lastMessage.content, lastMessage.id);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [messages.length, voiceEnabled, isLoading]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [responseTime, setResponseTime] = useState<number | null>(null);
@@ -667,7 +591,8 @@ export default function ChatInterface({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && e.ctrlKey) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.nativeEvent.isComposing) {
+      e.preventDefault();
       handleSubmit(e);
     }
     if (e.key === 'Escape') {
@@ -684,7 +609,7 @@ export default function ChatInterface({
     });
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const value = e.target.value;
     setInputValue(value);
     setCharacterCount(value.length);
@@ -990,22 +915,23 @@ export default function ChatInterface({
             )}
           </div>
           <div className="flex items-center space-x-2">
-            <span className={`${characterCount > 500 ? 'text-orange-400' : characterCount > 400 ? 'text-yellow-400' : 'text-gray-400'}`}>
-              {characterCount}/500
+            <span className={`${characterCount >= MAX_CHAT_QUESTION_LENGTH ? 'text-orange-400' : characterCount > 2700 ? 'text-yellow-400' : 'text-gray-400'}`}>
+              {characterCount}/{MAX_CHAT_QUESTION_LENGTH}
             </span>
             <span className="hidden md:inline text-gray-500">Ctrl+Enter para enviar</span>
           </div>
         </div>
         
-        <form onSubmit={handleSubmit} className="flex space-x-2 md:space-x-3">
+        <ChatAudioControl messages={messages} enabled={voiceEnabled} loading={isLoading} hydrating={isLoadingMessages} language={language} />
+        <form onSubmit={handleSubmit} className="flex items-end space-x-2 md:space-x-3">
           <div className="flex-1 relative">
             <Input
               value={inputValue}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
-              placeholder="Comparte lo que te preocupa... (máx. 500 caracteres)"
+              placeholder={language === "en" ? "Share what is worrying you…" : language === "fr" ? "Explique ce qui te préoccupe…" : "Comparte lo que te preocupa…"}
               disabled={isLoading}
-              maxLength={500}
+              maxLength={MAX_CHAT_QUESTION_LENGTH}
               className="w-full bg-gray-900/50 border-gray-600/50 text-white placeholder:text-gray-400 focus:border-nflow-orange focus:ring-2 focus:ring-nflow-orange/20 rounded-xl py-2.5 md:py-3 px-3 md:px-4 pr-10 md:pr-12 transition-all duration-300 text-sm md:text-base"
             />
             <div className="absolute right-2 md:right-3 top-1/2 transform -translate-y-1/2">

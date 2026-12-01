@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
+import { createTtsHandler } from "./chat-tts";
+import { isValidChatQuestion, MAX_CHAT_QUESTION_LENGTH } from "@shared/chat-limits";
 
 // Simple in-memory rate limiter for checkout endpoints
 const checkoutRateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -719,10 +721,11 @@ export async function registerRoutes(app: Express, existingServer?: Server): Pro
       const { content, userProfile, language, chatMode } = req.body;
       const userId = req.session.userId;
 
-      console.log(`Processing message for conversation ${conversationId}, user ${userId}`);
-
       if (!userId) {
         return res.status(401).json({ message: "User not authenticated" });
+      }
+      if (!isValidChatQuestion(content)) {
+        return res.status(400).json({ message: `Escribe entre 1 y ${MAX_CHAT_QUESTION_LENGTH} caracteres.`, code: "CHAT_INVALID_QUESTION" });
       }
 
       // Check if user has active subscription
@@ -823,6 +826,9 @@ export async function registerRoutes(app: Express, existingServer?: Server): Pro
 
       if (!userId) {
         return res.status(401).json({ message: "User not authenticated" });
+      }
+      if (!isValidChatQuestion(message)) {
+        return res.status(400).json({ message: `Escribe entre 1 y ${MAX_CHAT_QUESTION_LENGTH} caracteres.`, code: "CHAT_INVALID_QUESTION" });
       }
 
       // Check if user has active subscription
@@ -4007,50 +4013,7 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
   });
 
   // Text-to-Speech endpoint using OpenAI TTS
-  app.post("/api/tts", async (req, res) => {
-    try {
-      const userId = req.session?.userId;
-      if (!userId) {
-        return res.status(401).json({ error: "No autenticado" });
-      }
-
-      const { text, voice = "nova" } = req.body;
-      
-      if (!text || typeof text !== 'string') {
-        return res.status(400).json({ error: "Texto requerido" });
-      }
-
-      // Limit text length to prevent abuse
-      const maxLength = 4096;
-      const truncatedText = text.slice(0, maxLength);
-
-      const OpenAI = (await import("openai")).default;
-      const openai = new OpenAI({ 
-        apiKey: process.env.OPENAI_API_KEY || process.env.AI_INTEGRATIONS_OPENAI_API_KEY || "default_key",
-        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL || undefined
-      });
-
-      const response = await openai.audio.speech.create({
-        model: "tts-1",
-        voice: voice as "alloy" | "echo" | "fable" | "onyx" | "nova" | "shimmer",
-        input: truncatedText,
-        response_format: "mp3"
-      });
-
-      // Get the audio as a buffer
-      const buffer = Buffer.from(await response.arrayBuffer());
-      
-      res.set({
-        'Content-Type': 'audio/mpeg',
-        'Content-Length': buffer.length
-      });
-      res.send(buffer);
-      
-    } catch (error: any) {
-      console.error("TTS Error:", error);
-      res.status(500).json({ error: "Error generando audio" });
-    }
-  });
+  app.post("/api/tts", createTtsHandler());
 
 
   // ---------------------------------------------------------------------

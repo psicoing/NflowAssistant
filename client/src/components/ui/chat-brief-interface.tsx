@@ -1,7 +1,9 @@
 import { CitationText } from "@/lib/citation-links";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ChatQuestionInput as Input } from "@/components/ui/chat-question-input";
+import { ChatAudioControl } from "@/components/ui/chat-audio-control";
+import { MAX_CHAT_QUESTION_LENGTH } from "@shared/chat-limits";
 import { Send, Bot, User, Loader2 } from "lucide-react";
 import type { Message } from "@shared/schema";
 import type { ReactNode } from "react";
@@ -28,57 +30,7 @@ export default function ChatBriefInterface({
 }: ChatBriefInterfaceProps) {
   const [inputValue, setInputValue] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Auto-play TTS for new AI messages when voice is enabled
-  useEffect(() => {
-    if (!voiceEnabled || messages.length === 0 || isLoading) return;
-    
-    const lastMessage = messages[messages.length - 1];
-    if (!lastMessage.isUser && lastMessage.content) {
-      const timer = setTimeout(async () => {
-        try {
-          setIsPlayingAudio(true);
-          const cleanText = lastMessage.content
-            .replace(/\*\*([^*]+)\*\*/g, '$1')
-            .replace(/\*([^*]+)\*/g, '$1')
-            .replace(/#{1,3}\s*/g, '')
-            .slice(0, 4000);
-
-          const response = await fetch('/api/tts', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({ text: cleanText, voice: 'nova' })
-          });
-
-          if (!response.ok) throw new Error('TTS failed');
-
-          const audioBlob = await response.blob();
-          const audioUrl = URL.createObjectURL(audioBlob);
-          const audio = new Audio(audioUrl);
-          audioRef.current = audio;
-          
-          audio.onended = () => {
-            setIsPlayingAudio(false);
-            URL.revokeObjectURL(audioUrl);
-          };
-          audio.onerror = () => {
-            setIsPlayingAudio(false);
-            URL.revokeObjectURL(audioUrl);
-          };
-          
-          await audio.play();
-        } catch (error) {
-          console.error('TTS error:', error);
-          setIsPlayingAudio(false);
-        }
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [messages.length, voiceEnabled, isLoading]);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -187,14 +139,21 @@ export default function ChatBriefInterface({
 
       {/* Input Area */}
       <form onSubmit={handleSubmit} className="flex-shrink-0 p-4 bg-gray-800/30 border-t border-gray-700/50">
-        <div className="flex gap-3 items-center max-w-3xl mx-auto">
+        <ChatAudioControl messages={messages} enabled={voiceEnabled} loading={isLoading} hydrating={isLoadingMessages} language={language} />
+        <div className="flex gap-3 items-end max-w-3xl mx-auto">
           <Input
             ref={inputRef}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Escribe tu pregunta..."
+            placeholder={language === "en" ? "Write your question…" : language === "fr" ? "Écris ta question…" : "Escribe tu pregunta…"}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                handleSubmit(event);
+              }
+            }}
             disabled={isLoading}
-            className="flex-1 bg-gray-800 border-gray-600 text-white placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500/20 rounded-full px-5 py-3"
+            className="flex-1 min-w-0 bg-gray-800 border-gray-600 text-white placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500/20 rounded-2xl px-5 py-3"
           />
           <Button
             type="submit"
@@ -208,6 +167,7 @@ export default function ChatBriefInterface({
             )}
           </Button>
         </div>
+        <div className="mt-1 text-right text-xs text-gray-400">{inputValue.length}/{MAX_CHAT_QUESTION_LENGTH}</div>
       </form>
     </div>
   );
