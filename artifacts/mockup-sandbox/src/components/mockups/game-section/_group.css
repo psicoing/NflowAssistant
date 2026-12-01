@@ -1,0 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+.nuxa-game-preview { font-family: 'Inter', sans-serif; background: #eaf2ee; color: #effbf3; }
+.nuxa-game-preview * { box-sizing: border-box; }
+.nuxa-game-preview { --background: 210 11% 98%; --foreground: 210 40% 4%; --border: 210 12% 90%; }
