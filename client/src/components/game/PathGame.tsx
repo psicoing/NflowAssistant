@@ -20,7 +20,8 @@ const copy = {
     hint: "Pista",
     next: "Siguiente nivel",
     playAgain: "Volver a jugar",
-    allComplete: "Has completado los seis niveles.",
+    allComplete: (count: number) => `Has completado los ${count} niveles.`,
+    expert: "Dificultad muy alta",
     complete: "Camino completo",
     completeText: "Has recorrido todas las casillas. Buen trabajo.",
     progress: "Casillas recorridas",
@@ -44,7 +45,8 @@ const copy = {
     hint: "Hint",
     next: "Next level",
     playAgain: "Play again",
-    allComplete: "You completed all six levels.",
+    allComplete: (count: number) => `You completed all ${count} levels.`,
+    expert: "Very high difficulty",
     complete: "Path complete",
     completeText: "You visited every tile. Nicely done.",
     progress: "Tiles visited",
@@ -68,7 +70,8 @@ const copy = {
     hint: "Indice",
     next: "Niveau suivant",
     playAgain: "Rejouer",
-    allComplete: "Vous avez terminé les six niveaux.",
+    allComplete: (count: number) => `Vous avez terminé les ${count} niveaux.`,
+    expert: "Très difficile",
     complete: "Chemin terminé",
     completeText: "Vous avez parcouru toutes les cases. Bravo.",
     progress: "Cases parcourues",
@@ -177,7 +180,7 @@ export default function PathGame() {
         >
           <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-3 pt-5 sm:px-6 sm:pt-6">
             <DialogHeader className="pr-8 text-left">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a5362d]">{text.level} {level.id}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a5362d]">{text.level} {level.id}{level.difficulty === "expert" && <span className="ml-2 tracking-normal">· {text.expert}</span>}</p>
               <DialogTitle className="mt-1 font-serif text-[23px] font-medium leading-tight tracking-[-0.03em] text-[#342e2b] sm:text-[28px]">{text.title}</DialogTitle>
               <DialogDescription className="mt-1 max-w-[390px] text-xs leading-5 text-[#70635d]">{text.description}</DialogDescription>
             </DialogHeader>
@@ -264,8 +267,8 @@ export default function PathGame() {
                       blocked ? "bg-[#bd7567]" : visited.has(cell) ? "bg-[#dcebe5]" : "bg-[#fffdf9] hover:bg-[#f7eee8]"
                     }`}
                   >
-                    {isStart && <span className="relative z-20 grid h-[58%] w-[58%] place-items-center rounded-full border-[3px] border-[#fffdf9] bg-[#a5362d] text-[9px] font-bold text-white shadow-sm sm:text-[10px]">{text.start}</span>}
-                    {!isStart && isFinish && <span className="relative z-20 grid h-[58%] w-[58%] place-items-center rounded-full border-[3px] border-[#fffdf9] bg-[#d9a14f] text-[9px] font-bold text-[#342e2b] shadow-sm sm:text-[10px]">{text.finish}</span>}
+                    {isStart && <span className="relative z-20 grid h-[58%] w-[58%] place-items-center rounded-full border-[3px] border-[#fffdf9] bg-[#a5362d] text-[9px] font-bold text-white shadow-sm sm:text-[10px]">{level.size >= 7 ? text.start[0] : text.start}</span>}
+                    {!isStart && isFinish && <span className="relative z-20 grid h-[58%] w-[58%] place-items-center rounded-full border-[3px] border-[#fffdf9] bg-[#d9a14f] text-[9px] font-bold text-[#342e2b] shadow-sm sm:text-[10px]">{level.size >= 7 ? text.finish[0] : text.finish}</span>}
                     {blocked && <span className="relative z-20 h-[27%] w-[27%] rotate-45 border border-[#8c5147]/70 bg-[#f0b1a3]/70" />}
                   </button>
                 );
@@ -284,7 +287,7 @@ export default function PathGame() {
             {complete && (
               <div role="status" className="mx-auto mb-2 max-w-[340px] rounded-xl border border-[#c8ddd3] bg-[#edf5f0] px-3 py-2 text-center">
                 <p className="text-[13px] font-semibold text-[#285e59]">{text.complete}</p>
-                <p className="mt-0.5 text-[11px] text-[#536d64]">{levelIndex === PATH_LEVELS.length - 1 ? text.allComplete : text.completeText}</p>
+                <p className="mt-0.5 text-[11px] text-[#536d64]">{levelIndex === PATH_LEVELS.length - 1 ? text.allComplete(PATH_LEVELS.length) : text.completeText}</p>
                 <button type="button" onClick={() => selectLevel((levelIndex + 1) % PATH_LEVELS.length)} className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#397c79] px-4 text-xs font-semibold text-white transition hover:bg-[#2d6a66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397c79] focus-visible:ring-offset-2">
                   {levelIndex < PATH_LEVELS.length - 1 ? text.next : text.playAgain}
                 </button>

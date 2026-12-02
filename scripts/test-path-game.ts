@@ -1,6 +1,28 @@
 import assert from "node:assert/strict";
 import { advancePath, cellsAdjacent, hintPath, isPathComplete, PATH_LEVELS } from "../client/src/lib/path-game";
 
+assert.equal(PATH_LEVELS.length, 12, "Keep six original boards and append six expert boards");
+assert.deepEqual(PATH_LEVELS.map(board => board.id), Array.from({ length: 12 }, (_, i) => i + 1));
+assert.deepEqual(PATH_LEVELS.slice(0, 6).map(board => board.size), [4, 4, 5, 5, 6, 6]);
+const expertBoards = PATH_LEVELS.slice(6);
+assert.deepEqual(expertBoards.map(board => board.size), [7, 7, 7, 8, 8, 8]);
+for (const board of expertBoards) {
+  assert.equal(board.difficulty, "expert");
+  assert.ok(board.solution.length >= 42, "Expert routes are longer than all original routes");
+  let branches = 0;
+  const visited = new Set<number>();
+  const finish = board.solution.at(-1);
+  const free = new Set(board.solution);
+  for (const cell of board.solution) {
+    visited.add(cell);
+    const choices = [cell - board.size, cell + board.size, cell - 1, cell + 1]
+      .filter(next => free.has(next) && !visited.has(next) && next !== finish && cellsAdjacent(board.size, cell, next));
+    if (choices.length > 1) branches++;
+  }
+  assert.ok(branches >= 20, `Expert level ${board.id} needs real branching, not a forced corridor`);
+}
+assert.equal(new Set(expertBoards.map(board => `${board.size}:${[...board.blocked].sort((a, b) => a - b).join(",")}`)).size, 6, "Six distinct expert layouts");
+
 for (const board of PATH_LEVELS) {
   assert.ok(board.blocked.length > 0, "Every board has obstacles");
   assert.equal(board.solution.length + board.blocked.length, board.size ** 2);

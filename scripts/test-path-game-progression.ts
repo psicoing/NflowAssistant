@@ -61,6 +61,12 @@ try {
       assert.equal(children.length, 2, "Separate scrollable game body from fixed footer");
       assert(children[0].props.className.includes("overflow-y-auto"));
       assert(children[1].props.className.includes("shrink-0"));
+      const select = nodes.find(n => n.type === "select");
+      assert.equal(walk(select).filter(n => n.type === "option").length, 12, "All boards are selectable");
+      if (index === PATH_LEVELS.length - 1) {
+        assert(walk(children[1]).some(n => n.type === "p" && typeof n.props.children === "string" && n.props.children.includes("12")),
+          "Completion message names the full set of twelve levels");
+      }
       const expected = index === PATH_LEVELS.length - 1 ? replayText : nextText;
       const button = walk(children[1]).find(n => n.type === "button" && n.props.children === expected);
       assert(button, `${language}/${index + 1}: visible footer contains progression action`);
@@ -72,7 +78,7 @@ try {
       assert(!render().some(n => n.props?.role === "status"), "New board is not already completed");
     }
   }
-  console.log("PASS: all 6 level transitions including replay, ES/EN/FR, reset path, separate persistent footer and game-only overlay layering. DOM-free; not a visual browser test.");
+  console.log(`PASS: all ${PATH_LEVELS.length} level transitions including replay, ES/EN/FR, twelve-level selector and completion, reset path, separate persistent footer and game-only overlay layering. DOM-free; not a visual browser test.`);
 } finally {
   delete (globalThis as any).__pathGameTest;
   await fs.rm(directory, { recursive: true, force: true });
