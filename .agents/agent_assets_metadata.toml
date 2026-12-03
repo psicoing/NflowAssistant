@@ -205,3 +205,17 @@ mtime_ms = 1796056822316
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/7c6bdf12-5aef-43f5-a9ac-465fc9d87ed9/14948b92-91db-48a3-b800-cdf50f6fd2e3"
 storage_version_token = "1796056952416091"
 content_type = "text/html"
+
+[[outputs]]
+id = "HxtjZ-S_Ay5WFzQfOuJiy"
+uri = "file://.local/outputs/inventario-critico-neuropsi-2026-12-03.html"
+type = "html"
+title = "Inventario crítico de las 20 fichas de NEUROPSI"
+description = "Aportación, límites y carencias de cada ficha, con fuentes registradas y prioridades de revisión. Sin cambios en la app."
+logical_id = "ac06e4e6-6d75-4e28-a52a-a1b0dce9dcd9"
+content_hash = "sha256:a7dfe9ef2d7ef1a2ed3db9d8cf851e45757b367d35fd715c58aa4b0bf9c0fcec"
+size = 26638
+mtime_ms = 1796296016725
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/ac06e4e6-6d75-4e28-a52a-a1b0dce9dcd9/930a428b-a643-4e03-8ce8-bcbfca70a1b0"
+storage_version_token = "1796296035540532"
+content_type = "text/html"
