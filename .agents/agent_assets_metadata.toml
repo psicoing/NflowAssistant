@@ -219,3 +219,17 @@ mtime_ms = 1796296016725
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/ac06e4e6-6d75-4e28-a52a-a1b0dce9dcd9/930a428b-a643-4e03-8ce8-bcbfca70a1b0"
 storage_version_token = "1796296035540532"
 content_type = "text/html"
+
+[[outputs]]
+id = "G6dWgVtCwDMrb3p0NM9DS"
+uri = "file://.local/outputs/fuentes-verificadas-neuropsi-2026-12-03.html"
+type = "html"
+title = "Verificación de las 20 fuentes originales de NEUROPSI"
+description = "Fechas y apartados contrastados, condiciones de uso de ocho organismos y advertencias sobre NICE y la versión para pacientes de depresión. Sin cambios en NUXA."
+logical_id = "8df3b46e-68f4-45cb-bd29-05cd2d12af81"
+content_hash = "sha256:6817175c2ac4fb07b6396b59b9de1c7aaed6aca97dafc773d0326303447f2ae0"
+size = 41996
+mtime_ms = 1796296662197
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/8df3b46e-68f4-45cb-bd29-05cd2d12af81/fd0d8f6f-2c75-48cd-8ad9-138a225adde8"
+storage_version_token = "1796296723059100"
+content_type = "text/html"

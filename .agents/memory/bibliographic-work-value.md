@@ -38,10 +38,20 @@ las pruebas offline verifican el mecanismo, no la conducta del modelo.
 Separar el catálogo de recursos propuestos del contenido realmente consultable.
 No inferir derechos de copia por acceso público ni calidad metodológica por el
 nombre de una institución o revista; registrar lo desconocido como desconocido.
+No asumir que una síntesis propia o no entrenar el modelo resuelve por sí solo
+los permisos de uso de contenido en un servicio comercial de IA.
 
 **Why:** La ampliación científica debe aprovechar la bibliografía sin atribuirle
 lecturas, permisos, población aplicable o validación que no se han comprobado.
+Al verificar las fuentes el 2026-12-03, las condiciones de NICE distinguían
+explícitamente el uso empresarial con IA del entrenamiento; otras políticas
+limitaban la reutilización comercial. Un cambio de metadatos no resuelve ese
+encaje jurídico.
 
 **How to apply:** Al incorporar artículos o conectar bases bibliográficas,
 verificar documentos y derechos antes de usarlos en respuestas; distinguir
 cobertura documental de confianza clínica y de eficacia del asistente.
+Reconsultar las condiciones originales para el uso concreto y no declarar
+permiso ni infracción sin evaluar su alcance. Separar también la revisión de
+la guía principal de la de sus versiones para pacientes: una página modificada
+puede seguir enlazando un PDF con advertencia de actualización pendiente.
