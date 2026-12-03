@@ -233,3 +233,17 @@ mtime_ms = 1796296662197
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/8df3b46e-68f4-45cb-bd29-05cd2d12af81/fd0d8f6f-2c75-48cd-8ad9-138a225adde8"
 storage_version_token = "1796296723059100"
 content_type = "text/html"
+
+[[outputs]]
+id = "0GVlqky_gnQdoqGMrXshp"
+uri = "file://.local/outputs/decision-permisos-neuropsi-2026-12-03.html"
+type = "html"
+title = "Propuesta de decisión sobre los permisos de las 20 fuentes"
+description = "Recomendaciones individuales, condiciones por organismo y documentación necesaria. Contrasta el uso de síntesis en generación y revisión de respuestas. Sin cambios ni solicitudes enviadas."
+logical_id = "37686cb0-bba8-4b66-8aa9-da1c08fc9448"
+content_hash = "sha256:69f694c0e50245a7fccb442ea4c4501adb42196e7d0988584010f24f0cee2747"
+size = 19932
+mtime_ms = 1796296949077
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/37686cb0-bba8-4b66-8aa9-da1c08fc9448/6bff3010-5402-434e-bf0f-7bc990704ba1"
+storage_version_token = "1796296974824572"
+content_type = "text/html"
