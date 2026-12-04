@@ -25,3 +25,4 @@
 - [Acceso social](social-access-preservation.md) — Google debe añadir rapidez sin sustituir cuentas, condiciones, planes ni límites existentes.
 - [INS NEURONMEG](neuronmeg-service-boundary.md) — presencia de atención humana y enlaces al instituto, sin fusionar aplicaciones, cuentas ni historiales.
 - [Juego opcional](optional-game-scope.md) — puzle de recorridos público con miniatura cuadrada pequeña arriba en inicio, no un banner grande.
+- [Imágenes de los banners](home-banner-imagery.md) — verde y negro en los banners del coche de Inicio; ilustraciones amables sin cerebros visibles.
