@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+.nuxa-breathing {
+  --nb-ink: #183a32;
+  --nb-muted: #687d72;
+  min-height: 100dvh;
+  color: var(--nb-ink);
+  background: radial-gradient(ellipse at 50% 36%, #e5eee2 0%, transparent 34rem), #f5f7f0;
+  font-family: "DM Sans", sans-serif;
+}
+.nuxa-breathing *, .nuxa-breathing *::before, .nuxa-breathing *::after { box-sizing: border-box; }
+.nuxa-breathing button { font: inherit; }
+.nuxa-breathing button:focus-visible { outline: 3px solid #bc704f; outline-offset: 3px; }
+.nb-topbar { height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0 clamp(18px, 5vw, 70px); border-bottom: 1px solid rgba(35,83,67,.11); background: rgba(248,249,243,.82); }
+.nb-back, .nb-help { min-height: 44px; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; background: transparent; color: #416b56; font-size: 12px; font-weight: 600; cursor: pointer; }
+.nb-help { justify-self: end; justify-content: center; width: 44px; }
+.nb-brand { display: flex; align-items: center; justify-self: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: .17em; }
+.nb-brand-mark { width: 27px; height: 27px; font-size: 22px; }
+.nb-main { width: min(100% - 36px, 630px); margin: auto; padding: 42px 0 25px; }
+.nb-heading { text-align: center; }
+.nb-eyebrow { color: #72907d; font-size: 10px; font-weight: 700; letter-spacing: .16em; margin: 0 0 9px; }
+.nb-heading h1 { margin: 0; font-size: clamp(34px, 6vw, 47px); letter-spacing: -.05em; font-weight: 500; }
+.nb-heading h1 em { color: #678a74; }
+.nb-heading > p:last-child { margin: 10px 0 0; color: #6b7d72; font-size: 14px; }
+.nb-practice { margin-top: 27px; padding: 23px clamp(16px, 5vw, 44px) 22px; border: 1px solid #dfe8dc; border-radius: 20px; background: rgba(255,255,255,.76); box-shadow: 0 12px 36px rgba(44,76,56,.055); }
+.nb-techniques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nb-technique { min-height: 58px; padding: 8px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid #e1e8df; border-radius: 9px; background: #fafbf8; color: #65776b; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s; }
+.nb-technique span { font-size: 12px; font-weight: 700; }
+.nb-technique small { font-size: 9px; }
+.nb-technique.is-active { border-color: #628774; color: #315e48; background: #eaf1e8; box-shadow: inset 0 0 0 1px #628774; }
+.nb-pattern { text-align: center; margin: 13px 0 1px; color: #76867b; font-size: 12px; }
+.nb-breath-stage { text-align: center; padding: 20px 0 6px; }
+.nb-orbit { position: relative; margin: 0 auto; width: min(60vw, 240px); aspect-ratio: 1; display: grid; place-items: center; }
+.nb-orbit-ring { position: absolute; inset: 7%; border: 1px solid rgba(75,126,92,.19); border-radius: 50%; }
+.nb-ring-two { inset: 0; border-color: rgba(75,126,92,.1); }
+.nb-breath-core { position: relative; z-index: 1; width: 76%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f8f8ee; background: radial-gradient(circle at 35% 25%, #76957c, #3e7157 76%); box-shadow: inset 0 1px 18px rgba(255,255,255,.13), 0 12px 26px rgba(43,93,61,.16); transition: transform 1s ease-in-out, background-color .6s ease; }
+.nb-orbit.is-inhale .nb-breath-core { transform: scale(1.12); }
+.nb-orbit.is-exhale .nb-breath-core { transform: scale(.9); }
+.nb-orbit.is-hold .nb-breath-core, .nb-orbit.is-holdAfter .nb-breath-core { transform: scale(1.06); }
+.nb-phase { font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.nb-breath-core strong { margin: 3px 0 2px; font-size: 42px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.nb-cycle { font-size: 10px; color: rgba(250,250,238,.8); }
+.nb-stage-caption { margin: 4px 0 0; color: #7b8b80; font-size: 11px; }
+.nb-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
+.nb-primary-control, .nb-reset-control { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.nb-primary-control { width: 172px; border: 1px solid #2e644b; background: #2e644b; color: white; }
+.nb-primary-control:hover { background: #234f3b; }
+.nb-reset-control { min-width: 118px; padding: 0 13px; border: 1px solid #dce5db; background: #fff; color: #4c6c59; }
+.nb-reset-control:hover { background: #f1f5ee; }
+.nb-local-note { display: flex; align-items: center; justify-content: center; gap: 6px; color: #78887b; font-size: 10px; margin: 15px 0 0; }
+.nb-safety { display: flex; gap: 13px; align-items: flex-start; margin: 14px auto 0; padding: 15px 17px; border: 1px solid #e6e2d3; border-radius: 11px; background: #f5f2e8; }
+.nb-safety-mark { flex: 0 0 auto; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #e7e6d6; color: #65734f; }
+.nb-safety strong { font-size: 12px; color: #58664d; }
+.nb-safety p { margin: 4px 0 0; color: #6f7968; font-size: 11px; line-height: 1.55; }
+.nb-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 20px; color: #879389; font-size: 9px; }
+@media (max-width: 480px) {
+  .nb-topbar { height: 62px; padding: 0 13px; }
+  .nb-back { gap: 5px; font-size: 11px; }
+  .nb-main { width: calc(100% - 28px); padding-top: 32px; }
+  .nb-practice { margin-top: 21px; padding: 17px 12px 17px; border-radius: 16px; }
+  .nb-techniques { gap: 6px; }
+  .nb-technique { min-height: 60px; padding: 7px 3px; }
+  .nb-technique span { font-size: 11px; }
+  .nb-technique small { font-size: 8px; }
+  .nb-breath-stage { padding-top: 19px; }
+  .nb-orbit { width: min(62vw, 225px); }
+  .nb-controls { gap: 7px; }
+  .nb-primary-control { width: 145px; }
+  .nb-reset-control { min-width: 105px; }
+  .nb-safety { margin-top: 12px; padding: 13px; }
+  .nb-footer { flex-direction: column; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nuxa-breathing *, .nuxa-breathing *::before, .nuxa-breathing *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

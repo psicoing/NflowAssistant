@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+.resources-extracted {
+  font-family: Poppins, sans-serif;
+  --background: 210 11% 98%;
+  --foreground: 210 40% 4%;
+  --muted: 210 12% 95%;
+  --muted-foreground: 210 6% 44%;
+  --popover: 210 11% 98%;
+  --popover-foreground: 210 40% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 40% 4%;
+  --border: 210 12% 90%;
+  --input: 210 12% 90%;
+  --primary: 22 100% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 15%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 22 100% 60%;
+  --radius: .75rem;
+}
+.dark .resources-extracted {
+  --background: 210 40% 4%;
+  --foreground: 0 0% 98%;
+  --muted: 210 40% 15%;
+  --muted-foreground: 210 6% 64%;
+  --popover: 210 40% 4%;
+  --popover-foreground: 0 0% 98%;
+  --card: 210 40% 15%;
+  --card-foreground: 0 0% 98%;
+  --border: 210 40% 20%;
+  --input: 210 40% 20%;
+  --primary: 22 100% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 20%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 22 100% 60%;
+}
