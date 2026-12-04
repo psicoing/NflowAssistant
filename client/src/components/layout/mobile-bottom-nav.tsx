@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   BookOpen,
@@ -37,20 +37,19 @@ export default function MobileBottomNav() {
   const [location] = useLocation();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const isMoreActive = moreItems.some((item) => isActive(location, item.href));
-  const isUtilityRoute = [
-    "/login",
-    "/registro",
-    "/prueba-gratis",
-    "/activar",
-    "/admin",
-    "/partners",
-    "/legal",
-    "/stripe",
-    "/payment",
-    "/acceso",
-  ].some((route) => location === route || location.startsWith(`${route}/`));
 
-  if (isUtilityRoute) return null;
+  // Navigation belongs to the app shell, including access and legal pages.
+  // A route change (also browser Back/Forward) must dismiss the extra links.
+  useEffect(() => setIsMoreOpen(false), [location]);
+
+  useEffect(() => {
+    if (!isMoreOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMoreOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMoreOpen]);
 
   return (
     <nav className="nuxa-mobile-nav" aria-label="Navegación principal">
@@ -97,6 +96,7 @@ export default function MobileBottomNav() {
             <Link
               key={href}
               href={href}
+              onClick={() => setIsMoreOpen(false)}
               className={`nuxa-mobile-nav-item ${active ? "is-active" : ""}`}
               aria-current={active ? "page" : undefined}
             >

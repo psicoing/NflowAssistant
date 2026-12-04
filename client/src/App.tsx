@@ -249,6 +249,7 @@ function AppContent() {
         }>
           <ClerkScopedRoutes />
         </Suspense>
+        <MobileBottomNav />
       </>
     );
   }
@@ -269,7 +270,7 @@ function AppContent() {
       <CookieConsent />
       {showFloatingCTA && <FloatingCTAButton />}
       {showFloatingCTA && <ExitIntentPopup />}
-      {!isSeoPublicDocument && <MobileBottomNav />}
+      <MobileBottomNav />
     </div>
   );
 }

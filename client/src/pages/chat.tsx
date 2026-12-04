@@ -997,7 +997,7 @@ export default function Chat() {
 
       {/* Resources Panel - Full screen overlay */}
       {showResourcesPanel && (
-        <div className="fixed inset-0 z-50 bg-gradient-to-br from-gray-900 via-gray-800 to-black overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-gradient-to-br from-gray-900 via-gray-800 to-black overflow-y-auto pb-[calc(82px+env(safe-area-inset-bottom))] md:pb-0">
           {/* Header */}
           <div className="sticky top-0 z-10 bg-gray-900/95 backdrop-blur-sm border-b border-gray-700/50 p-4">
             <div className="max-w-6xl mx-auto flex items-center justify-between">
