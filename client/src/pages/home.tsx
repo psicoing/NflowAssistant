@@ -46,6 +46,7 @@ import NuxaPhonesShowcaseSection from "@/components/sections/nuxa-phones-showcas
 import HomepageProfessionalDialog from "@/components/sections/homepage-professional-dialog";
 import EmergencyAccessSection from "@/components/sections/emergency-access-section";
 import PathGameSection from "@/components/sections/path-game-section";
+import MentalCareBanners from "@/components/sections/mental-care-banners";
 import { 
   NuxaRobotForestSection,
   NuxaRobotZenSection,
@@ -453,6 +454,8 @@ export default function Home() {
         <NuxaRobotForestSection />
 
         <HomepageConversionBlock />
+
+        <MentalCareBanners />
 
         <PathGameSection />
 
