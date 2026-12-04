@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Globe, Heart, Leaf, Moon, Shield, Sparkles, Target, Waves } from "lucide-react";
+import "./resources.css";
+
+export type ResourceView = "main" | "emotional-log" | "affirmation" | "evaluation" | "emotion-history" | "breathing" | "gratitude" | "bad-day" | "grounding" | "bilateral" | "iso-check" | "emotion-wheel" | "body-stress" | "emotion-dashboard" | "bienestar-test" | "programa-7dias" | "meditacion" | "biblioteca" | "fichas-situacion";
+export type ResourceAction = Exclude<ResourceView, "main" | "evaluation"> | "alerts" | "bibliography" | "evaluation-ansiedad" | "evaluation-depresion" | "evaluation-autoestima";
+type Need = "Calmarme" | "Entender emociones" | "Descansar" | "Bienestar laboral";
+type ResourceEntry = { id: ResourceAction; title: string; description: string; categories: Need[]; time: string; icon: typeof Heart; tone: string };
+
+export const resourceEntries: ResourceEntry[] = [
+  { id: "breathing", title: "Respiración guiada", description: "Tres ritmos para acompañar tu respiración, a tu manera.", categories: ["Calmarme", "Descansar"], time: "A tu ritmo", icon: Activity, tone: "mint" },
+  { id: "grounding", title: "Grounding 5-4-3-2-1", description: "Un recorrido sensorial para volver al momento presente.", categories: ["Calmarme"], time: "5 pasos", icon: Eye, tone: "sand" },
+  { id: "bad-day", title: "Día Malo", description: "Primeros pasos sencillos para un día que se siente cuesta arriba.", categories: ["Calmarme"], time: "Guía breve", icon: Heart, tone: "rose" },
+  { id: "bilateral", title: "Estimulación bilateral", description: "Un punto visual alterna de lado a lado. Puedes parar cuando quieras.", categories: ["Calmarme"], time: "A tu ritmo", icon: Waves, tone: "lilac" },
+  { id: "emotional-log", title: "Registro emocional", description: "Haz una pausa y pon nombre a cómo te sientes hoy.", categories: ["Entender emociones"], time: "30 segundos", icon: Heart, tone: "rose" },
+  { id: "emotion-history", title: "Historial emocional", description: "Consulta tus registros en un calendario mensual.", categories: ["Entender emociones"], time: "Calendario", icon: Calendar, tone: "mint" },
+  { id: "emotion-wheel", title: "Rueda de emociones", description: "Explora matices y encuentra palabras para lo que sientes.", categories: ["Entender emociones"], time: "24 emociones", icon: Target, tone: "lilac" },
+  { id: "affirmation", title: "Afirmación del día", description: "Una frase amable para empezar desde donde estás.", categories: ["Entender emociones"], time: "1 minuto", icon: Sparkles, tone: "sand" },
+  { id: "emotion-dashboard", title: "Evolución emocional", description: "Revisa tus registros de las últimas dos semanas.", categories: ["Entender emociones"], time: "Tus tendencias", icon: Activity, tone: "mint" },
+  { id: "bienestar-test", title: "Test de bienestar", description: "Cinco preguntas orientativas sobre cómo te encuentras esta semana.", categories: ["Entender emociones"], time: "5 preguntas", icon: Heart, tone: "rose" },
+  { id: "meditacion", title: "Meditaciones guiadas", description: "Meditaciones narradas para una pausa de calma, sueño o autoestima.", categories: ["Descansar", "Calmarme"], time: "Audio guiado", icon: Moon, tone: "lilac" },
+  { id: "programa-7dias", title: "Programas de 7 días", description: "Un ejercicio diario para sueño, ansiedad o autoestima.", categories: ["Descansar", "Entender emociones"], time: "3 programas", icon: Calendar, tone: "mint" },
+  { id: "gratitude", title: "Diario de gratitud", description: "Una pausa para reconocer tres cosas positivas del día.", categories: ["Descansar", "Entender emociones"], time: "3 apuntes", icon: BookOpen, tone: "sand" },
+  { id: "body-stress", title: "Mapa de estrés corporal", description: "Observa dónde notas tensión y explora los ejercicios disponibles.", categories: ["Bienestar laboral"], time: "10 zonas", icon: Activity, tone: "rose" },
+  { id: "iso-check", title: "Autochequeo ISO 45003", description: "Una revisión orientativa del bienestar psicosocial en el trabajo.", categories: ["Bienestar laboral"], time: "6 preguntas", icon: Briefcase, tone: "mint" },
+  { id: "biblioteca", title: "Biblioteca de autoayuda", description: "Explora las lecturas y sus fichas para encontrar un tema que te interese.", categories: ["Entender emociones", "Descansar", "Bienestar laboral"], time: "Biblioteca", icon: BookOpen, tone: "sand" },
+  { id: "fichas-situacion", title: "Fichas de situación de vida", description: "Orientación según lo que estás viviendo, no según un diagnóstico.", categories: ["Entender emociones", "Bienestar laboral"], time: "Guías prácticas", icon: Leaf, tone: "mint" },
+  { id: "bibliography", title: "Bibliografía recomendada", description: "Lecturas sobre ansiedad, depresión y estrés laboral.", categories: ["Entender emociones", "Bienestar laboral"], time: "Lecturas", icon: BookOpen, tone: "sand" },
+  { id: "evaluation-ansiedad", title: "Evaluación de ansiedad", description: "Un cuestionario orientativo. No establece un diagnóstico.", categories: ["Entender emociones"], time: "5 min", icon: Target, tone: "lilac" },
+  { id: "evaluation-depresion", title: "Evaluación de depresión", description: "Una orientación inicial que no sustituye una valoración profesional.", categories: ["Entender emociones"], time: "5 min", icon: Heart, tone: "rose" },
+  { id: "evaluation-autoestima", title: "Evaluación de autoestima", description: "Reflexiona sobre cómo te valoras con un cuestionario orientativo.", categories: ["Entender emociones"], time: "5 min", icon: Sparkles, tone: "sand" },
+  { id: "alerts", title: "Señales de alerta", description: "Cuándo conviene parar y buscar ayuda profesional.", categories: ["Calmarme", "Bienestar laboral"], time: "Seguridad", icon: Shield, tone: "rose" },
+];
+
+const needs: { label: Need; icon: typeof Heart; note: string }[] = [
+  { label: "Calmarme", icon: Waves, note: "Un paso amable, ahora" },
+  { label: "Entender emociones", icon: Heart, note: "Poner palabras a lo que pasa" },
+  { label: "Descansar", icon: Moon, note: "Bajar el ritmo un momento" },
+  { label: "Bienestar laboral", icon: Briefcase, note: "Cuidarte también en el trabajo" },
+];
+
+export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (action: ResourceAction) => void; onAssistance: () => void; streak: number }) {
+  const [need, setNeed] = useState<Need>("Calmarme");
+  const visible = resourceEntries.filter(entry => entry.categories.includes(need));
+  return (
+    <section aria-labelledby="nr-heading">
+      <div className="nr-tools-bar">
+        <span><Leaf size={16} /> Gratuitos y sin registro</span>
+        <button className="nr-help" type="button" onClick={onAssistance} data-testid="button-resource-assistance"><Globe size={18} /> Asistencia por país</button>
+      </div>
+      <div className="nr-intro">
+        <p className="nr-eyebrow"><span className="nr-eyebrow-line" />RECURSOS GRATUITOS</p>
+        <h1 id="nr-heading">Un momento<br className="nr-mobile-break" /> para <em>volver a ti.</em></h1>
+        <p className="nr-lede">No hace falta tenerlo todo claro. Elige lo que te vendría bien ahora y empieza por algo pequeño.</p>
+        <div className="nr-reassurance"><Shield size={17} /><span>Sin presión, sin juicios. Elige tu propio ritmo.</span></div>
+      </div>
+      <div className="nr-needs" aria-label="Filtrar recursos por necesidad">
+        {needs.map(({ label, icon: Icon, note }) => (
+          <button key={label} className={`nr-need ${need === label ? "is-selected" : ""}`} type="button" aria-pressed={need === label} onClick={() => setNeed(label)}>
+            <span className="nr-need-icon"><Icon size={19} /></span>
+            <span className="nr-need-copy"><strong>{label}</strong><small>{note}</small></span><ArrowRight className="nr-need-arrow" size={17} />
+          </button>
+        ))}
+      </div>
+      <section className="nr-library" aria-labelledby="nr-category">
+        <div className="nr-section-heading"><div><p className="nr-kicker">AQUÍ Y AHORA</p><h2 id="nr-category">{need}</h2></div><span className="nr-count" role="status">{visible.length} recursos</span></div>
+        <div className="nr-cards">
+          {visible.map(item => {
+            const Icon = item.icon;
+            return <article key={item.id} className={`nr-card nr-tone-${item.tone}`}>
+              <div className="nr-card-top"><span className="nr-card-icon"><Icon size={21} /></span><span className="nr-time"><Clock size={13} />{item.time}</span></div>
+              <h3>{item.title}</h3><p>{item.description}</p>
+              <button className="nr-card-action" type="button" onClick={() => onOpen(item.id)} data-testid={`card-${item.id}`} aria-label={`Abrir ${item.title}`}>Abrir recurso<ArrowRight size={16} /></button>
+            </article>;
+          })}
+        </div>
+        <p className="nr-soft-note"><Leaf size={15} /> Puedes volver a elegir otra cosa en cualquier momento.</p>
+      </section>
+      <aside className="nr-boundary">
+        <Heart size={24} aria-hidden="true" />
+        <div><strong>Un espacio de bienestar, no una consulta clínica.</strong><p>Si necesitas asistencia, consulta el directorio internacional. En una emergencia, contacta con los servicios locales.</p>
+          <button className="nr-card-action" type="button" onClick={onAssistance}>Consultar asistencia por país<Globe size={16} /></button>
+        </div>
+      </aside>
+      <div className="nr-record-note"><Calendar size={18} /><p>Tu racha: <strong data-testid="streak-count">{streak}</strong> días. Los registros y diarios se conservan en este navegador, no se sincronizan entre dispositivos.</p></div>
+    </section>
+  );
+}

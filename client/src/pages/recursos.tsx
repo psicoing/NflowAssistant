@@ -52,7 +52,8 @@ import { Link } from "wouter";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/SEOHead";
-import nuxaF1Img from "@assets/image_1768242728947.png";
+import { ResourceCatalogue, type ResourceAction, type ResourceView } from "@/components/resources/resource-catalogue";
+import { ResourceBreathing } from "@/components/resources/resource-breathing";
 
 interface Emotion {
   id: string;
@@ -190,7 +191,7 @@ const alertasClinicas = [
 
 export default function RecursosGratis() {
   const { toast } = useToast();
-  const [currentView, setCurrentView] = useState<'main' | 'emotional-log' | 'affirmation' | 'evaluation' | 'emotion-history' | 'breathing' | 'gratitude' | 'bad-day' | 'grounding' | 'bilateral' | 'iso-check' | 'emotion-wheel' | 'body-stress' | 'emotion-dashboard' | 'bienestar-test' | 'programa-7dias' | 'meditacion' | 'biblioteca' | 'fichas-situacion'>('main');
+  const [currentView, setCurrentView] = useState<ResourceView>('main');
   const [wheelSelectedEmotion, setWheelSelectedEmotion] = useState<any>(null);
   const [wheelLayer, setWheelLayer] = useState<'core' | 'middle' | 'outer'>('core');
   const [selectedBodyZone, setSelectedBodyZone] = useState<string | null>(null);
@@ -207,10 +208,6 @@ export default function RecursosGratis() {
   // New features states
   const [emotionHistory, setEmotionHistory] = useState<Array<{emotion: string; note: string; date: string}>>([]);
   const [selectedMonth, setSelectedMonth] = useState(new Date());
-  const [breathingPhase, setBreathingPhase] = useState<'idle' | 'inhale' | 'hold' | 'exhale'>('idle');
-  const [breathingCount, setBreathingCount] = useState(0);
-  const [breathingTechnique, setBreathingTechnique] = useState<'4-7-8' | 'box' | 'coherence'>('4-7-8');
-  const [isBreathingActive, setIsBreathingActive] = useState(false);
   const [gratitudeItems, setGratitudeItems] = useState<string[]>(['', '', '']);
   const [todayGratitudeSaved, setTodayGratitudeSaved] = useState(false);
   
@@ -482,50 +479,6 @@ export default function RecursosGratis() {
     }
   }, []);
   
-  // Breathing exercise effect
-  useEffect(() => {
-    if (!isBreathingActive) return;
-    
-    const techniques = {
-      '4-7-8': { inhale: 4, hold: 7, exhale: 8 },
-      'box': { inhale: 4, hold: 4, exhale: 4 },
-      'coherence': { inhale: 5, hold: 0, exhale: 5 }
-    };
-    
-    const timing = techniques[breathingTechnique];
-    let phase: 'inhale' | 'hold' | 'exhale' = 'inhale';
-    let seconds = timing.inhale;
-    
-    setBreathingPhase('inhale');
-    setBreathingCount(timing.inhale);
-    
-    const interval = setInterval(() => {
-      seconds--;
-      
-      // Check for phase transition before updating count
-      if (seconds <= 0) {
-        if (phase === 'inhale' && timing.hold > 0) {
-          phase = 'hold';
-          seconds = timing.hold;
-          setBreathingPhase('hold');
-        } else if ((phase === 'inhale' && timing.hold === 0) || phase === 'hold') {
-          phase = 'exhale';
-          seconds = timing.exhale;
-          setBreathingPhase('exhale');
-        } else if (phase === 'exhale') {
-          phase = 'inhale';
-          seconds = timing.inhale;
-          setBreathingPhase('inhale');
-        }
-      }
-      
-      // Update count after potential transition
-      setBreathingCount(seconds);
-    }, 1000);
-    
-    return () => clearInterval(interval);
-  }, [isBreathingActive, breathingTechnique]);
-
   // Bilateral stimulation effect
   useEffect(() => {
     if (!bilateralActive) return;
@@ -744,6 +697,56 @@ export default function RecursosGratis() {
     return logs.length > 0 ? logs[logs.length - 1] : null;
   };
 
+  // Navigation keeps the original tool state and storage handlers in this page.
+  const openResource = (action: ResourceAction) => {
+    if (action === 'bibliography') {
+      setShowBibliographyModal(true);
+      return;
+    }
+    if (action === 'alerts') {
+      toast({
+        title: "Señales de alerta",
+        description: (
+          <div className="mt-2 text-sm">
+            <p className="font-semibold mb-2">Si pasa esto, pide ayuda profesional:</p>
+            <ul className="list-disc pl-4 space-y-1">
+              <li>Empeoras rápido o cada día estás peor</li>
+              <li>Ideas de hacerte daño o no querer seguir</li>
+              <li>Aislamiento extremo</li>
+              <li>Insomnio casi total varios días</li>
+              <li>Crisis de pánico repetidas</li>
+              <li>Consumo de sustancias para aguantar</li>
+            </ul>
+            <p className="mt-3 text-xs">La gente fuerte también pide ayuda.</p>
+          </div>
+        ),
+        duration: 15000,
+      });
+      return;
+    }
+    if (action === 'evaluation-ansiedad' || action === 'evaluation-depresion' || action === 'evaluation-autoestima') {
+      const types = { 'evaluation-ansiedad': 'ansiedad', 'evaluation-depresion': 'depresion', 'evaluation-autoestima': 'autoestima' } as const;
+      setEvaluationType(types[action]);
+      setEvaluationAnswers({});
+      setEvaluationResult(null);
+      setCurrentView('evaluation');
+      return;
+    }
+    if (action === 'grounding') { setGroundingStep(0); setGroundingInputs(['', '', '', '', '']); }
+    if (action === 'bilateral') { setBilateralActive(false); setBilateralSide('left'); }
+    if (action === 'iso-check') { setIsoAnswers([2, 2, 2, 2, 2, 2]); setIsoResult(null); }
+    if (action === 'biblioteca') setBibliotecaCategoria('todas');
+    if (action === 'fichas-situacion') setFichaSeleccionada(null);
+    if (action === 'bienestar-test') { setBienestarAnswers([3, 3, 3, 3, 3]); setBienestarSubmitted(false); }
+    if (action === 'programa-7dias') setSelectedPrograma(null);
+    if (action === 'meditacion') { window.speechSynthesis?.cancel(); setMeditacionPlayingId(null); }
+    setCurrentView(action);
+  };
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentView]);
+
   // Emotion History View
   if (currentView === 'emotion-history') {
     const { daysInMonth, startingDay } = getMonthDays(selectedMonth);
@@ -861,126 +864,10 @@ export default function RecursosGratis() {
 
   // Breathing Exercise View
   if (currentView === 'breathing') {
-    const phaseColors = {
-      idle: 'from-gray-200 to-gray-300',
-      inhale: 'from-blue-400 to-cyan-500',
-      hold: 'from-purple-400 to-violet-500',
-      exhale: 'from-teal-400 to-green-500'
-    };
-    
-    const phaseText = {
-      idle: 'Preparado',
-      inhale: 'INHALA',
-      hold: 'MANTÉN',
-      exhale: 'EXHALA'
-    };
-    
-    const techniqueInfo = {
-      '4-7-8': { name: 'Técnica 4-7-8', desc: 'Inhala 4s, mantén 7s, exhala 8s. Ideal para dormir.' },
-      'box': { name: 'Respiración Cuadrada', desc: 'Inhala 4s, mantén 4s, exhala 4s. Reduce ansiedad.' },
-      'coherence': { name: 'Coherencia Cardíaca', desc: 'Inhala 5s, exhala 5s. Equilibra el sistema nervioso.' }
-    };
-    
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
+      <div className="nuxa-resources">
         <Header />
-        <main className="pt-24 pb-12 px-4">
-          <div className="max-w-2xl mx-auto">
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setCurrentView('main');
-                setIsBreathingActive(false);
-                setBreathingPhase('idle');
-              }}
-              className="mb-6"
-              data-testid="button-back-to-main"
-            >
-              ← Volver
-            </Button>
-
-            <Card className="p-8 text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                🌬️ Ejercicios de Respiración
-              </h2>
-              <p className="text-gray-600 mb-8">Técnicas de respiración guiada para reducir el estrés</p>
-              
-              {/* Technique Selector */}
-              <div className="flex flex-wrap justify-center gap-3 mb-8">
-                {(Object.keys(techniqueInfo) as Array<'4-7-8' | 'box' | 'coherence'>).map(tech => (
-                  <Button
-                    key={tech}
-                    variant={breathingTechnique === tech ? 'default' : 'outline'}
-                    onClick={() => {
-                      setBreathingTechnique(tech);
-                      setIsBreathingActive(false);
-                      setBreathingPhase('idle');
-                    }}
-                    className={breathingTechnique === tech ? 'bg-gradient-to-r from-blue-500 to-purple-500' : ''}
-                    disabled={isBreathingActive}
-                  >
-                    {techniqueInfo[tech].name}
-                  </Button>
-                ))}
-              </div>
-              
-              <p className="text-sm text-gray-500 mb-8">{techniqueInfo[breathingTechnique].desc}</p>
-              
-              {/* Animated Circle */}
-              <div className="relative w-64 h-64 mx-auto mb-8">
-                <div 
-                  className={`absolute inset-0 rounded-full bg-gradient-to-br ${phaseColors[breathingPhase]} transition-all duration-1000 flex items-center justify-center ${
-                    isBreathingActive && breathingPhase === 'inhale' ? 'scale-110' : 
-                    isBreathingActive && breathingPhase === 'exhale' ? 'scale-90' : 'scale-100'
-                  }`}
-                  style={{
-                    boxShadow: isBreathingActive ? '0 0 60px rgba(99, 102, 241, 0.5)' : 'none'
-                  }}
-                >
-                  <div className="text-center text-white">
-                    <div className="text-5xl font-bold mb-2">
-                      {isBreathingActive ? breathingCount : '•'}
-                    </div>
-                    <div className="text-xl font-semibold uppercase tracking-wider">
-                      {phaseText[breathingPhase]}
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Pulsing ring animation */}
-                {isBreathingActive && (
-                  <div className={`absolute inset-0 rounded-full border-4 animate-ping opacity-20 ${
-                    breathingPhase === 'inhale' ? 'border-blue-400' : 
-                    breathingPhase === 'hold' ? 'border-purple-400' : 'border-green-400'
-                  }`}></div>
-                )}
-              </div>
-              
-              {/* Control Button */}
-              <Button
-                size="lg"
-                onClick={() => setIsBreathingActive(!isBreathingActive)}
-                className={`text-lg px-12 ${
-                  isBreathingActive 
-                    ? 'bg-red-500 hover:bg-red-600' 
-                    : 'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600'
-                }`}
-              >
-                {isBreathingActive ? '⏹ Detener' : '▶ Comenzar'}
-              </Button>
-              
-              {/* Tips */}
-              <div className="mt-8 p-4 bg-gray-50 rounded-xl text-left">
-                <h4 className="font-semibold text-gray-700 mb-2">💡 Consejos:</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
-                  <li>• Siéntate cómodo con la espalda recta</li>
-                  <li>• Respira por la nariz si es posible</li>
-                  <li>• Practica 3-5 minutos para mejores resultados</li>
-                </ul>
-              </div>
-            </Card>
-          </div>
-        </main>
+        <ResourceBreathing onBack={() => setCurrentView('main')} />
         <Footer />
       </div>
     );
@@ -1127,7 +1014,6 @@ export default function RecursosGratis() {
                         size="sm" 
                         className="bg-blue-500 hover:bg-blue-600"
                         onClick={() => {
-                          setBreathingTechnique('4-7-8');
                           setCurrentView('breathing');
                         }}
                       >
@@ -3175,560 +3061,16 @@ export default function RecursosGratis() {
         ogTitle="Recursos Gratis de Salud Mental - NUXA"
         canonicalUrl="https://nuxa.life/recursos"
       />
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
+      <div className="nuxa-resources">
         <Header />
       
-      <main className="pt-24 pb-12 px-4">
-        <div className="max-w-6xl mx-auto">
+      <main className="nr-main">
+        <div>
           
-          {/* Banner persistente ChatGPT vs NUXA */}
-          <div className="mb-6 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
-            <p className="text-white text-sm font-medium text-center sm:text-left">
-              💡 <strong>Esto es gratis.</strong> Accede a todo — protocolos clínicos, urgencias, recursos locales — por <strong>2,99 €/mes</strong>. Lo que ChatGPT no te da.
-            </p>
-            <Link href="/registro" className="flex-shrink-0 bg-white text-purple-700 font-semibold text-sm px-5 py-2 rounded-full hover:bg-gray-100 transition-colors shadow">
-              Probar ahora →
-            </Link>
-          </div>
+          <ResourceCatalogue onOpen={openResource} onAssistance={() => setShowHelpLinesModal(true)} streak={streak} />
 
-          {/* NUXA Racing Banner - Top */}
-          <div className="mb-10 overflow-hidden rounded-3xl shadow-2xl">
-            {/* Mobile: Stack layout */}
-            <div className="md:hidden">
-              <img 
-                src={nuxaF1Img} 
-                alt="NUXA - Tu bienestar, tu decisión" 
-                className="w-full h-48 object-cover object-right"
-              />
-              <div className="bg-gradient-to-b from-slate-800 to-slate-900 p-6">
-                <p className="text-lime-400 text-xs font-bold mb-2 tracking-wider">🏎️ NUXA · TU RITMO, TU CAMINO</p>
-                <h2 className="text-lg font-bold text-white mb-3 leading-tight">
-                  Con o sin psicofármacos, pero siempre psicoterapia. Lo importante es encontrarse bien.
-                </h2>
-                <p className="text-white/90 text-sm mb-2 leading-relaxed">
-                  No importa lo que piensen de ti. Hay cosas que se comparten en la intimidad, no con todo el mundo.
-                </p>
-                <p className="text-white/70 text-xs italic mb-3">
-                  A nadie le importa si vas o no al psicólogo. Lo que importa es lo que tú decidas explicar, y a quién, si lo necesitas.
-                </p>
-                <p className="text-gray-400 text-xs border-t border-white/20 pt-3">
-                  With or without medication. What matters is feeling well. You decide what to share and with whom.
-                </p>
-              </div>
-            </div>
-            {/* Desktop: Overlay layout */}
-            <div className="hidden md:block relative">
-              <img 
-                src={nuxaF1Img} 
-                alt="NUXA - Tu bienestar, tu decisión" 
-                className="w-full h-80 object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent flex items-center">
-                <div className="p-12 max-w-2xl">
-                  <p className="text-lime-400 text-sm font-bold mb-3 tracking-wider">🏎️ NUXA · TU RITMO, TU CAMINO</p>
-                  <h2 className="text-3xl font-bold text-white mb-4 leading-tight">
-                    Con o sin psicofármacos, pero siempre psicoterapia.<br/>
-                    Lo importante es encontrarse bien.
-                  </h2>
-                  <p className="text-white/90 text-base mb-3 leading-relaxed">
-                    No importa lo que piensen de ti. Hay cosas que se comparten en la intimidad, no con todo el mundo.
-                  </p>
-                  <p className="text-white/70 text-sm italic">
-                    A nadie le importa si vas o no al psicólogo. Lo que importa es lo que tú decidas explicar, y a quién, si lo necesitas.
-                  </p>
-                  <p className="text-gray-400 text-xs mt-4 border-t border-white/20 pt-3">
-                    With or without medication. What matters is feeling well. You decide what to share and with whom.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-2 rounded-full mb-4">
-              <Target className="w-5 h-5" />
-              <span className="font-semibold">Recursos 100% Gratuitos</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Tu bienestar emocional, cada día
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Ejercicios, evaluaciones y contenido profesional sin costo. Todo funciona directamente en tu navegador, sin necesidad de registro.
-            </p>
-          </div>
-
-          {/* Banner prueba gratis */}
-          <Link href="/prueba-gratis">
-            <div className="mb-8 group relative overflow-hidden rounded-2xl border-2 border-emerald-300 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
-              <div className="absolute -top-8 -right-8 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="relative px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shadow">
-                  <Sparkles className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-white font-black text-base sm:text-lg leading-snug mb-0.5">
-                    ¿Quieres ir más allá de los ejercicios?
-                  </p>
-                  <p className="text-emerald-100 text-sm leading-relaxed">
-                    Habla directamente con NUXA — 2 consultas gratis, sin tarjeta y con correo y móvil verificados. La IA que te escucha de verdad.
-                  </p>
-                </div>
-                <div className="flex-shrink-0 flex items-center gap-2 bg-white text-emerald-700 font-bold text-sm px-5 py-2.5 rounded-xl shadow group-hover:bg-emerald-50 transition-colors whitespace-nowrap">
-                  Probar gratis
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          {/* Racha Diaria */}
-          <Card className="mb-8 p-6 bg-gradient-to-r from-orange-50 to-amber-50 border-orange-200">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center">
-                  <Calendar className="w-8 h-8 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900">Tu Racha Diaria</h3>
-                  <p className="text-gray-600">Días consecutivos cuidando tu salud mental</p>
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="flex items-center space-x-2">
-                  <span className="text-3xl">🔥</span>
-                  <span className="text-4xl font-bold text-orange-600" data-testid="streak-count">{streak}</span>
-                </div>
-                <p className="text-sm text-gray-600">días de racha</p>
-              </div>
-            </div>
-          </Card>
-
-          {/* Actividades Principales */}
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <Card 
-              className="p-8 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-orange-50 to-pink-50 border-orange-100"
-              onClick={() => setCurrentView('emotional-log')}
-              data-testid="card-emotional-log"
-            >
-              <Heart className="w-12 h-12 text-orange-500 mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                Registro Emocional
-              </h3>
-              <p className="text-gray-600 mb-4">
-                Reflexiona sobre cómo te sientes hoy. Tus registros se guardan en este navegador para tu seguimiento personal.
-              </p>
-              <Badge className="bg-orange-100 text-orange-700 border-orange-200">
-                30 segundos
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-8 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-purple-50 to-pink-50 border-purple-100"
-              onClick={() => setCurrentView('affirmation')}
-              data-testid="card-affirmation"
-            >
-              <Sparkles className="w-12 h-12 text-purple-500 mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                Afirmación del Día
-              </h3>
-              <p className="text-gray-600 mb-4">
-                Comienza tu día con una afirmación positiva que fortalecerá tu bienestar emocional.
-              </p>
-              <Badge className="bg-purple-100 text-purple-700 border-purple-200">
-                1 minuto
-              </Badge>
-            </Card>
-          </div>
-
-          {/* Nuevas Herramientas */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-100"
-              onClick={() => setCurrentView('emotion-history')}
-              data-testid="card-emotion-history"
-            >
-              <Calendar className="w-10 h-10 text-blue-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Historial Emocional
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Visualiza tus emociones en un calendario mensual con emojis
-              </p>
-              <Badge className="bg-blue-100 text-blue-700 border-blue-200">
-                📅 Calendario
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-indigo-50 to-purple-50 border-indigo-100"
-              onClick={() => setCurrentView('emotion-wheel')}
-              data-testid="card-emotion-wheel"
-            >
-              <Target className="w-10 h-10 text-indigo-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Rueda de Emociones
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Identifica con precisión lo que sientes con la rueda de Plutchik
-              </p>
-              <Badge className="bg-indigo-100 text-indigo-700 border-indigo-200">
-                🎯 24 emociones
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-teal-50 to-cyan-50 border-teal-100"
-              onClick={() => setCurrentView('breathing')}
-              data-testid="card-breathing"
-            >
-              <Activity className="w-10 h-10 text-teal-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Respiración Guiada
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Ejercicios animados de respiración para reducir el estrés
-              </p>
-              <Badge className="bg-teal-100 text-teal-700 border-teal-200">
-                🌬️ 3 técnicas
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-amber-50 to-orange-50 border-amber-100"
-              onClick={() => setCurrentView('gratitude')}
-              data-testid="card-gratitude"
-            >
-              <Star className="w-10 h-10 text-amber-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Diario de Gratitud
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Escribe 3 cosas positivas del día para mejorar tu bienestar
-              </p>
-              <Badge className="bg-amber-100 text-amber-700 border-amber-200">
-                🙏 Diario
-              </Badge>
-            </Card>
-          </div>
-
-          {/* Mapa de Estrés Corporal - Destacado */}
-          <Card
-            className="mb-12 p-6 md:p-8 hover:shadow-2xl transition-all cursor-pointer bg-gradient-to-r from-red-50 via-orange-50 to-amber-50 border-2 border-red-200 hover:border-red-400 group"
-            onClick={() => setCurrentView('body-stress')}
-            data-testid="card-body-stress"
-          >
-            <div className="flex flex-col md:flex-row items-center gap-6">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-5xl shadow-lg group-hover:scale-110 transition-transform">
-                🧍
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <Badge className="bg-red-500 text-white border-0 mb-2">Estrés Laboral</Badge>
-                <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Mapa de Estrés Corporal</h3>
-                <p className="text-gray-600 mb-3">
-                  Toca la zona de tu cuerpo donde sientes tensión y descubre ejercicios específicos para aliviarla desde tu puesto de trabajo. 10 zonas, 20 ejercicios guiados paso a paso.
-                </p>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  <Badge className="bg-white text-gray-700 border-gray-200">🧠 Cabeza</Badge>
-                  <Badge className="bg-white text-gray-700 border-gray-200">🦒 Cuello</Badge>
-                  <Badge className="bg-white text-gray-700 border-gray-200">💪 Hombros</Badge>
-                  <Badge className="bg-white text-gray-700 border-gray-200">🔙 Espalda</Badge>
-                  <Badge className="bg-white text-gray-700 border-gray-200">+6 más</Badge>
-                </div>
-              </div>
-              <ChevronRight className="w-8 h-8 text-gray-400 group-hover:text-red-500 transition-colors hidden md:block" />
-            </div>
-          </Card>
-
-          {/* Guías y Biblioteca */}
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Guías y Biblioteca</h2>
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <Card
-              className="p-8 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 group"
-              onClick={() => { setBibliotecaCategoria('todas'); setCurrentView('biblioteca'); }}
-            >
-              <div className="text-4xl mb-4">📚</div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Biblioteca de Autoayuda</h3>
-              <p className="text-gray-600 mb-4">18 libros seleccionados por una psicóloga. Solo con base clínica o científica contrastada. Con ficha de para quién es cada uno.</p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {['Ansiedad', 'Depresión', 'Relaciones', 'Duelo', 'Crianza', 'Burnout', 'Trauma'].map(c => (
-                  <Badge key={c} className="bg-amber-100 text-amber-700 border-amber-200 text-xs">{c}</Badge>
-                ))}
-              </div>
-              <div className="flex items-center gap-2 text-amber-700 font-semibold text-sm group-hover:gap-3 transition-all">
-                <span>Explorar biblioteca</span>
-                <ArrowRight className="w-4 h-4" />
-              </div>
-            </Card>
-
-            <Card
-              className="p-8 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 group"
-              onClick={() => { setFichaSeleccionada(null); setCurrentView('fichas-situacion'); }}
-            >
-              <div className="text-4xl mb-4">🗂️</div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Fichas de Situación de Vida</h3>
-              <p className="text-gray-600 mb-4">No por diagnóstico, sino por lo que te está pasando. 9 guías honestas con base clínica: qué es normal, qué hacer, qué no hacer y cuándo pedir ayuda.</p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {['Separación', 'Hijo ansioso', 'Burnout', 'Duelo', 'Soledad', 'Adolescentes'].map(c => (
-                  <Badge key={c} className="bg-blue-100 text-blue-700 border-blue-200 text-xs">{c}</Badge>
-                ))}
-              </div>
-              <div className="flex items-center gap-2 text-blue-700 font-semibold text-sm group-hover:gap-3 transition-all">
-                <span>Ver todas las fichas</span>
-                <ArrowRight className="w-4 h-4" />
-              </div>
-            </Card>
-          </div>
-
-          {/* Seguimiento y Programas */}
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Seguimiento y Programas</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <Card
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-indigo-50 to-blue-50 border-indigo-200 border-2"
-              onClick={() => setCurrentView('emotion-dashboard')}
-            >
-              <div className="text-3xl mb-3">📊</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Dashboard Emocional</h3>
-              <p className="text-gray-600 text-sm mb-3">Visualiza tu evolución emocional de las últimas 2 semanas con gráficos</p>
-              <Badge className="bg-indigo-100 text-indigo-700 border-indigo-200">📈 Tendencias</Badge>
-            </Card>
-
-            <Card
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-blue-50 to-sky-50 border-blue-200 border-2"
-              onClick={() => { setBienestarAnswers([3,3,3,3,3]); setBienestarSubmitted(false); setCurrentView('bienestar-test'); }}
-            >
-              <div className="text-3xl mb-3">🧘</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Test de Bienestar</h3>
-              <p className="text-gray-600 text-sm mb-3">5 preguntas para medir tu estado emocional esta semana y ver tu evolución</p>
-              <Badge className="bg-blue-100 text-blue-700 border-blue-200">📋 Semanal</Badge>
-            </Card>
-
-            <Card
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-purple-50 to-pink-50 border-purple-200 border-2"
-              onClick={() => { setSelectedPrograma(null); setCurrentView('programa-7dias'); }}
-            >
-              <div className="text-3xl mb-3">📅</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Programas de 7 Días</h3>
-              <p className="text-gray-600 text-sm mb-3">Guías estructuradas para ansiedad, sueño o autoestima. Un ejercicio por día.</p>
-              <Badge className="bg-purple-100 text-purple-700 border-purple-200">🗓️ 3 programas</Badge>
-            </Card>
-
-            <Card
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-cyan-50 to-teal-50 border-cyan-200 border-2"
-              onClick={() => { window.speechSynthesis?.cancel(); setMeditacionPlayingId(null); setCurrentView('meditacion'); }}
-            >
-              <div className="text-3xl mb-3">🎧</div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Meditaciones Guiadas</h3>
-              <p className="text-gray-600 text-sm mb-3">Escucha 4 meditaciones narradas en voz alta para calma, sueño y autoestima</p>
-              <Badge className="bg-cyan-100 text-cyan-700 border-cyan-200">🔊 Audio</Badge>
-            </Card>
-          </div>
-
-          {/* Regulación y Emergencias */}
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Regulación y Emergencias</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-red-50 to-rose-50 border-red-100"
-              onClick={() => setCurrentView('bad-day')}
-              data-testid="card-bad-day"
-            >
-              <AlertTriangle className="w-10 h-10 text-red-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                🆘 Día Malo
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Protocolo de emergencia suave cuando no estás bien
-              </p>
-              <Badge className="bg-red-100 text-red-700 border-red-200">
-                Primeros auxilios
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-orange-50 to-amber-50 border-orange-100"
-              onClick={() => {
-                toast({
-                  title: "🚦 Señales de Alerta",
-                  description: (
-                    <div className="mt-2 text-sm">
-                      <p className="font-semibold mb-2">Si pasa esto, pide ayuda profesional:</p>
-                      <ul className="list-disc pl-4 space-y-1">
-                        <li>Empeoras rápido o cada día estás peor</li>
-                        <li>Ideas de hacerte daño o no querer seguir</li>
-                        <li>Aislamiento extremo</li>
-                        <li>Insomnio casi total varios días</li>
-                        <li>Crisis de pánico repetidas</li>
-                        <li>Consumo de sustancias para aguantar</li>
-                      </ul>
-                      <p className="mt-3 text-xs text-gray-500">La gente fuerte también pide ayuda.</p>
-                    </div>
-                  ),
-                  duration: 15000
-                });
-              }}
-              data-testid="card-alerts"
-            >
-              <Shield className="w-10 h-10 text-orange-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                🚦 Señales de Alerta
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Cuándo parar y buscar ayuda profesional
-              </p>
-              <Badge className="bg-orange-100 text-orange-700 border-orange-200">
-                Seguridad
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-green-50 to-emerald-50 border-green-100"
-              onClick={() => {
-                setGroundingStep(0);
-                setGroundingInputs(['', '', '', '', '']);
-                setCurrentView('grounding');
-              }}
-              data-testid="card-grounding"
-            >
-              <Eye className="w-10 h-10 text-green-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                🧩 Grounding 5-4-3-2-1
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Técnica de anclaje sensorial para volver al presente
-              </p>
-              <Badge className="bg-green-100 text-green-700 border-green-200">
-                Ansiedad
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-purple-50 to-violet-50 border-purple-100"
-              onClick={() => {
-                setBilateralActive(false);
-                setBilateralSide('left');
-                setCurrentView('bilateral');
-              }}
-              data-testid="card-bilateral"
-            >
-              <Waves className="w-10 h-10 text-purple-500 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                👆 Estimulación Bilateral
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Tapping visual para regulación emocional (tipo EMDR)
-              </p>
-              <Badge className="bg-purple-100 text-purple-700 border-purple-200">
-                Regulación
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-slate-50 to-gray-100 border-slate-200"
-              onClick={() => {
-                setIsoAnswers([2, 2, 2, 2, 2, 2]);
-                setIsoResult(null);
-                setCurrentView('iso-check');
-              }}
-              data-testid="card-iso-check"
-            >
-              <Briefcase className="w-10 h-10 text-slate-600 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                📋 Autochequeo ISO 45003
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Evalúa tu riesgo psicosocial en el trabajo
-              </p>
-              <Badge className="bg-slate-100 text-slate-700 border-slate-300">
-                Empresas
-              </Badge>
-            </Card>
-
-            <Card 
-              className="p-6 hover:shadow-xl transition-all cursor-pointer bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-100"
-              onClick={() => setShowBibliographyModal(true)}
-              data-testid="card-bibliography"
-            >
-              <BookOpen className="w-10 h-10 text-amber-600 mb-3" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                📚 Bibliografía Recomendada
-              </h3>
-              <p className="text-gray-600 text-sm mb-3">
-                Lecturas básicas sobre ansiedad, depresión y estrés laboral
-              </p>
-              <Badge className="bg-amber-100 text-amber-700 border-amber-200">
-                Autoayuda
-              </Badge>
-            </Card>
-          </div>
-
-          {/* Evaluaciones */}
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Screening Orientativo</h2>
-            <div className="grid md:grid-cols-3 gap-4">
-              <Card
-                className="p-6 hover:shadow-lg transition-all duration-300 cursor-pointer group"
-                onClick={() => {
-                  setEvaluationType('ansiedad');
-                  setCurrentView('evaluation');
-                  setEvaluationAnswers({});
-                  setEvaluationResult(null);
-                }}
-                data-testid="card-evaluation-ansiedad"
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Brain className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Evaluación de ansiedad
-                </h3>
-                <Badge className="bg-gray-100 text-gray-700 border-gray-200">
-                  5 min
-                </Badge>
-              </Card>
-
-              <Card
-                className="p-6 hover:shadow-lg transition-all duration-300 cursor-pointer group"
-                onClick={() => {
-                  setEvaluationType('depresion');
-                  setCurrentView('evaluation');
-                  setEvaluationAnswers({});
-                  setEvaluationResult(null);
-                }}
-                data-testid="card-evaluation-depresion"
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Heart className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Evaluación de depresión
-                </h3>
-                <Badge className="bg-gray-100 text-gray-700 border-gray-200">
-                  5 min
-                </Badge>
-              </Card>
-
-              <Card
-                className="p-6 hover:shadow-lg transition-all duration-300 cursor-pointer group"
-                onClick={() => {
-                  setEvaluationType('autoestima');
-                  setCurrentView('evaluation');
-                  setEvaluationAnswers({});
-                  setEvaluationResult(null);
-                }}
-                data-testid="card-evaluation-autoestima"
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Sparkles className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  Evaluación de autoestima
-                </h3>
-                <Badge className="bg-gray-100 text-gray-700 border-gray-200">
-                  5 min
-                </Badge>
-              </Card>
-            </div>
-          </div>
+          <details className="nr-more">
+            <summary>Más guías y contenidos de bienestar</summary>
 
           {/* Sección de Actividades Integrales */}
           <div className="mb-12">
@@ -4112,6 +3454,8 @@ export default function RecursosGratis() {
             </Tabs>
           </div>
 
+          </details>
+
           {/* Modal Actividad Detalle */}
           <Dialog open={!!selectedActividad} onOpenChange={() => setSelectedActividad(null)}>
             <DialogContent className="max-w-md">
@@ -4175,7 +3519,7 @@ export default function RecursosGratis() {
 
           {/* Modal Líneas de Ayuda Internacionales */}
           <Dialog open={showHelpLinesModal} onOpenChange={setShowHelpLinesModal}>
-            <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+            <DialogContent overlayClassName="z-[80]" className="z-[81] max-w-2xl max-h-[85dvh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2 text-xl">
                   <Globe className="w-6 h-6 text-blue-600" />

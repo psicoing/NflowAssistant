@@ -1,0 +1,52 @@
+.nuxa-breathing { color: #183a32; font-family: "DM Sans", sans-serif; }
+.nb-main { width: min(calc(100% - 36px),630px); margin: auto; padding: 90px 0 100px; }
+.nb-back { min-height: 44px; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: #325a43; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 24px; }
+.nb-heading { text-align: center; }
+.nb-eyebrow { color: #526c59; font-size: 10px; font-weight: 700; letter-spacing: .16em; margin: 0 0 9px; }
+.nb-heading h1 { margin: 0; font-size: clamp(32px,6vw,47px); letter-spacing: -.05em; font-weight: 500; }
+.nb-heading > p:last-child { margin: 10px 0 0; color: #536b5c; font-size: 14px; }
+.nb-practice { margin-top: 27px; padding: 23px clamp(16px,5vw,44px) 22px; border: 1px solid #dfe8dc; border-radius: 20px; background: rgba(255,255,255,.76); box-shadow: 0 12px 36px rgba(44,76,56,.055); }
+.nb-techniques { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.nb-technique { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-height: 64px; padding: 9px 5px; border: 1px solid #dbe5d9; border-radius: 9px; background: #f9fbf7; color: #385e48; cursor: pointer; }
+.nb-technique.is-active { border-color: #517962; box-shadow: inset 0 0 0 1px #517962; background: #eaf1e8; }
+.nb-technique span { font-size: 12px; font-weight: 700; }
+.nb-technique small { font-size: 10px; color: #536b5c; }
+.nb-pattern { margin: 14px 0 0; text-align: center; color: #536b5c; font-size: 12px; line-height: 1.6; }
+.nb-breath-stage { text-align: center; padding: 20px 0 6px; }
+.nb-orbit { position: relative; margin: 0 auto; width: min(60vw,240px); aspect-ratio: 1; display: grid; place-items: center; }
+.nb-orbit-ring { position: absolute; inset: 7%; border: 1px solid rgba(75,126,92,.19); border-radius: 50%; }
+.nb-ring-two { inset: 0; border-color: rgba(75,126,92,.1); }
+.nb-breath-core { position: relative; z-index: 1; width: 76%; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; background: radial-gradient(circle at 35% 25%,#587f61,#326348 76%); box-shadow: inset 0 1px 18px rgba(255,255,255,.13),0 12px 26px rgba(43,93,61,.16); transition: transform 1s ease-in-out; }
+.nb-orbit.is-inhale .nb-breath-core { transform: scale(1.12); }
+.nb-orbit.is-exhale .nb-breath-core, .nb-orbit.is-holdAfter .nb-breath-core { transform: scale(.9); }
+.nb-orbit.is-hold .nb-breath-core { transform: scale(1.12); }
+.nb-phase { font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.nb-breath-core strong { margin: 3px 0 2px; font-size: 42px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.nb-cycle { font-size: 11px; }
+.nb-stage-caption { margin: 4px 0 0; color: #536b5c; font-size: 12px; }
+.nb-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; }
+.nb-primary-control, .nb-reset-control { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.nb-primary-control { width: 172px; border: 1px solid #2e644b; background: #2e644b; color: white; }
+.nb-primary-control:hover { background: #234f3b; }
+.nb-reset-control { min-width: 118px; padding: 0 13px; border: 1px solid #dce5db; background: #fff; color: #345a42; }
+.nb-reset-control:hover { background: #f1f5ee; }
+.nb-local-note { display: flex; align-items: center; justify-content: center; gap: 6px; color: #536b5c; font-size: 11px; margin: 15px 0 0; }
+.nb-local-note svg { flex-shrink: 0; }
+.nb-safety { display: flex; gap: 13px; align-items: flex-start; margin: 14px auto 0; padding: 15px 17px; border: 1px solid #e6e2d3; border-radius: 11px; background: #f5f2e8; }
+.nb-safety > svg { flex-shrink: 0; }
+.nb-safety strong { font-size: 13px; color: #455238; }
+.nb-safety p { margin: 4px 0 0; color: #525f49; font-size: 12px; line-height: 1.55; }
+.nb-footer { padding-top: 20px; color: #536b5c; font-size: 11px; }
+@media (max-width:480px) {
+  .nb-main { width: calc(100% - 28px); padding-top: 78px; }
+  .nb-practice { margin-top: 21px; padding: 17px 12px; border-radius: 16px; }
+  .nb-techniques { gap: 6px; }
+  .nb-technique { min-height: 60px; padding: 7px 3px; }
+  .nb-technique span { font-size: 11px; }
+  .nb-breath-stage { padding-top: 19px; }
+  .nb-orbit { width: min(62vw,225px); }
+  .nb-controls { gap: 7px; }
+  .nb-primary-control { width: 145px; }
+  .nb-reset-control { min-width: 105px; }
+  .nb-safety { margin-top: 12px; padding: 13px; }
+}
