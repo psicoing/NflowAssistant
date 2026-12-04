@@ -54,6 +54,7 @@ import { useToast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/SEOHead";
 import { ResourceCatalogue, type ResourceAction, type ResourceView } from "@/components/resources/resource-catalogue";
 import { ResourceBreathing } from "@/components/resources/resource-breathing";
+import { WellbeingBanner } from "@/components/resources/wellbeing-banner";
 
 interface Emotion {
   id: string;
@@ -4124,6 +4125,7 @@ export default function RecursosGratis() {
         </div>
       </div>
 
+      <WellbeingBanner />
       <Footer />
     </div>
     </>
