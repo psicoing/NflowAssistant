@@ -101,7 +101,11 @@ COORDINACIÓN CONVERSACIONAL:
 conversationDecision es una política Python sobre extracción NO VERIFICADA, no evidencia ni diagnóstico. Comprueba etiquetas, citas y proposalRef con las fuentes (sujeto, negación, tiempo, terceros, ambigüedad). Cita literal no equivale a respaldo semántico.
 Si se sostiene, respeta action y constraints y añade conversationDecisionCheck:"supported". Si no, ignora la parte no respaldada, reescribe sin inventar referentes/intentos/resultados y devuelve conversationDecisionCheck:"revised_to_uncertain",decision:"revise".
 La petición actual y la seguridad prevalecen. No impongas preguntas, ejercicios ni alarmas por un resultado peor. No muestres el plan.
-Informe compacto: solo el JSON solicitado y referencias mínimas suficientes.` : "") },
+Informe compacto: solo el JSON solicitado y referencias mínimas suficientes.${
+        input.conversationDecision.observationRecovery
+          ? "\nRECUPERACIÓN CONSERVADORA: se descartaron observaciones históricas mal atribuidas al turno actual o un vínculo sin resultado. No son hechos actuales ni una decisión validada. Revisa el borrador desde las fuentes originales y la petición actual, conservando correcciones y rechazos pertinentes del historial. Devuelve obligatoriamente decision=revise, conversationDecisionCheck=revised_to_uncertain y el texto final revisado; nunca aceptes el borrador sin esa revisión."
+          : ""
+      }` : "") },
     { role: "user", content: JSON.stringify({
       language: input.language, mode: input.mode, contextIncomplete: !!input.historyIncomplete,
       sources: groundingSources(input), draft: input.draft,
@@ -110,6 +114,9 @@ Informe compacto: solo el JSON solicitado y referencias mínimas suficientes.` :
         constraints: input.conversationDecision.constraints,
         observation: input.conversationDecision.observation,
         proposalRef: input.conversationDecision.proposalRef,
+        ...(input.conversationDecision.observationRecovery ? {
+          observationRecovery: input.conversationDecision.observationRecovery,
+        } : {}),
       } } : {}),
     }) },
     // This is an internal context review, not a new oversized user message.
@@ -120,6 +127,15 @@ Informe compacto: solo el JSON solicitado y referencias mínimas suficientes.` :
 
 const normalise = (value: string) => value.normalize("NFC").replace(/\s+/g, " ").trim();
 const includesQuote = (text: string, quote: string) => normalise(text).includes(normalise(quote));
+// Output anchoring may ignore paired **bold** delimiters, not words. This is
+// deliberately NOT used for source quotations, roles, IDs or approved URLs.
+// Leave code, HTML, links, escapes and multiline emphasis entirely untouched.
+const withoutSimpleBold = (text: string) => text.split("\n").map(line =>
+  /[`\\<>\[\]]|https?:\/\//.test(line) ? line
+    : line.replace(/(?<!\*)\*\*(?!\*)(\S(?:[^*\r\n]*?\S)?)\*\*(?!\*)/g, "$1"),
+).join("\n");
+const includesFinalQuote = (text: string, quote: string) =>
+  includesQuote(text, quote) || includesQuote(withoutSimpleBold(text), withoutSimpleBold(quote));
 const urls = (text: string) => Array.from(text.matchAll(/https?:\/\/[^\s<>)"\]]+/g)).map(match => match[0]);
 
 export function validateGroundingReview(value: unknown, input: GroundingInput) {
@@ -130,19 +146,21 @@ export function validateGroundingReview(value: unknown, input: GroundingInput) {
   if (input.conversationDecision &&
       !(review.conversationDecisionCheck === "supported" ||
         (review.conversationDecisionCheck === "revised_to_uncertain" && review.decision === "revise"))) return fail();
+  if (input.conversationDecision?.observationRecovery &&
+      (review.decision !== "revise" || review.conversationDecisionCheck !== "revised_to_uncertain")) return fail();
   if (typeof review.hasRelevantClaims !== "boolean" || !Array.isArray(review.claims) || review.claims.length > 8) return fail();
   if (review.hasRelevantClaims !== (review.claims.length > 0)) return fail();
   const response = review.decision === "accept" ? input.draft : review.response;
   if (review.decision === "accept" && review.response !== null) return fail();
   if (typeof response !== "string" || !response.trim() || Buffer.byteLength(response, "utf8") > GROUNDING_MAX_RESPONSE_BYTES) return fail();
   if (/\[(?:U\d+|A\d+|S\d+|P0)\]/.test(response) ||
-      /"(?:claims|references|hasRelevantClaims|conversationObservation|conversationDecision|conversationDecisionCheck|proposalRef|reportQuote|requestQuote|correctionQuote)"\s*:/.test(response)) return fail();
+      /"(?:claims|references|hasRelevantClaims|conversationObservation|conversationDecision|conversationDecisionCheck|observationRecovery|proposalRef|reportQuote|requestQuote|correctionQuote)"\s*:/.test(response)) return fail();
   const sources = new Map(groundingSources(input).map(source => [source.id, source]));
   const categories = new Set(["reported", "hypothesis", "possibility", "unknown", "scientific", "general"]);
   for (const item of review.claims) {
     if (!item || typeof item !== "object") return fail();
     const claim = item as Record<string, unknown>;
-    if (typeof claim.text !== "string" || !claim.text.trim() || !includesQuote(response, claim.text) ||
+    if (typeof claim.text !== "string" || !claim.text.trim() || !includesFinalQuote(response, claim.text) ||
         !categories.has(String(claim.category)) || !Array.isArray(claim.references) || claim.references.length > 4) return fail();
     const kinds: string[] = [];
     for (const entry of claim.references) {

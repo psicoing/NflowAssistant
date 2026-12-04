@@ -25,7 +25,15 @@ const planSchema = z.object({
   constraints: z.array(z.string().max(100)).max(12),
   requiresSemanticReview: z.literal(true),
 }).strict();
-export type ConversationDecision = z.infer<typeof planSchema>;
+type ObservationField = keyof ConversationObservation;
+export interface ObservationRecovery {
+  historicalFields: ObservationField[];
+  inconsistentLink: boolean;
+  requiredReview: "revise";
+}
+export type ConversationDecision = z.infer<typeof planSchema> & {
+  observationRecovery?: ObservationRecovery;
+};
 
 export class ConversationDecisionError extends Error {
   readonly code = "NUXA_CONVERSATION_DECISION_UNVERIFIED";
@@ -51,13 +59,58 @@ let inFlight = 0;
 const MAX_PARALLEL = 8;
 const MAX_INPUT_BYTES = 40000;
 
+/**
+ * Do not promote an earlier quote to a current observation. Only a quote
+ * actually present in an authorized user turn can be discarded conservatively;
+ * invented quotes and assistant-as-user attributions still fail closed.
+ * Any recovery requires a revised response from the existing semantic reviewer.
+ */
+export function prepareConversationObservation(
+  observation: unknown, history: CostedChatMessage[], currentMessage: string,
+): { observation: ConversationObservation; recovery?: ObservationRecovery } {
+  const parsed = observationSchema.safeParse(observation);
+  if (!parsed.success) throw new ConversationDecisionError();
+  const clean = { ...parsed.data };
+  const recovery: ObservationRecovery = {
+    historicalFields: [], inconsistentLink: false, requiredReview: "revise",
+  };
+  for (const key of ["reportQuote", "requestQuote", "correctionQuote"] as const) {
+    const quote = clean[key];
+    if (!quote) continue;
+    if (!quote.trim()) throw new ConversationDecisionError();
+    if (currentMessage.includes(quote)) continue;
+    if (!history.some(turn => turn.role === "user" && turn.content.includes(quote))) {
+      throw new ConversationDecisionError();
+    }
+    recovery.historicalFields.push(key);
+    clean[key] = "";
+    if (key === "reportQuote") clean.outcome = "unknown";
+    if (key === "requestQuote") clean.request = "unspecified";
+  }
+  if (clean.proposalQuote && (!clean.proposalQuote.trim() ||
+      !history.some(turn => turn.role === "assistant" && turn.content.includes(clean.proposalQuote)))) {
+    throw new ConversationDecisionError();
+  }
+  // No result means no demonstrable result→proposal link. Drop the link,
+  // never manufacture a result or borrow one from an older message.
+  if (clean.link === "explicit" && !clean.reportQuote &&
+      clean.outcome === "unknown" && clean.proposalQuote) {
+    clean.link = "uncertain";
+    recovery.inconsistentLink = true;
+  }
+  return {
+    observation: clean,
+    ...(recovery.historicalFields.length || recovery.inconsistentLink ? { recovery } : {}),
+  };
+}
+
 export async function decideConversation(
   observation: unknown, history: CostedChatMessage[], currentMessage: string,
 ): Promise<ConversationDecision> {
-  const parsed = observationSchema.safeParse(observation);
-  if (!parsed.success || inFlight >= MAX_PARALLEL) throw new ConversationDecisionError();
+  if (inFlight >= MAX_PARALLEL) throw new ConversationDecisionError();
+  const prepared = prepareConversationObservation(observation, history, currentMessage);
   const payload = JSON.stringify({
-    observation: parsed.data, currentMessage,
+    observation: prepared.observation, currentMessage,
     // Only the already authorized, bounded conversation; no profile, database,
     // credentials, file arguments or user-controlled executable/path.
     assistantTurns: history.flatMap((turn, index) => turn.role === "assistant"
@@ -103,8 +156,11 @@ export async function decideConversation(
       child.stdin.end(payload);
     });
     const plan = planSchema.parse(JSON.parse(output));
-    if (JSON.stringify(plan.observation) !== JSON.stringify(parsed.data)) throw new ConversationDecisionError();
-    return plan;
+    if (JSON.stringify(plan.observation) !== JSON.stringify(prepared.observation)) throw new ConversationDecisionError();
+    return {
+      ...plan,
+      ...(prepared.recovery ? { observationRecovery: prepared.recovery } : {}),
+    };
   } catch {
     throw new ConversationDecisionError();
   } finally {

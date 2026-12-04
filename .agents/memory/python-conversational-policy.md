@@ -29,3 +29,16 @@ evitado hipótesis innecesarias.
 sin consumo de pregunta; no aumentar presupuestos ni añadir reglas acumulativas
 para declarar resuelta una limitación semántica. Separar funcionamiento del
 protocolo, calidad de respuesta y evaluación clínica.
+
+La recuperación de una extracción mal coordinada debe reducir su certeza,
+no ampliar lo que se considera evidencia actual, y exigir revisión semántica
+antes de entregar la respuesta.
+
+**Why:** Una evaluación real mostró bloqueos al confundir citas anteriores con
+el mensaje actual. Aceptarlas como actuales resolvería la interrupción a costa
+de una atribución falsa; un caso también reveló una discrepancia de negritas.
+
+**How to apply:** Conservar las fuentes originales y el bloqueo de citas
+inventadas o de autor incorrecto. Distinguir tolerancia de formato en el texto
+de salida de literalidad de las fuentes. Las regresiones con respuestas
+simuladas no acreditan una nueva tasa de éxito de conversaciones reales.

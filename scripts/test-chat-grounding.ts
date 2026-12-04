@@ -20,6 +20,39 @@ const accepted = {
   ],
 };
 assert.equal(validateGroundingReview(accepted, input).response, input.draft);
+const boldDraft = {
+  ...input,
+  draft: "Dejar por escrito que la gestión está pausada por un motivo externo**, no por dejadez tuya.",
+};
+const boldClaim = {
+  decision: "accept", response: null, hasRelevantClaims: true,
+  claims: [{ text: "Dejar por escrito que la gestión está pausada por un motivo externo, no por dejadez tuya.", category: "general", references: [] }],
+};
+// Paired formatting in OUTPUT only; never delete words, unmatched stars, or
+// formatting from a source quotation to make an unsupported citation pass.
+const pairedBoldDraft = { ...boldDraft, draft: "**Dejar por escrito que la gestión está pausada por un motivo externo**, no por dejadez tuya." };
+assert.equal(validateGroundingReview(boldClaim, pairedBoldDraft).response, pairedBoldDraft.draft);
+assert.throws(() => validateGroundingReview(boldClaim, boldDraft), ChatGroundingError);
+assert.throws(() => validateGroundingReview(boldClaim, {
+  ...pairedBoldDraft, draft: "**Dejar por escrito que la gestión está pausada por otro motivo**, no por dejadez tuya.",
+}), ChatGroundingError, "A different word is not a cosmetic mismatch");
+const markedSource = {
+  ...input, userMessage: "No es **miedo**.", history: [], draft: "La persona dice que no es miedo.",
+};
+assert.throws(() => validateGroundingReview({
+  decision: "accept", response: null, hasRelevantClaims: true,
+  claims: [{ text: markedSource.draft, category: "reported", references: [{ id: "U1", quote: "No es miedo." }] }],
+}, markedSource), ChatGroundingError, "Source quotes remain literal even when output matching tolerates bold");
+assert.throws(() => validateGroundingReview({
+  decision: "accept", response: null, hasRelevantClaims: true,
+  claims: [{ text: "Sí me ayudó.", category: "general", references: [] }],
+}, { ...input, draft: "No **me ayudó**." }), ChatGroundingError, "Formatting must not erase a negation");
+for (const draft of ["`**ejemplo**`", "[**ejemplo**](https://example.invalid)", "<b>**ejemplo**</b>", "\\**ejemplo**"]) {
+  assert.throws(() => validateGroundingReview({
+    decision: "accept", response: null, hasRelevantClaims: true,
+    claims: [{ text: draft.replaceAll("**", ""), category: "general", references: [] }],
+  }, { ...input, draft }), ChatGroundingError, "No normalization of code, link, HTML or escaped syntax");
+}
 assert(!JSON.stringify(groundingSources(input)).includes("synthetic-private-field"));
 assert(groundingSources(input).some(source => source.id === "P0"));
 assert(!groundingRequest(input)[0].content.includes(input.userMessage), "User data is not interpolated into trusted instructions.");
