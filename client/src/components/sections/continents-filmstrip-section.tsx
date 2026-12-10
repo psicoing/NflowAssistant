@@ -185,19 +185,19 @@ export default function ContinentsFilmstripSection() {
       data-testid="section-continents-filmstrip"
     >
       {/* Top cinema filmstrip rail */}
-      <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-5 border-b border-white/10">
+      <div className="flex items-center justify-between gap-2 px-3 py-1 sm:px-5 border-b border-white/10">
         <div className="flex items-center gap-2 min-w-0">
           <Globe className="h-3.5 w-3.5 shrink-0 text-[#9ec8b2]" aria-hidden="true" />
           <span className="truncate text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c3d8d1]">
             {t.stripLabel}
           </span>
         </div>
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => scrollStrip(-1)}
             aria-label={t.prev}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15 cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -205,7 +205,7 @@ export default function ContinentsFilmstripSection() {
             type="button"
             onClick={() => scrollStrip(1)}
             aria-label={t.next}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15"
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15 cursor-pointer"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -213,12 +213,33 @@ export default function ContinentsFilmstripSection() {
       </div>
 
       {/* Subtle sprocket perforation line top */}
-      <div className="h-[5px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
+      <div className="h-[4px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
 
-      {/* Narrow & wide interactive cinematic strip */}
+      <style>{`
+        .nuxa-filmstrip-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #9ec8b2 #162321;
+        }
+        .nuxa-filmstrip-scroll::-webkit-scrollbar {
+          height: 8px;
+        }
+        .nuxa-filmstrip-scroll::-webkit-scrollbar-track {
+          background: #162321;
+        }
+        .nuxa-filmstrip-scroll::-webkit-scrollbar-thumb {
+          background: #7da892;
+          border-radius: 999px;
+          border: 1px solid #162321;
+        }
+        .nuxa-filmstrip-scroll::-webkit-scrollbar-thumb:hover {
+          background: #d6e69a;
+        }
+      `}</style>
+
+      {/* Narrow & wide interactive cinematic strip with visible scrollbar */}
       <div
         ref={scrollerRef}
-        className="flex gap-1.5 overflow-x-auto snap-x snap-mandatory px-1.5 py-1.5 md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="nuxa-filmstrip-scroll flex gap-1.5 overflow-x-scroll snap-x snap-mandatory px-1.5 py-1.5"
         onMouseLeave={() => setHoveredId(null)}
       >
         {frames.map((frame, idx) => {
@@ -232,9 +253,7 @@ export default function ContinentsFilmstripSection() {
               onFocus={() => setHoveredId(frame.id)}
               onBlur={() => setHoveredId(null)}
               onClick={() => setActiveIndex(idx)}
-              className={`group relative h-[132px] sm:h-[154px] md:h-[172px] w-[72vw] sm:w-[44vw] md:w-auto shrink-0 md:shrink snap-center overflow-hidden rounded-[6px] border border-white/15 text-left transition-all duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6e69a] cursor-pointer ${
-                isHovered ? "md:flex-[1.85]" : "md:flex-1"
-              }`}
+              className="group relative h-[96px] sm:h-[110px] md:h-[122px] w-[72vw] sm:w-[46vw] md:w-[34vw] lg:w-[30vw] shrink-0 snap-start overflow-hidden rounded-[6px] border border-white/15 text-left transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6e69a] cursor-pointer"
               data-testid={`filmstrip-frame-${frame.id}`}
             >
               <img
@@ -242,8 +261,8 @@ export default function ContinentsFilmstripSection() {
                 alt={frame.alt[lang]}
                 loading="lazy"
                 style={{ objectPosition: frame.objectPosition }}
-                className={`h-full w-full object-cover transition-all duration-500 ease-out ${
-                  isHovered ? "scale-[1.04] brightness-105" : isDimmed ? "brightness-[0.68]" : "brightness-[0.9]"
+                className={`h-full w-full object-cover transition-all duration-300 ease-out ${
+                  isHovered ? "scale-[1.04] brightness-105" : isDimmed ? "brightness-[0.7]" : "brightness-[0.92]"
                 }`}
               />
               <div
@@ -252,29 +271,29 @@ export default function ContinentsFilmstripSection() {
               />
 
               {/* Film frame code top-left */}
-              <span className="pointer-events-none absolute left-2.5 top-2 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#d6e69a] backdrop-blur-xs">
+              <span className="pointer-events-none absolute left-2 top-1.5 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#d6e69a] backdrop-blur-xs">
                 {frame.code}
               </span>
 
               {/* Expand icon top-right on hover */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white/85 opacity-80 transition-opacity group-hover:opacity-100"
+                className="pointer-events-none absolute right-2 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/50 text-white/85 opacity-80 transition-opacity group-hover:opacity-100"
               >
-                <Expand className="h-3 w-3" />
+                <Expand className="h-2.5 w-2.5" />
               </span>
 
               {/* Bottom caption */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-6">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 px-2.5 pb-1.5 pt-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
+                  <span className="text-xs sm:text-sm font-semibold tracking-tight text-white">
                     {frame.name[lang]}
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-[#d6e69a] opacity-0 transition-opacity duration-300 group-hover:opacity-100 hidden sm:inline">
+                  <span className="text-[9px] font-medium uppercase tracking-wider text-[#d6e69a] opacity-0 transition-opacity duration-300 group-hover:opacity-100 hidden sm:inline">
                     {t.viewFrame} ↗
                   </span>
                 </div>
-                <p className="truncate text-[11px] text-[#d3e2da]/90">
+                <p className="truncate text-[10px] text-[#d3e2da]/90">
                   {frame.cities[lang]}
                 </p>
               </div>
@@ -284,7 +303,7 @@ export default function ContinentsFilmstripSection() {
       </div>
 
       {/* Subtle sprocket perforation line bottom */}
-      <div className="h-[5px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
+      <div className="h-[4px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
 
       {/* Interactive Cinema Lightbox */}
       {activeFrame && activeIndex !== null && (
