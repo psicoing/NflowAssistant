@@ -261,3 +261,17 @@ mtime_ms = 1796385885742
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/1a4ba715-5963-4fc9-be1e-e82b9cb9e07b/4321dc42-2e69-4b48-966c-3e3fb2d51787"
 storage_version_token = "1796385933148140"
 content_type = "text/html"
+
+[[outputs]]
+id = "8OX1NRool6ft0AvsaWPw_"
+uri = "file://attached_assets/generated_images/couple_chatting_on_sofa_cozy_wide.png"
+type = "image"
+title = "Imagen principal de la portada con ambos"
+description = "Misma luz cálida, mismo sofá y espacio libre a la izquierda para el sello."
+logical_id = "c6d91f58-cff2-44e5-9f7f-2a1285c82c0b"
+content_hash = "sha256:b3ffb622e60ed9a24ca04930a319710e750230132cdbc5823ca2f886ec130a9c"
+size = 1508686
+mtime_ms = 1796892978494
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:53edd92b-4b6a-4888-b88f-2ec100a6fe20/c6d91f58-cff2-44e5-9f7f-2a1285c82c0b/496d5074-7982-486b-8894-bd61186bc05b"
+storage_version_token = "1796893069621276"
+content_type = "image/png"
