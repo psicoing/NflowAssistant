@@ -1,0 +1,377 @@
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Expand, Globe, X } from "lucide-react";
+import { useLanguageContext } from "@/components/LanguageProvider";
+import americaImg from "@assets/generated_images/continent_america_armchair.jpg";
+import asiaImg from "@assets/generated_images/continent_asia_armchair.jpg";
+import africaImg from "@assets/generated_images/continent_africa_armchair.jpg";
+import oceaniaImg from "@assets/generated_images/continent_oceania_armchair.jpg";
+
+type Lang = "es" | "en" | "fr";
+
+type ContinentFrame = {
+  id: string;
+  image: string;
+  objectPosition: string;
+  code: string;
+  name: Record<Lang, string>;
+  cities: Record<Lang, string>;
+  caption: Record<Lang, string>;
+  alt: Record<Lang, string>;
+};
+
+const frames: ContinentFrame[] = [
+  {
+    id: "america",
+    image: americaImg,
+    objectPosition: "50% 36%",
+    code: "01 · AMÉRICA",
+    name: { es: "América", en: "Americas", fr: "Amériques" },
+    cities: {
+      es: "México · Colombia · Argentina · EE. UU.",
+      en: "Mexico · Colombia · Argentina · USA",
+      fr: "Mexique · Colombie · Argentine · États-Unis",
+    },
+    caption: {
+      es: "Acompañamiento cercano en español, inglés y portugués desde cualquier hogar.",
+      en: "Warm emotional support in Spanish, English and Portuguese from any home.",
+      fr: "Un soutien chaleureux en espagnol, anglais et portugais, depuis chez soi.",
+    },
+    alt: {
+      es: "Hombre latinoamericano relajado en un sillón de cuero usando NUXA en su móvil",
+      en: "Latin American man relaxing in a leather armchair using NUXA on his phone",
+      fr: "Homme latino-américain détendu dans un fauteuil en cuir utilisant NUXA sur son téléphone",
+    },
+  },
+  {
+    id: "asia",
+    image: asiaImg,
+    objectPosition: "50% 34%",
+    code: "02 · ASIA",
+    name: { es: "Asia", en: "Asia", fr: "Asie" },
+    cities: {
+      es: "Tokio · Seúl · Singapur · Taipéi",
+      en: "Tokyo · Seoul · Singapore · Taipei",
+      fr: "Tokyo · Séoul · Singapour · Taipei",
+    },
+    caption: {
+      es: "Un espacio sereno disponible en más de 150 idiomas, adaptado a cada cultura.",
+      en: "A calm space available in over 150 languages, respectful of every culture.",
+      fr: "Un espace apaisant disponible dans plus de 150 langues, adapté à chaque culture.",
+    },
+    alt: {
+      es: "Mujer asiática sentada en un sillón de madera junto a paneles shoji usando NUXA en su móvil",
+      en: "East Asian woman seated in a wooden armchair by shoji screens using NUXA on her phone",
+      fr: "Femme asiatique assise dans un fauteuil en bois près de panneaux shoji utilisant NUXA sur son téléphone",
+    },
+  },
+  {
+    id: "africa",
+    image: africaImg,
+    objectPosition: "50% 38%",
+    code: "03 · ÁFRICA",
+    name: { es: "África", en: "Africa", fr: "Afrique" },
+    cities: {
+      es: "Nairobi · Dakar · Ciudad del Cabo · Casablanca",
+      en: "Nairobi · Dakar · Cape Town · Casablanca",
+      fr: "Nairobi · Dakar · Le Cap · Casablanca",
+    },
+    caption: {
+      es: "Bienestar emocional accesible 24/7 con calidez, privacidad y sin barreras.",
+      en: "Accessible 24/7 emotional wellbeing with warmth, privacy and no barriers.",
+      fr: "Bien-être émotionnel accessible 24h/24 avec chaleur, confidentialité et sans barrières.",
+    },
+    alt: {
+      es: "Mujer africana sonriendo en un sillón tejido en un salón luminoso usando NUXA en su móvil",
+      en: "African woman smiling in a woven armchair in a sunlit living room using NUXA on her phone",
+      fr: "Femme africaine souriante dans un fauteuil tressé dans un salon lumineux utilisant NUXA sur son téléphone",
+    },
+  },
+  {
+    id: "oceania",
+    image: oceaniaImg,
+    objectPosition: "50% 36%",
+    code: "04 · OCEANÍA",
+    name: { es: "Oceanía", en: "Oceania", fr: "Océanie" },
+    cities: {
+      es: "Sídney · Melbourne · Auckland · Pacífico",
+      en: "Sydney · Melbourne · Auckland · Pacific",
+      fr: "Sydney · Melbourne · Auckland · Pacifique",
+    },
+    caption: {
+      es: "Siempre despierto en cualquier huso horario para acompañarte cuando lo necesites.",
+      en: "Always awake in every time zone to support you whenever you need.",
+      fr: "Toujours disponible dans chaque fuseau horaire pour vous accompagner à tout moment.",
+    },
+    alt: {
+      es: "Hombre de Oceanía relajado en un sillón de lino junto a una terraza costera usando NUXA en su móvil",
+      en: "Oceania man relaxing in a linen armchair by a coastal terrace using NUXA on his phone",
+      fr: "Homme d'Océanie détendu dans un fauteuil en lin près d'une terrasse côtière utilisant NUXA sur son téléphone",
+    },
+  },
+];
+
+const uiCopy: Record<
+  Lang,
+  {
+    stripLabel: string;
+    viewFrame: string;
+    close: string;
+    prev: string;
+    next: string;
+  }
+> = {
+  es: {
+    stripLabel: "NUXA en los 5 continentes · Toca un fotograma",
+    viewFrame: "Ampliar",
+    close: "Cerrar",
+    prev: "Anterior",
+    next: "Siguiente",
+  },
+  en: {
+    stripLabel: "NUXA across 5 continents · Tap a frame",
+    viewFrame: "Expand",
+    close: "Close",
+    prev: "Previous",
+    next: "Next",
+  },
+  fr: {
+    stripLabel: "NUXA sur les 5 continents · Touchez une image",
+    viewFrame: "Agrandir",
+    close: "Fermer",
+    prev: "Précédent",
+    next: "Suivant",
+  },
+};
+
+const sprocketStyle: React.CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(90deg, rgba(226, 236, 228, 0.24) 0 10px, transparent 10px 24px)",
+};
+
+export default function ContinentsFilmstripSection() {
+  const { currentLanguage } = useLanguageContext();
+  const lang: Lang =
+    currentLanguage === "en" || currentLanguage === "fr" ? currentLanguage : "es";
+  const t = uiCopy[lang];
+
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveIndex(null);
+      if (e.key === "ArrowRight") setActiveIndex((i) => (i === null ? null : (i + 1) % frames.length));
+      if (e.key === "ArrowLeft")
+        setActiveIndex((i) => (i === null ? null : (i - 1 + frames.length) % frames.length));
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeIndex]);
+
+  const scrollStrip = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * Math.max(240, el.clientWidth * 0.65), behavior: "smooth" });
+  };
+
+  const activeFrame = activeIndex !== null ? frames[activeIndex] : null;
+
+  return (
+    <section
+      aria-label={t.stripLabel}
+      className="relative w-full bg-[#0d1514] text-[#eef4ee] border-y border-[#233633] select-none"
+      data-testid="section-continents-filmstrip"
+    >
+      {/* Top cinema filmstrip rail */}
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-5 border-b border-white/10">
+        <div className="flex items-center gap-2 min-w-0">
+          <Globe className="h-3.5 w-3.5 shrink-0 text-[#9ec8b2]" aria-hidden="true" />
+          <span className="truncate text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c3d8d1]">
+            {t.stripLabel}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 md:hidden">
+          <button
+            type="button"
+            onClick={() => scrollStrip(-1)}
+            aria-label={t.prev}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollStrip(1)}
+            aria-label={t.next}
+            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d6e69a] hover:bg-white/15"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Subtle sprocket perforation line top */}
+      <div className="h-[5px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
+
+      {/* Narrow & wide interactive cinematic strip */}
+      <div
+        ref={scrollerRef}
+        className="flex gap-1.5 overflow-x-auto snap-x snap-mandatory px-1.5 py-1.5 md:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onMouseLeave={() => setHoveredId(null)}
+      >
+        {frames.map((frame, idx) => {
+          const isHovered = hoveredId === frame.id;
+          const isDimmed = hoveredId !== null && !isHovered;
+          return (
+            <button
+              key={frame.id}
+              type="button"
+              onMouseEnter={() => setHoveredId(frame.id)}
+              onFocus={() => setHoveredId(frame.id)}
+              onBlur={() => setHoveredId(null)}
+              onClick={() => setActiveIndex(idx)}
+              className={`group relative h-[132px] sm:h-[154px] md:h-[172px] w-[72vw] sm:w-[44vw] md:w-auto shrink-0 md:shrink snap-center overflow-hidden rounded-[6px] border border-white/15 text-left transition-all duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6e69a] cursor-pointer ${
+                isHovered ? "md:flex-[1.85]" : "md:flex-1"
+              }`}
+              data-testid={`filmstrip-frame-${frame.id}`}
+            >
+              <img
+                src={frame.image}
+                alt={frame.alt[lang]}
+                loading="lazy"
+                style={{ objectPosition: frame.objectPosition }}
+                className={`h-full w-full object-cover transition-all duration-500 ease-out ${
+                  isHovered ? "scale-[1.04] brightness-105" : isDimmed ? "brightness-[0.68]" : "brightness-[0.9]"
+                }`}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+              />
+
+              {/* Film frame code top-left */}
+              <span className="pointer-events-none absolute left-2.5 top-2 rounded bg-black/55 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#d6e69a] backdrop-blur-xs">
+                {frame.code}
+              </span>
+
+              {/* Expand icon top-right on hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white/85 opacity-80 transition-opacity group-hover:opacity-100"
+              >
+                <Expand className="h-3 w-3" />
+              </span>
+
+              {/* Bottom caption */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-6">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-sm sm:text-base font-semibold tracking-tight text-white">
+                    {frame.name[lang]}
+                  </span>
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-[#d6e69a] opacity-0 transition-opacity duration-300 group-hover:opacity-100 hidden sm:inline">
+                    {t.viewFrame} ↗
+                  </span>
+                </div>
+                <p className="truncate text-[11px] text-[#d3e2da]/90">
+                  {frame.cities[lang]}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Subtle sprocket perforation line bottom */}
+      <div className="h-[5px] w-full opacity-70" style={sprocketStyle} aria-hidden="true" />
+
+      {/* Interactive Cinema Lightbox */}
+      {activeFrame && activeIndex !== null && (
+        <div
+          role="presentation"
+          onClick={() => setActiveIndex(null)}
+          className="fixed inset-0 z-[99998] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          data-testid="filmstrip-lightbox"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="filmstrip-lightbox-title"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#101c1a] text-white shadow-2xl"
+          >
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-black">
+              <img
+                src={activeFrame.image}
+                alt={activeFrame.alt[lang]}
+                style={{ objectPosition: activeFrame.objectPosition }}
+                className="h-full w-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setActiveIndex(null)}
+                aria-label={t.close}
+                className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white hover:bg-black/85 transition-colors"
+                data-testid="filmstrip-lightbox-close"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((activeIndex - 1 + frames.length) % frames.length)}
+                aria-label={t.prev}
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 transition-colors"
+                data-testid="filmstrip-lightbox-prev"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveIndex((activeIndex + 1) % frames.length)}
+                aria-label={t.next}
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 transition-colors"
+                data-testid="filmstrip-lightbox-next"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] tracking-[0.14em] text-[#d6e69a]">
+                  {activeFrame.code}
+                </span>
+                <span className="text-xs text-[#a9c2b8]">{activeFrame.cities[lang]}</span>
+              </div>
+              <h3 id="filmstrip-lightbox-title" className="mt-1 text-xl font-semibold text-white">
+                {activeFrame.name[lang]}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#c9dad3]">
+                {activeFrame.caption[lang]}
+              </p>
+
+              <div className="mt-4 flex items-center gap-2">
+                {frames.map((f, idx) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                      idx === activeIndex
+                        ? "bg-[#d6e69a] text-[#122624]"
+                        : "bg-white/10 text-[#c9dad3] hover:bg-white/20"
+                    }`}
+                  >
+                    {f.name[lang]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
