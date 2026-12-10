@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Globe, Heart, Leaf, Moon, Shield, Sparkles, Target, Waves } from "lucide-react";
+import { ResourceOverview } from "./resource-overview";
 import "./resources.css";
 
 export type ResourceView = "main" | "emotional-log" | "affirmation" | "evaluation" | "emotion-history" | "breathing" | "gratitude" | "bad-day" | "grounding" | "bilateral" | "iso-check" | "emotion-wheel" | "body-stress" | "emotion-dashboard" | "bienestar-test" | "programa-7dias" | "meditacion" | "biblioteca" | "fichas-situacion";
 export type ResourceAction = Exclude<ResourceView, "main" | "evaluation"> | "alerts" | "bibliography" | "evaluation-ansiedad" | "evaluation-depresion" | "evaluation-autoestima";
-type Need = "Calmarme" | "Entender emociones" | "Descansar" | "Bienestar laboral";
+export type Need = "Calmarme" | "Entender emociones" | "Descansar" | "Bienestar laboral";
 type ResourceEntry = { id: ResourceAction; title: string; description: string; categories: Need[]; time: string; icon: typeof Heart; tone: string };
 
 export const resourceEntries: ResourceEntry[] = [
@@ -42,6 +43,10 @@ const needs: { label: Need; icon: typeof Heart; note: string }[] = [
 export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (action: ResourceAction) => void; onAssistance: () => void; streak: number }) {
   const [need, setNeed] = useState<Need>("Calmarme");
   const visible = resourceEntries.filter(entry => entry.categories.includes(need));
+  const handleSelectNeed = (targetNeed: Need) => {
+    setNeed(targetNeed);
+    document.getElementById("nr-category")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
     <section aria-labelledby="nr-heading">
       <div className="nr-tools-bar">
@@ -76,6 +81,7 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
         </div>
         <p className="nr-soft-note"><Leaf size={15} /> Puedes volver a elegir otra cosa en cualquier momento.</p>
       </section>
+      <ResourceOverview onOpen={onOpen} onAssistance={onAssistance} onSelectNeed={handleSelectNeed} />
       <aside className="nr-boundary">
         <Heart size={24} aria-hidden="true" />
         <div><strong>Un espacio de bienestar, no una consulta clínica.</strong><p>Si necesitas asistencia, consulta el directorio internacional. En una emergencia, contacta con los servicios locales.</p>
