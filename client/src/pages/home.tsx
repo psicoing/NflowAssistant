@@ -345,7 +345,7 @@ function HomepageConversionBlock() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
-          <div>
+          <div className="min-w-0">
             <div className="mb-4 inline-flex items-center gap-2 border-b border-[#b9cdb7] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#55776a]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#77977e]" aria-hidden="true" />
               {content.eyebrow}
@@ -353,6 +353,7 @@ function HomepageConversionBlock() {
             <h1 id="homepage-conversion-title" className="max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl lg:text-[3.25rem]">
               {content.title} <span className="text-[#557d65]">24/7</span>
             </h1>
+            <ContinentsFilmstripSection embedded />
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#526b68] sm:text-lg">
               {content.description}{" "}
               <HomepageProfessionalDialog currentLanguage={currentLanguage} />
@@ -453,8 +454,6 @@ export default function Home() {
       <main className="pt-16">
 
         <NuxaRobotForestSection />
-
-        <ContinentsFilmstripSection />
 
         <HomepageConversionBlock />
 
