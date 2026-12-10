@@ -87,9 +87,9 @@ function PsychologySeal() {
 
   return (
     <svg
-      width="220" height="220" viewBox="0 0 220 220"
+      viewBox="0 0 220 220"
       aria-label="NUXA Licensed Psychologist Credential Seal"
-      style={{ display: "block" }}
+      className="block w-full h-auto"
     >
       <defs>
         <path id="seal-arc-t" d={topPath} />
@@ -217,11 +217,11 @@ export function NuxaRobotForestSection() {
           data-testid="img-nuxa-hero-cozy"
         />
 
-        {/* Round credential seal — top-left on mobile, centered-left on tablet/desktop */}
+        {/* Round credential seal — compact top-left on mobile, centered-left on tablet/desktop */}
         <div
           translate="no"
           lang="en"
-          className="absolute left-3 top-3 w-[60px] sm:left-[7%] sm:top-1/2 sm:-translate-y-1/2 sm:w-[93px] md:left-[8%] md:w-[107px] select-none pointer-events-none"
+          className="absolute left-3 top-3 w-[54px] sm:left-[7%] sm:top-1/2 sm:-translate-y-1/2 sm:w-[96px] md:left-[8%] md:w-[116px] select-none pointer-events-none"
           style={{ filter: "drop-shadow(0 4px 24px rgba(0,0,0,0.55))" }}
         >
           <PsychologySeal />
