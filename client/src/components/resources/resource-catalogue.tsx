@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Globe, Heart, Leaf, Moon, Shield, Sparkles, Target, Waves } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Feather, Globe, Heart, Leaf, MessageSquare, Moon, Share2, Shield, Sparkles, Target, Waves } from "lucide-react";
 import { ResourceOverview } from "./resource-overview";
 import "./resources.css";
 
-export type ResourceView = "main" | "emotional-log" | "affirmation" | "evaluation" | "emotion-history" | "breathing" | "gratitude" | "bad-day" | "grounding" | "bilateral" | "iso-check" | "emotion-wheel" | "body-stress" | "emotion-dashboard" | "bienestar-test" | "programa-7dias" | "meditacion" | "biblioteca" | "fichas-situacion";
+export type ResourceView = "main" | "emotional-log" | "affirmation" | "evaluation" | "emotion-history" | "breathing" | "gratitude" | "bad-day" | "grounding" | "bilateral" | "iso-check" | "emotion-wheel" | "body-stress" | "emotion-dashboard" | "bienestar-test" | "programa-7dias" | "meditacion" | "biblioteca" | "fichas-situacion" | "ephemeral-vent" | "difficult-conversations" | "whatsapp-cards";
 export type ResourceAction = Exclude<ResourceView, "main" | "evaluation"> | "alerts" | "bibliography" | "evaluation-ansiedad" | "evaluation-depresion" | "evaluation-autoestima";
 export type Need = "Calmarme" | "Entender emociones" | "Descansar" | "Bienestar laboral";
 type ResourceEntry = { id: ResourceAction; title: string; description: string; categories: Need[]; time: string; icon: typeof Heart; tone: string };
 
 export const resourceEntries: ResourceEntry[] = [
+  { id: "ephemeral-vent", title: "Desahogo que desaparece", description: "Escribe sin filtro y suelta el texto: se borra al instante sin guardarse en ningún sitio.", categories: ["Calmarme", "Descansar"], time: "Efímero", icon: Feather, tone: "mint" },
+  { id: "whatsapp-cards", title: "Tarjetas de cómo estoy hoy", description: "Crea una tarjeta amable para enviar por WhatsApp cuando no te salen las palabras.", categories: ["Calmarme", "Entender emociones", "Descansar"], time: "WhatsApp", icon: Share2, tone: "sand" },
+  { id: "difficult-conversations", title: "Borrador de conversaciones difíciles", description: "Prepara qué decir en tres tonos (suave, equilibrado o firme) antes de hablar o escribir.", categories: ["Entender emociones", "Bienestar laboral"], time: "3 tonos", icon: MessageSquare, tone: "lilac" },
   { id: "breathing", title: "Respiración guiada", description: "Tres ritmos para acompañar tu respiración, a tu manera.", categories: ["Calmarme", "Descansar"], time: "A tu ritmo", icon: Activity, tone: "mint" },
   { id: "grounding", title: "Grounding 5-4-3-2-1", description: "Un recorrido sensorial para volver al momento presente.", categories: ["Calmarme"], time: "5 pasos", icon: Eye, tone: "sand" },
   { id: "bad-day", title: "Día Malo", description: "Primeros pasos sencillos para un día que se siente cuesta arriba.", categories: ["Calmarme"], time: "Guía breve", icon: Heart, tone: "rose" },

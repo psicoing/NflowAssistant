@@ -54,6 +54,9 @@ import { useToast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/SEOHead";
 import { ResourceCatalogue, type ResourceAction, type ResourceView } from "@/components/resources/resource-catalogue";
 import { ResourceBreathing } from "@/components/resources/resource-breathing";
+import { ResourceEphemeralVent } from "@/components/resources/resource-ephemeral-vent";
+import { ResourceDifficultConversations } from "@/components/resources/resource-difficult-conversations";
+import { ResourceWhatsAppCards } from "@/components/resources/resource-whatsapp-cards";
 import { WellbeingBanner } from "@/components/resources/wellbeing-banner";
 
 interface Emotion {
@@ -742,6 +745,7 @@ export default function RecursosGratis() {
     if (action === 'programa-7dias') setSelectedPrograma(null);
     if (action === 'meditacion') { window.speechSynthesis?.cancel(); setMeditacionPlayingId(null); }
     setCurrentView(action);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -869,6 +873,39 @@ export default function RecursosGratis() {
       <div className="nuxa-resources">
         <Header />
         <ResourceBreathing onBack={() => setCurrentView('main')} />
+        <Footer />
+      </div>
+    );
+  }
+
+  // Ephemeral Vent View
+  if (currentView === 'ephemeral-vent') {
+    return (
+      <div className="nuxa-resources">
+        <Header />
+        <ResourceEphemeralVent onBack={() => setCurrentView('main')} />
+        <Footer />
+      </div>
+    );
+  }
+
+  // Difficult Conversations Draft View
+  if (currentView === 'difficult-conversations') {
+    return (
+      <div className="nuxa-resources">
+        <Header />
+        <ResourceDifficultConversations onBack={() => setCurrentView('main')} />
+        <Footer />
+      </div>
+    );
+  }
+
+  // WhatsApp Status Cards View
+  if (currentView === 'whatsapp-cards') {
+    return (
+      <div className="nuxa-resources">
+        <Header />
+        <ResourceWhatsAppCards onBack={() => setCurrentView('main')} />
         <Footer />
       </div>
     );

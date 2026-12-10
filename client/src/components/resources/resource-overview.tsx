@@ -62,6 +62,12 @@ const overviewCategories: OverviewCategory[] = [
         icon: "🖐️",
         action: "grounding",
       },
+      {
+        name: "Desahogo que desaparece",
+        desc: "Escribe sin filtro y bórralo al instante sin dejar rastro",
+        icon: "🪶",
+        action: "ephemeral-vent",
+      },
     ],
   },
   {
@@ -152,6 +158,12 @@ const overviewCategories: OverviewCategory[] = [
         icon: "📞",
         action: "assistance",
       },
+      {
+        name: "Tarjetas para WhatsApp",
+        desc: "Avisa cómo estás hoy con una tarjeta amable lista para enviar",
+        icon: "💬",
+        action: "whatsapp-cards",
+      },
     ],
   },
   {
@@ -169,6 +181,12 @@ const overviewCategories: OverviewCategory[] = [
         desc: "6 preguntas para evaluar el riesgo psicosocial de tu puesto",
         icon: "🏢",
         action: "iso-check",
+      },
+      {
+        name: "Conversaciones difíciles",
+        desc: "Tres borradores respetuosos para poner límites o decir que no",
+        icon: "🗣️",
+        action: "difficult-conversations",
       },
     ],
   },
