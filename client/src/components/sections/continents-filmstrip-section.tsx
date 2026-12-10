@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, Globe, X } from "lucide-react";
 import { useLanguageContext } from "@/components/LanguageProvider";
 import americaImg from "@assets/generated_images/continent_america_armchair.jpg";
+import chinaImg from "@assets/generated_images/continent_china_armchair.jpg";
 import asiaImg from "@assets/generated_images/continent_asia_armchair.jpg";
+import russiaImg from "@assets/generated_images/continent_russia_armchair.jpg";
 import africaImg from "@assets/generated_images/continent_africa_armchair.jpg";
 import oceaniaImg from "@assets/generated_images/continent_oceania_armchair.jpg";
 
@@ -21,25 +23,25 @@ type ContinentFrame = {
 
 const frames: ContinentFrame[] = [
   {
-    id: "america",
-    image: americaImg,
-    objectPosition: "50% 36%",
-    code: "01 · AMÉRICA",
-    name: { es: "América", en: "Americas", fr: "Amériques" },
+    id: "china",
+    image: chinaImg,
+    objectPosition: "50% 34%",
+    code: "01 · CHINA",
+    name: { es: "China", en: "China", fr: "Chine" },
     cities: {
-      es: "México · Colombia · Argentina · EE. UU.",
-      en: "Mexico · Colombia · Argentina · USA",
-      fr: "Mexique · Colombie · Argentine · États-Unis",
+      es: "Pekín · Shanghái · Shenzhen · Chengdu",
+      en: "Beijing · Shanghai · Shenzhen · Chengdu",
+      fr: "Pékin · Shanghai · Shenzhen · Chengdu",
     },
     caption: {
-      es: "Acompañamiento cercano en español, inglés y portugués desde cualquier hogar.",
-      en: "Warm emotional support in Spanish, English and Portuguese from any home.",
-      fr: "Un soutien chaleureux en espagnol, anglais et portugais, depuis chez soi.",
+      es: "Apoyo emocional en chino mandarín y más de 150 idiomas, disponible a cualquier hora.",
+      en: "Emotional wellbeing support in Mandarin Chinese and over 150 languages, anytime.",
+      fr: "Soutien émotionnel en chinois mandarin et plus de 150 langues, à toute heure.",
     },
     alt: {
-      es: "Hombre latinoamericano relajado en un sillón de cuero usando NUXA en su móvil",
-      en: "Latin American man relaxing in a leather armchair using NUXA on his phone",
-      fr: "Homme latino-américain détendu dans un fauteuil en cuir utilisant NUXA sur son téléphone",
+      es: "Hombre chino sonriendo en un sillón de madera con tetera tradicional usando NUXA en su móvil",
+      en: "Chinese man smiling in a wooden armchair with a traditional teapot using NUXA on his phone",
+      fr: "Homme chinois souriant dans un fauteuil en bois avec une théière traditionnelle utilisant NUXA sur son téléphone",
     },
   },
   {
@@ -65,10 +67,32 @@ const frames: ContinentFrame[] = [
     },
   },
   {
+    id: "russia",
+    image: russiaImg,
+    objectPosition: "50% 38%",
+    code: "03 · RUSIA",
+    name: { es: "Rusia", en: "Russia", fr: "Russie" },
+    cities: {
+      es: "Moscú · San Petersburgo · Kazán",
+      en: "Moscow · Saint Petersburg · Kazan",
+      fr: "Moscou · Saint-Pétersbourg · Kazan",
+    },
+    caption: {
+      es: "Un refugio cálido en ruso y otros idiomas para conversar en calma cuando lo necesites.",
+      en: "A warm space in Russian and other languages to talk calmly whenever you need.",
+      fr: "Un espace chaleureux en russe et dans d'autres langues pour échanger au calme.",
+    },
+    alt: {
+      es: "Mujer rusa sentada en un sillón verde oliva junto a un ventanal con abedules usando NUXA en su móvil",
+      en: "Russian woman seated in an olive armchair by a birch-lined window using NUXA on her phone",
+      fr: "Femme russe assise dans un fauteuil vert olive près d'une fenêtre bordée de bouleaux utilisant NUXA sur son téléphone",
+    },
+  },
+  {
     id: "africa",
     image: africaImg,
     objectPosition: "50% 38%",
-    code: "03 · ÁFRICA",
+    code: "04 · ÁFRICA",
     name: { es: "África", en: "Africa", fr: "Afrique" },
     cities: {
       es: "Nairobi · Dakar · Ciudad del Cabo · Casablanca",
@@ -90,7 +114,7 @@ const frames: ContinentFrame[] = [
     id: "oceania",
     image: oceaniaImg,
     objectPosition: "50% 36%",
-    code: "04 · OCEANÍA",
+    code: "05 · OCEANÍA",
     name: { es: "Oceanía", en: "Oceania", fr: "Océanie" },
     cities: {
       es: "Sídney · Melbourne · Auckland · Pacífico",
@@ -106,6 +130,28 @@ const frames: ContinentFrame[] = [
       es: "Hombre de Oceanía relajado en un sillón de lino junto a una terraza costera usando NUXA en su móvil",
       en: "Oceania man relaxing in a linen armchair by a coastal terrace using NUXA on his phone",
       fr: "Homme d'Océanie détendu dans un fauteuil en lin près d'une terrasse côtière utilisant NUXA sur son téléphone",
+    },
+  },
+  {
+    id: "america",
+    image: americaImg,
+    objectPosition: "50% 36%",
+    code: "06 · LATINOAMÉRICA",
+    name: { es: "América Latina", en: "Latin America", fr: "Amérique latine" },
+    cities: {
+      es: "México · Colombia · Argentina · Brasil",
+      en: "Mexico · Colombia · Argentina · Brazil",
+      fr: "Mexique · Colombie · Argentine · Brésil",
+    },
+    caption: {
+      es: "Acompañamiento cercano en español y portugués desde cualquier hogar.",
+      en: "Warm emotional support in Spanish and Portuguese from any home.",
+      fr: "Un soutien chaleureux en espagnol et en portugais, depuis chez soi.",
+    },
+    alt: {
+      es: "Hombre latinoamericano relajado en un sillón de cuero usando NUXA en su móvil",
+      en: "Latin American man relaxing in a leather armchair using NUXA on his phone",
+      fr: "Homme latino-américain détendu dans un fauteuil en cuir utilisant NUXA sur son téléphone",
     },
   },
 ];
