@@ -63,6 +63,15 @@
 .nr-more > summary { cursor: pointer; min-height: 48px; font-size: 18px; font-weight: 600; }
 .nr-more[open] > summary { margin-bottom: 24px; }
 .nr-overview { margin: 48px 0 36px; padding-top: 36px; border-top: 1px solid var(--nr-line); }
+.nr-featured-tools { margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--nr-line); }
+.nr-featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.nr-featured-card { display: flex; flex-direction: column; padding: 24px; border-radius: 14px; border: 1px solid #dce6dd; background: rgba(255,255,255,.82); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.nr-featured-card:hover { transform: translateY(-2px); border-color: #9ab5a0; box-shadow: 0 10px 24px rgba(40,75,56,.08); }
+.nr-featured-card h3 { margin: 16px 0 8px; font-size: 19px; letter-spacing: -.025em; font-weight: 600; color: var(--nr-ink); }
+.nr-featured-card p { margin: 0 0 14px; color: #536b5c; font-size: 14px; line-height: 1.55; }
+.nr-featured-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.nr-featured-tags span { padding: 4px 10px; border-radius: 999px; background: #edf3ee; color: #365c49; font-size: 12px; font-weight: 500; }
+.nr-featured-tags span.is-free { background: #dceee2; color: #1f5c4c; font-weight: 600; }
 .nr-overview-header { text-align: center; max-width: 640px; margin: 0 auto 28px; }
 .nr-overview-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #e3eee6; color: #285a42; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
 .nr-overview-header h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.035em; font-weight: 600; color: #1c4437; }
@@ -92,6 +101,9 @@
 .nr-overview-stat-desc { margin: 0; font-size: 12px; color: #536b5c; line-height: 1.45; }
 @media (max-width:700px) {
   .nr-overview { margin-top: 36px; padding-top: 28px; }
+  .nr-featured-tools { margin-bottom: 32px; padding-bottom: 28px; }
+  .nr-featured-grid { grid-template-columns: 1fr; gap: 12px; }
+  .nr-featured-card { padding: 18px 16px; }
   .nr-overview-cat { padding: 18px 16px 12px; }
   .nr-overview-cat-head { flex-direction: column; gap: 12px; }
   .nr-overview-cat-aside { flex-direction: row; }

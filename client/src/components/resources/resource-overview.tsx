@@ -1,7 +1,10 @@
 import {
+  ArrowRight,
   Brain,
   Briefcase,
+  Calculator,
   ChevronRight,
+  ClipboardCheck,
   Heart,
   Shield,
   Sparkles,
@@ -9,6 +12,7 @@ import {
   Sun,
   Wind,
 } from "lucide-react";
+import { Link } from "wouter";
 import type { Need, ResourceAction } from "./resource-catalogue";
 
 type OverviewTool = {
@@ -195,6 +199,57 @@ export function ResourceOverview({
 
   return (
     <section className="nr-overview" aria-labelledby="nr-overview-heading">
+      <div className="nr-featured-tools" aria-labelledby="nr-featured-heading">
+        <div className="nr-overview-header">
+          <span className="nr-overview-badge">
+            <ClipboardCheck size={15} aria-hidden="true" />
+            Herramientas gratuitas
+          </span>
+          <h2 id="nr-featured-heading">Evaluaciones rápidas y calculadoras</h2>
+          <p>Sin registro. Sin tarjeta. Úsalas ahora mismo.</p>
+        </div>
+
+        <div className="nr-featured-grid">
+          <Link href="/test-bienestar" className="nr-featured-card nr-tone-mint" data-testid="card-test-bienestar">
+            <span className="nr-card-icon">
+              <ClipboardCheck size={22} aria-hidden="true" />
+            </span>
+            <h3>Test de Bienestar Emocional</h3>
+            <p>
+              16 preguntas basadas en PHQ-9 y GAD-7. Recibe tu informe personalizado de estado de ánimo y ansiedad en 5 minutos.
+            </p>
+            <div className="nr-featured-tags">
+              <span>16 preguntas</span>
+              <span>5 minutos</span>
+              <span className="is-free">✓ Gratis</span>
+            </div>
+            <span className="nr-card-action">
+              Empezar el test
+              <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
+
+          <Link href="/calculadora-burnout" className="nr-featured-card nr-tone-rose" data-testid="card-calculadora-burnout">
+            <span className="nr-card-icon">
+              <Calculator size={22} aria-hidden="true" />
+            </span>
+            <h3>Calculadora de Burnout</h3>
+            <p>
+              Calcula el coste real del burnout en tu empresa: absentismo, presentismo y rotación. Datos para convencer a dirección.
+            </p>
+            <div className="nr-featured-tags">
+              <span>Para empresas</span>
+              <span>10 sectores</span>
+              <span className="is-free">✓ Gratis</span>
+            </div>
+            <span className="nr-card-action">
+              Calcular ahora
+              <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </div>
+
       <div className="nr-overview-header">
         <span className="nr-overview-badge">
           <Sparkles size={15} aria-hidden="true" />
