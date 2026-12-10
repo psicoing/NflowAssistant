@@ -207,21 +207,21 @@ function PsychologySeal() {
 
 export function NuxaRobotForestSection() {
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden bg-[#1b2b27]">
       <div className="relative w-full">
         {/* Couple chatting on sofa */}
         <img
           src={personChattingCozy}
           alt="Una chica y un chico usando NUXA en un ambiente cálido y acogedor"
-          className="w-full h-auto object-cover object-[center_30%] md:max-h-[45vh]"
+          className="block w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-auto md:h-auto md:max-h-[45vh] object-cover object-[64%_22%] sm:object-[55%_25%] md:object-[center_28%]"
           data-testid="img-nuxa-hero-cozy"
         />
 
-        {/* Round credential seal — overlaid on the left (armchair area) */}
+        {/* Round credential seal — top-left on mobile, centered-left on tablet/desktop */}
         <div
           translate="no"
           lang="en"
-          className="absolute left-[5%] sm:left-[8%] top-1/2 -translate-y-1/2 w-[52px] sm:w-[93px] md:w-[107px] select-none pointer-events-none"
+          className="absolute left-3 top-3 w-[60px] sm:left-[7%] sm:top-1/2 sm:-translate-y-1/2 sm:w-[93px] md:left-[8%] md:w-[107px] select-none pointer-events-none"
           style={{ filter: "drop-shadow(0 4px 24px rgba(0,0,0,0.55))" }}
         >
           <PsychologySeal />
