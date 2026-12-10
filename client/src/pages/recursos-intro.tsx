@@ -1,13 +1,25 @@
+import { useState } from "react";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { SEOHead } from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { EmailCaptureGate } from "@/components/ui/email-capture-gate";
-import { Heart, ArrowRight, AlertTriangle, Phone } from "lucide-react";
+import CrisisSupportModal from "@/components/ui/CrisisSupportModal";
+import { useLanguageContext } from "@/components/LanguageProvider";
+import { Heart, ArrowRight, AlertTriangle, Globe } from "lucide-react";
 import { useLocation } from "wouter";
+
+const globalHelpButtonCopy = {
+  es: "Ayuda urgente · Todos los países",
+  en: "Crisis support · Worldwide",
+  fr: "Aide urgente · Tous les pays",
+} as const;
 
 export default function RecursosIntro() {
   const [, setLocation] = useLocation();
+  const [crisisModalOpen, setCrisisModalOpen] = useState(false);
+  const { currentLanguage } = useLanguageContext();
+  const lang = currentLanguage === "en" || currentLanguage === "fr" ? currentLanguage : "es";
 
   return (
     <div className="min-h-screen bg-nflow-dark">
@@ -60,14 +72,15 @@ export default function RecursosIntro() {
                 no dudes en buscar un psicólogo o contactar con una línea de atención.
               </p>
               <div className="flex justify-center">
-                <a
-                  href="tel:024"
-                  className="inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-gray-950 font-semibold px-8 py-4 text-lg rounded-xl shadow-lg shadow-amber-500/20 transition-colors"
-                  data-testid="button-linea-024"
+                <button
+                  type="button"
+                  onClick={() => setCrisisModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-gray-950 font-semibold px-8 py-4 text-lg rounded-xl shadow-lg shadow-amber-500/20 transition-colors cursor-pointer"
+                  data-testid="button-global-crisis-help"
                 >
-                  <Phone className="w-5 h-5" />
-                  Línea 024 (24h)
-                </a>
+                  <Globe className="w-5 h-5" />
+                  {globalHelpButtonCopy[lang]}
+                </button>
               </div>
             </div>
           </div>
@@ -75,6 +88,10 @@ export default function RecursosIntro() {
 
       </main>
       <Footer />
+      <CrisisSupportModal
+        open={crisisModalOpen}
+        onClose={() => setCrisisModalOpen(false)}
+      />
     </div>
   );
 }
