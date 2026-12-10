@@ -41,7 +41,7 @@ export default function RecursosIntro() {
             </p>
             <Button
               onClick={() => setLocation("/sorteo-recursos")}
-              className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-8 py-4 text-lg rounded-xl"
+              className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold px-8 py-4 h-auto text-lg rounded-xl shadow-lg shadow-emerald-500/20"
             >
               Ir directamente a los recursos
               <ArrowRight className="w-5 h-5 ml-2" />
@@ -49,32 +49,25 @@ export default function RecursosIntro() {
           </div>
         </section>
 
-        <section className="py-16 bg-gradient-to-b from-gray-900 to-gray-950">
+        <section className="py-12 md:py-16 bg-gradient-to-b from-gray-900 to-gray-950">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-br from-emerald-500/10 via-teal-500/10 to-cyan-500/10 border border-emerald-500/20 rounded-3xl p-8 md:p-12 text-center">
               <AlertTriangle className="w-10 h-10 text-amber-400 mx-auto mb-4" />
               <h2 className="text-2xl font-bold text-white mb-4">Una nota importante</h2>
-              <p className="text-gray-300 text-lg leading-relaxed mb-6">
+              <p className="text-gray-300 text-lg leading-relaxed mb-8">
                 Estos recursos son herramientas de apoyo y autocuidado. 
                 <strong className="text-white"> No sustituyen a un profesional de la salud mental.</strong> Si sientes que necesitas ayuda, 
                 no dudes en buscar un psicólogo o contactar con una línea de atención.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button
-                  onClick={() => setLocation("/sorteo-recursos")}
-                  className="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-8 py-4 text-lg rounded-xl"
+              <div className="flex justify-center">
+                <a
+                  href="tel:024"
+                  className="inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-gray-950 font-semibold px-8 py-4 text-lg rounded-xl shadow-lg shadow-amber-500/20 transition-colors"
+                  data-testid="button-linea-024"
                 >
-                  Empezar a explorar
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-                <Button
-                  onClick={() => window.open("tel:024", "_self")}
-                  variant="outline"
-                  className="border-amber-500/50 text-amber-300 hover:bg-amber-500/10 px-8 py-4 text-lg rounded-xl"
-                >
-                  <Phone className="w-5 h-5 mr-2" />
+                  <Phone className="w-5 h-5" />
                   Línea 024 (24h)
-                </Button>
+                </a>
               </div>
             </div>
           </div>
