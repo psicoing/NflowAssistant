@@ -12,4 +12,7 @@ export const organizationSchema = {
   url: SEO_SITE_URL + "/",
   logo: SEO_SITE_URL + "/icon-512.png",
   description: entityDefinition.es.text,
+  sameAs: [
+    "https://www.linkedin.com/in/empordajobs/",
+  ],
 };

@@ -23,7 +23,7 @@ export function SEOHead({
   keywords,
   ogTitle,
   ogDescription,
-  ogImage = 'https://nuxa.life/icon-512.png',
+  ogImage = 'https://nuxa.life/og-nuxa.jpg',
   ogUrl,
   ogType = 'website',
   twitterCard = 'summary_large_image',
@@ -59,9 +59,15 @@ export function SEOHead({
     }
 
     // Open Graph tags
+    updateMetaTag('og:site_name', 'NUXA', true);
     updateMetaTag('og:title', ogTitle || title, true);
     updateMetaTag('og:description', ogDescription || description, true);
     updateMetaTag('og:image', ogImage, true);
+    if (ogImage === 'https://nuxa.life/og-nuxa.jpg') {
+      updateMetaTag('og:image:width', '1200', true);
+      updateMetaTag('og:image:height', '630', true);
+    }
+    updateMetaTag('og:image:alt', ogTitle || title, true);
     updateMetaTag('og:type', ogType, true);
     updateMetaTag('og:locale', language.replace("-", "_"), true);
     if (ogUrl || canonicalUrl) {
@@ -73,6 +79,7 @@ export function SEOHead({
     updateMetaTag('twitter:title', ogTitle || title);
     updateMetaTag('twitter:description', ogDescription || description);
     updateMetaTag('twitter:image', ogImage);
+    updateMetaTag('twitter:image:alt', ogTitle || title);
 
     // Canonical URL
     if (canonicalUrl) {

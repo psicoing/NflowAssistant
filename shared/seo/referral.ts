@@ -1,7 +1,21 @@
 import { isPublishedSeoPath } from "./paths";
 import { isNonIndexablePath } from "./policy";
 
-export type DiscoveryEngine = "google" | "bing" | "chatgpt" | "perplexity" | "copilot" | "gemini" | "claude" | "other_external" | "unknown";
+export type DiscoveryEngine =
+  | "google"
+  | "bing"
+  | "chatgpt"
+  | "perplexity"
+  | "copilot"
+  | "gemini"
+  | "claude"
+  | "linkedin"
+  | "facebook"
+  | "instagram"
+  | "x"
+  | "youtube"
+  | "other_external"
+  | "unknown";
 export type DiscoveryReferral = { engine: DiscoveryEngine; market: "es" | "en-us" | "en-gb" | "fr" };
 const legacyPublic = new Set([
   "/", "/blog", "/blog/1", "/blog/2", "/blog/3", "/recursos",
@@ -23,6 +37,11 @@ const domains: [DiscoveryEngine, string[]][] = [
   ["claude", ["claude.ai"]],
   ["google", ["google.com", "google.es", "google.co.uk", "google.fr", "google.ca", "google.de", "google.com.au"]],
   ["bing", ["bing.com"]],
+  ["linkedin", ["linkedin.com", "lnkd.in"]],
+  ["facebook", ["facebook.com", "fb.com", "m.facebook.com", "l.facebook.com", "lm.facebook.com"]],
+  ["instagram", ["instagram.com", "l.instagram.com"]],
+  ["x", ["x.com", "twitter.com", "t.co"]],
+  ["youtube", ["youtube.com", "youtu.be", "m.youtube.com"]],
 ];
 export function classifyDiscoveryReferral(referrer: string, pathname: string, origin: string): DiscoveryReferral | null {
   if (!isPublicDiscoveryEntry(pathname)) return null;

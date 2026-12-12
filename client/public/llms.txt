@@ -36,9 +36,10 @@ Equivalent adapted guides are linked from each language hub. External sources ar
 
 - Home: https://nuxa.life/
 - Blog: https://nuxa.life/blog
-- Free resources: https://nuxa.life/recursos-gratuitos
-- Resources: https://nuxa.life/recursos
+- Free resources overview (includes international crisis helpline directory modal): https://nuxa.life/recursos-gratuitos
+- Interactive free emotional wellbeing tools (no registration, local to device: ephemeral vent, difficult conversation builder, shareable mood cards, wellbeing & burnout self-checks, guided breathing, 5-4-3-2-1 grounding): https://nuxa.life/recursos
 - Conversation examples: https://nuxa.life/ejemplos-chat
+- Organizations and workplace wellbeing (ISO 45003 alignment): https://nuxa.life/empresa-privada
 - Platform updates: https://nuxa.life/novedades
 - Trial information: https://nuxa.life/prueba-gratis
 - Plans and pricing information: https://nuxa.life/precios

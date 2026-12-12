@@ -47,7 +47,7 @@ interface RouteMeta {
   persistentBody?: boolean;
 }
 
-const OG_IMAGE_DEFAULT = "https://nuxa.life/icon-512.png";
+const OG_IMAGE_DEFAULT = "https://nuxa.life/og-nuxa.jpg";
 const SITE_NAME = "NUXA";
 const SITE_URL = "https://nuxa.life";
 
@@ -317,6 +317,13 @@ const routeMetadata: Record<string, RouteMeta> = {
     description:
       nuxaHomeDescription,
     canonical: `${SITE_URL}/`,
+    alternates: [
+      { hreflang: "es-ES", href: `${SITE_URL}/es/` },
+      { hreflang: "en-US", href: `${SITE_URL}/en-us/` },
+      { hreflang: "en-GB", href: `${SITE_URL}/en-gb/` },
+      { hreflang: "fr-FR", href: `${SITE_URL}/fr/` },
+      { hreflang: "x-default", href: `${SITE_URL}/` },
+    ],
     jsonLd: [orgSchema, webSiteSchema],
     bodyHtml: `
       <main>
@@ -531,34 +538,43 @@ const routeMetadata: Record<string, RouteMeta> = {
       </main>`,
   },
   "/recursos": {
-    title: "Recursos de Salud Mental | Guías y Herramientas NUXA",
+    title: "Recursos Gratuitos de Bienestar Emocional | Herramientas NUXA",
     description:
-      "Accede a recursos gratuitos de salud mental: guías, test de bienestar, técnicas de relajación y herramientas de apoyo emocional de NUXA.",
+      "Herramientas gratuitas de bienestar emocional sin registro: desahogo efímero, borrador de conversaciones difíciles, tarjetas de estado de ánimo, test de bienestar, calculadora de burnout y respiración guiada.",
     canonical: `${SITE_URL}/recursos`,
     jsonLd: orgSchema,
     bodyHtml: `
       <main>
-        <h1>Recursos de Salud Mental — NUXA</h1>
-        <p>Accede a recursos gratuitos de salud mental: guías prácticas, test de bienestar, técnicas de relajación y herramientas de apoyo emocional.</p>
-        <p><a href="/recursos-gratuitos">Ver todos los recursos gratuitos</a></p>
+        <h1>Recursos Gratuitos de Bienestar Emocional — NUXA</h1>
+        <p>Accede sin registro a herramientas prácticas de bienestar emocional y regulación diaria: 100% privado en tu dispositivo. No sustituye atención clínica ni servicios de emergencia.</p>
+        <ul>
+          <li>Desahogo que desaparece: espacio privado para soltar pensamientos sin guardarlos</li>
+          <li>Borrador de conversaciones difíciles: guía paso a paso para poner límites con claridad</li>
+          <li>Tarjetas de cómo estoy hoy: comparte tu estado emocional por WhatsApp sin largas explicaciones</li>
+          <li>Test de Bienestar Emocional y Calculadora de Burnout laboral</li>
+          <li>Respiración guiada (4-7-8, cuadrada y coherencia cardíaca), anclaje 5-4-3-2-1 y diario emocional</li>
+          <li>Directorio internacional de líneas oficiales de ayuda urgente (024, 112 y findahelpline.com)</li>
+        </ul>
+        <p><a href="/recursos-gratuitos">Ver presentación de recursos gratuitos</a> · <a href="/prueba-gratis">Probar NUXA gratis</a></p>
       </main>`,
   },
   "/recursos-gratuitos": {
-    title: "Recursos Gratuitos de Bienestar | NUXA",
+    title: "Recursos Gratuitos de Bienestar Emocional | NUXA",
     description:
-      "Descarga recursos gratuitos de salud mental y bienestar emocional. Guías, ejercicios y herramientas para mejorar tu salud mental sin coste.",
+      "Descubre el espacio de recursos gratuitos de bienestar emocional de NUXA: herramientas interactivas privadas, guías prácticas y acceso a líneas oficiales de ayuda internacional.",
     canonical: `${SITE_URL}/recursos-gratuitos`,
     jsonLd: orgSchema,
     bodyHtml: `
       <main>
-        <h1>Recursos Gratuitos de Bienestar — NUXA</h1>
-        <p>Descarga recursos gratuitos de salud mental y bienestar emocional. Guías, ejercicios y herramientas para mejorar tu salud mental sin coste.</p>
+        <h1>Recursos Gratuitos de Bienestar Emocional — NUXA</h1>
+        <p>Espacio abierto y gratuito con herramientas interactivas de bienestar emocional, regulación diaria y orientación psicoeducativa. Incluye acceso directo a líneas oficiales de ayuda urgente en cualquier país.</p>
         <ul>
-          <li>Guías de manejo de la ansiedad</li>
-          <li>Técnicas de mindfulness y relajación</li>
-          <li>Tests de bienestar emocional</li>
-          <li>Ejercicios de respiración y meditación</li>
+          <li>Desahogo que desaparece y borrador de conversaciones difíciles</li>
+          <li>Tarjetas de estado emocional listas para compartir por WhatsApp</li>
+          <li>Test de bienestar emocional y calculadora de burnout</li>
+          <li>Ejercicios de respiración guiada, anclaje 5-4-3-2-1 y diario de emociones</li>
         </ul>
+        <p><a href="/recursos">Abrir todas las herramientas gratuitas</a></p>
       </main>`,
   },
   "/ejemplos-chat": {
@@ -1040,12 +1056,14 @@ export function injectRouteMetadata(html: string, url: string): string {
   const desc = escAttr(meta.description);
 
   // Build head tags
+  const isDefaultOg = ogImage === OG_IMAGE_DEFAULT;
   const headTags = `
     <!-- Route-specific metadata injected server-side -->
     <title>${title}</title>
     <meta name="description" content="${desc}">
     <link rel="canonical" href="${escAttr(meta.canonical)}">
     <meta name="robots" content="${isNonIndexablePath(routePath) ? "noindex, nofollow" : "index, follow"}">
+    <meta property="og:site_name" content="${SITE_NAME}">
     <meta property="og:locale" content="${(meta.language || "es-ES").replace("-", "_")}">
     ${(meta.alternates || []).map(alternate => `<link rel="alternate" hreflang="${alternate.hreflang}" href="${escAttr(alternate.href)}">`).join("\n    ")}
     <meta property="og:title" content="${title}">
@@ -1053,10 +1071,13 @@ export function injectRouteMetadata(html: string, url: string): string {
     <meta property="og:url" content="${meta.canonical}">
     <meta property="og:type" content="${ogType}">
     <meta property="og:image" content="${ogImage}">
+    ${isDefaultOg ? '<meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">' : ""}
+    <meta property="og:image:alt" content="${title}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${desc}">
-    <meta name="twitter:image" content="${ogImage}">`;
+    <meta name="twitter:image" content="${ogImage}">
+    <meta name="twitter:image:alt" content="${title}">`;
 
   // Build JSON-LD tags
   let ldTags = "";
@@ -1071,10 +1092,12 @@ export function injectRouteMetadata(html: string, url: string): string {
     ldTags = `\n    ${ldTags}`;
   }
 
-  // Strip generic default title/description, inject route-specific head tags
+  // Strip generic default title/description/OG/Twitter tags, inject route-specific head tags
   let result = html
     .replace(/<title>[^<]*<\/title>/g, "")
     .replace(/<meta\s+name="description"[^>]*>/gi, "")
+    .replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, "")
+    .replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, "")
     .replace(/<html\s+lang="[^"]*"/, `<html lang="${meta.language || "es-ES"}"`)
     .replace("</head>", `${headTags}${ldTags}${meta.inlineCss ? `\n<style id="nuxa-international-css">${meta.inlineCss}</style>` : ""}\n  </head>`);
 

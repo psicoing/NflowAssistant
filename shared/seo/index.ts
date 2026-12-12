@@ -87,7 +87,7 @@ export function getPageJsonLd(page: InternationalPage): object[] {
       author: { "@id": organizationSchema["@id"] },
       publisher: { "@id": organizationSchema["@id"] },
       mainEntityOfPage: { "@id": url + "#webpage" },
-      image: SEO_SITE_URL + "/icon-512.png",
+      image: SEO_SITE_URL + "/og-nuxa.jpg",
       citation: page.sources.map(source => source.href),
     });
   }
