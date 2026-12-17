@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { entityDefinition, nuxaHomeDescription } from "@shared/seo/entity-definition";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
-import { Sparkles, ArrowRight, Brain, Calculator, ExternalLink, X, Phone, ShieldCheck, Globe2, Clock3 } from "lucide-react";
+import { Sparkles, ArrowRight, Brain, Calculator, ExternalLink, X, Phone, ShieldCheck, Globe2, Clock3, Copy, Check } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import HeroSection from "@/components/sections/hero-section";
@@ -275,14 +276,33 @@ function AwarenessBanner({ onClose }: { onClose: () => void }) {
 
 function HomepageConversionBlock() {
   const { currentLanguage } = useLanguageContext();
+  const [commercialModalOpen, setCommercialModalOpen] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+  const internationalPhoneDisplay = "+1 781 782 2371";
+  const internationalPhoneHref = "tel:+17817822371";
+
   const copy = {
     es: {
       eyebrow: "Empieza cuando lo necesites",
+      priceBadge: "Desde 2,99 €/mes",
       title: "Un psicólogo en tu bolsillo",
       description: "Habla con NUXA cuando necesites ordenar lo que sientes, sin esperas y sin juicios. Para ti, tu familia o tu equipo.",
       trial: "Probar gratis ahora",
-      call: "Llamar al asistente NUXA",
+      call: "Asistente comercial",
       pricing: "2 consultas gratuitas · Sin tarjeta · Después, desde 2,99 €/mes y sin permanencia",
+      modalTitle: "Asistente comercial de NUXA",
+      modalSubtitle: "Línea telefónica internacional de información comercial",
+      modalPhoneNote: "Teléfono internacional (EE. UU.) · accesible desde cualquier país",
+      modalPurposeTitle: "¿Para qué sirve esta línea?",
+      modalPoints: [
+        "Resolver dudas sobre planes personales (desde 2,99 €/mes), packs de consultas y NUXA AI (20 €/mes).",
+        "Información comercial para empresas, equipos, centros y licencias de bienestar laboral (ISO 45003).",
+        "Orientación rápida sobre cómo funciona NUXA.life y cómo empezar.",
+      ],
+      modalDisclaimer: "Esta línea es únicamente informativa y comercial. No ofrece atención psicológica telefónica: el apoyo emocional con NUXA se realiza dentro de la aplicación.",
+      modalCallNow: "Llamar ahora",
+      modalCopy: "Copiar número",
+      modalCopied: "Número copiado",
       essentials: "NUXA AI",
       aiTagline: "IA pionera en psicología aplicada con motor propio NEURO-PSI.",
       freeTitle: "Motor propio NEURO-PSI",
@@ -296,11 +316,25 @@ function HomepageConversionBlock() {
     },
     en: {
       eyebrow: "Start whenever you need",
+      priceBadge: "From €2.99/mo",
       title: "A psychologist in your pocket",
       description: "Talk to NUXA whenever you need to make sense of how you feel, without waiting or judgement. For you, your family or your team.",
       trial: "Try it free now",
-      call: "Call the NUXA assistant",
+      call: "Commercial assistant",
       pricing: "2 free consultations · No card · Then from €2.99/month, cancel anytime",
+      modalTitle: "NUXA Commercial Assistant",
+      modalSubtitle: "International commercial information phone line",
+      modalPhoneNote: "International number (US) · reachable from any country",
+      modalPurposeTitle: "What is this line for?",
+      modalPoints: [
+        "Questions about personal plans (from €2.99/mo), credit packs, and NUXA AI (€20/mo).",
+        "Commercial info for companies, teams, institutions, and workplace wellbeing licenses (ISO 45003).",
+        "Quick overview of how NUXA.life works and how to get started.",
+      ],
+      modalDisclaimer: "This line is for commercial and general information only. It does not provide psychological support by phone — emotional support takes place inside the app.",
+      modalCallNow: "Call now",
+      modalCopy: "Copy number",
+      modalCopied: "Number copied",
       essentials: "NUXA AI",
       aiTagline: "Pioneer applied psychology AI with proprietary NEURO-PSI engine.",
       freeTitle: "Proprietary NEURO-PSI engine",
@@ -314,11 +348,25 @@ function HomepageConversionBlock() {
     },
     fr: {
       eyebrow: "Commencez quand vous en avez besoin",
+      priceBadge: "Dès 2,99 €/mois",
       title: "Un psychologue dans votre poche",
       description: "Parlez à NUXA lorsque vous avez besoin de comprendre ce que vous ressentez, sans attente et sans jugement. Pour vous, votre famille ou votre équipe.",
       trial: "Essayer gratuitement",
-      call: "Appeler l’assistant NUXA",
+      call: "Assistant commercial",
       pricing: "2 consultations gratuites · Sans carte · Puis dès 2,99 €/mois, sans engagement",
+      modalTitle: "Assistant commercial NUXA",
+      modalSubtitle: "Ligne téléphonique internationale d'information commerciale",
+      modalPhoneNote: "Numéro international (États-Unis) · accessible depuis tout pays",
+      modalPurposeTitle: "À quoi sert cette ligne ?",
+      modalPoints: [
+        "Questions sur les formules personnelles (dès 2,99 €/mois), packs de questions et NUXA AI (20 €/mois).",
+        "Informations commerciales pour entreprises, équipes et licences bien-être au travail (ISO 45003).",
+        "Présentation rapide du fonctionnement de NUXA.life et des modalités d'accès.",
+      ],
+      modalDisclaimer: "Cette ligne est exclusivement informative et commerciale. Elle ne fournit pas d'accompagnement psychologique par téléphone : le soutien émotionnel s'effectue dans l'application.",
+      modalCallNow: "Appeler maintenant",
+      modalCopy: "Copier le numéro",
+      modalCopied: "Numéro copié",
       essentials: "NUXA AI",
       aiTagline: "IA pionnière en psychologie appliquée avec moteur propre NEURO-PSI.",
       freeTitle: "Moteur propre NEURO-PSI",
@@ -340,11 +388,29 @@ function HomepageConversionBlock() {
     });
   };
 
-  const handlePhoneClick = () => {
-    trackEvent("homepage_phone_cta_clicked", {
+  const handleOpenCommercialModal = () => {
+    trackEvent("homepage_commercial_modal_opened", {
       placement: "homepage_hero",
       audience: "individual",
     });
+    setCommercialModalOpen(true);
+  };
+
+  const handlePhoneClick = () => {
+    trackEvent("homepage_phone_cta_clicked", {
+      placement: "homepage_commercial_modal",
+      audience: "individual",
+    });
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(internationalPhoneDisplay);
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard is unavailable
+    }
   };
 
   return (
@@ -355,9 +421,17 @@ function HomepageConversionBlock() {
       <div className="mx-auto max-w-6xl">
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
           <div className="min-w-0">
-            <div className="mb-4 inline-flex items-center gap-2 border-b border-[#b9cdb7] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#55776a]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#77977e]" aria-hidden="true" />
-              {content.eyebrow}
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 border-b border-[#b9cdb7] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#55776a]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#77977e]" aria-hidden="true" />
+                {content.eyebrow}
+              </div>
+              <span
+                className="inline-flex items-center rounded-full border border-[#557d65]/35 bg-[#e6f0e8] px-3 py-1 text-xs font-bold tracking-tight text-[#174f50]"
+                data-testid="badge-pocket-price"
+              >
+                {content.priceBadge}
+              </span>
             </div>
             <h1 id="homepage-conversion-title" className="max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl lg:text-[3.25rem]">
               {content.title} <span className="text-[#557d65]">24/7</span>
@@ -377,18 +451,90 @@ function HomepageConversionBlock() {
                 {content.trial}
                 <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true" />
               </Link>
-              <a
-                href="tel:+17817822371"
-                onClick={handlePhoneClick}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9cb8aa] px-5 py-3 text-sm font-semibold text-[#315e57] transition-colors hover:bg-[#e5eee6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e8176] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f6ef] motion-reduce:transition-none sm:px-6"
+              <button
+                type="button"
+                onClick={handleOpenCommercialModal}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9cb8aa] bg-white/70 px-5 py-3 text-sm font-semibold text-[#315e57] transition-colors hover:bg-[#e5eee6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e8176] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f6ef] motion-reduce:transition-none sm:px-6 cursor-pointer"
+                data-testid="button-commercial-assistant"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {content.call}
-              </a>
+              </button>
             </div>
             <p className="mt-3 text-xs font-medium text-[#647b75]">
               {content.pricing}
             </p>
+
+            <Dialog open={commercialModalOpen} onOpenChange={setCommercialModalOpen}>
+              <DialogContent className="sm:max-w-md border-[#cbded6] bg-[#fafcf8] text-[#173e3d]">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2 text-lg font-semibold text-[#173e3d]">
+                    <Phone className="h-5 w-5 text-[#174f50]" aria-hidden="true" />
+                    {content.modalTitle}
+                  </DialogTitle>
+                  <DialogDescription className="text-sm text-[#526b68]">
+                    {content.modalSubtitle}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 pt-1">
+                  <div className="rounded-xl border border-[#cbded6] bg-[#eef4ee] p-4 text-center">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#55776a]">
+                      {content.modalPhoneNote}
+                    </p>
+                    <p className="mt-1.5 font-mono text-2xl font-bold tracking-tight text-[#143737]" dir="ltr">
+                      {internationalPhoneDisplay}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#55776a]">
+                      {content.modalPurposeTitle}
+                    </p>
+                    <ul className="space-y-1.5 text-sm leading-relaxed text-[#355552]">
+                      {content.modalPoints.map((point) => (
+                        <li key={point} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#557d65]" aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="rounded-lg border border-[#d6e3dc] bg-white px-3 py-2.5 text-xs leading-relaxed text-[#526b68]">
+                    {content.modalDisclaimer}
+                  </p>
+
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <a
+                      href={internationalPhoneHref}
+                      onClick={handlePhoneClick}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#174f50] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#103f42]"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      {content.modalCallNow}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyPhone}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#9cb8aa] bg-white px-4 py-2.5 text-sm font-semibold text-[#315e57] transition-colors hover:bg-[#eef4ee] cursor-pointer"
+                    >
+                      {copiedPhone ? (
+                        <>
+                          <Check className="h-4 w-4 text-[#174f50]" aria-hidden="true" />
+                          {content.modalCopied}
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4" aria-hidden="true" />
+                          {content.modalCopy}
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
 
           <div

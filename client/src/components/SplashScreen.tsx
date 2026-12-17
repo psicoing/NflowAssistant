@@ -8,6 +8,7 @@ const SLIDES = [
     lang: "ES",
     title: "NUXA",
     tagline: "Un psicólogo en tu bolsillo",
+    priceHint: "Desde 2,99 €/mes",
     subtitle: "Apoyo emocional diario y bienestar laboral 24/7",
     cta: "Pruébala gratis y sin tarjeta",
     aiLabel: "NUXA AI",
@@ -21,6 +22,7 @@ const SLIDES = [
     lang: "EN",
     title: "NUXA",
     tagline: "A psychologist in your pocket",
+    priceHint: "From €2.99/mo",
     subtitle: "Daily emotional support & workplace wellbeing 24/7",
     cta: "Try it free, no card required",
     aiLabel: "NUXA AI",
@@ -34,6 +36,7 @@ const SLIDES = [
     lang: "FR",
     title: "NUXA",
     tagline: "Un psychologue dans votre poche",
+    priceHint: "Dès 2,99 €/mois",
     subtitle: "Soutien émotionnel quotidien et bien-être au travail 24h/24",
     cta: "Essayez-la gratuitement, sans carte",
     aiLabel: "NUXA AI",
@@ -135,9 +138,14 @@ export default function SplashScreen({
           {/* Card 1: Un psicólogo en tu bolsillo */}
           <div className="flex flex-col justify-between rounded-2xl border border-indigo-400/35 bg-indigo-950/55 p-4 text-left backdrop-blur-xs">
             <div>
-              <p className="font-serif text-base sm:text-lg italic text-indigo-100">
-                {slide.tagline}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-serif text-base sm:text-lg italic text-indigo-100">
+                  {slide.tagline}
+                </p>
+                <span className="rounded-full border border-indigo-300/35 bg-indigo-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-100">
+                  {slide.priceHint}
+                </span>
+              </div>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300">
                 {slide.subtitle}
               </p>
