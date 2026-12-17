@@ -500,7 +500,18 @@ export default function ChatInterface({
   serviceNotice,
   language = "es"
 }: ChatInterfaceProps) {
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(() => {
+    try {
+      const pending = sessionStorage.getItem("nuxa_ai_pending_prompt");
+      if (pending) {
+        sessionStorage.removeItem("nuxa_ai_pending_prompt");
+        return pending;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return "";
+  });
   const [isTyping, setIsTyping] = useState(false);
   const [responseTime, setResponseTime] = useState<number | null>(null);
   const [characterCount, setCharacterCount] = useState(0);

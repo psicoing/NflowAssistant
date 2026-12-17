@@ -259,7 +259,18 @@ export default function ChatBubbleInterface({
   serviceNotice,
   language = "es"
 }: ChatBubbleInterfaceProps) {
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(() => {
+    try {
+      const pending = sessionStorage.getItem("nuxa_ai_pending_prompt");
+      if (pending) {
+        sessionStorage.removeItem("nuxa_ai_pending_prompt");
+        return pending;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return "";
+  });
   const [characterCount, setCharacterCount] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);

@@ -28,7 +28,18 @@ export default function ChatBriefInterface({
   serviceNotice,
   language = "es",
 }: ChatBriefInterfaceProps) {
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(() => {
+    try {
+      const pending = sessionStorage.getItem("nuxa_ai_pending_prompt");
+      if (pending) {
+        sessionStorage.removeItem("nuxa_ai_pending_prompt");
+        return pending;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return "";
+  });
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 

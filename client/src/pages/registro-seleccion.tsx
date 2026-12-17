@@ -71,6 +71,12 @@ const categorias = [
 
 export default function RegistroSeleccion() {
   const [, setLocation] = useLocation();
+  let pendingPrompt = "";
+  try {
+    pendingPrompt = sessionStorage.getItem("nuxa_ai_pending_prompt") || "";
+  } catch {
+    pendingPrompt = "";
+  }
 
   return (
     <>
@@ -82,6 +88,20 @@ export default function RegistroSeleccion() {
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 py-16 px-4">
         <div className="max-w-4xl mx-auto">
+
+          {pendingPrompt && (
+            <div className="mb-6 rounded-2xl border border-[#234d4c] bg-[#143737] px-5 py-4 text-[#eef5ef] shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#d6e69a]">
+                NUXA AI · NEURO-PSI
+              </p>
+              <p className="mt-1 text-sm font-medium text-white">
+                Tu consulta está guardada. Crea tu cuenta gratis o inicia sesión para recibir la respuesta en el chat completo:
+              </p>
+              <p className="mt-2 rounded-xl bg-white/10 px-3 py-2 text-xs italic text-[#d7e6de]">
+                “{pendingPrompt}”
+              </p>
+            </div>
+          )}
 
           {/* FREE TRIAL banner */}
           <button

@@ -1,4 +1,5 @@
-import { Link } from "wouter";
+import { useRef, useState } from "react";
+import { Link, useLocation } from "wouter";
 import {
   ArrowRight,
   Brain,
@@ -8,6 +9,7 @@ import {
   HeartHandshake,
   Layers,
   Moon,
+  Send,
   ShieldCheck,
   Sparkles,
   Users,
@@ -19,6 +21,7 @@ import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { SEOHead } from "@/components/SEOHead";
 import { useLanguageContext } from "@/components/LanguageProvider";
+import { useAuth } from "@/hooks/useAuth";
 import { trackEvent } from "@/lib/analytics";
 
 type Lang = "es" | "en" | "fr";
@@ -32,6 +35,10 @@ const copy: Record<
     title: string;
     subtitle: string;
     lead: string;
+    promptPlaceholder: string;
+    promptFooter: string;
+    promptSendLabel: string;
+    promptExamples: string[];
     ctaRegister: string;
     ctaTrial: string;
     pillarsTitle: string;
@@ -54,8 +61,17 @@ const copy: Record<
       "Conoce NUXA AI y su motor conversacional propio NEURO-PSI: todas las líneas de psicología aplicada y neurociencia disponibles 24/7 en más de 150 idiomas.",
     eyebrow: "NUXA AI · MOTOR PROPIO NEURO-PSI",
     title: "NUXA AI",
-    subtitle: "Plataforma pionera de psicología aplicada con motor conversacional propio",
+    subtitle: "Te ayuda a ordenar lo que sientes con nuestro motor propio NEURO-PSI",
     lead: "NUXA AI no es un chat genérico: combina modelos de lenguaje con NEURO-PSI, nuestro motor propio que orienta cada conversación según lo que necesitas en ese momento —escucha, comprensión o pasos prácticos— sin repetir propuestas que no te ayudan.",
+    promptPlaceholder: "Escribe tu mensaje…",
+    promptFooter: "Motor NEURO-PSI · Al enviar te llevamos a crear tu cuenta gratis (2 consultas sin tarjeta)",
+    promptSendLabel: "Enviar mensaje a NUXA AI",
+    promptExamples: [
+      "Llevo días con ansiedad antes de dormir",
+      "Cómo poner un límite sin sentirme culpable",
+      "Me siento agotado y saturado en el trabajo",
+      "Solo necesito ordenar lo que siento hoy",
+    ],
     ctaRegister: "Crear cuenta y activar NUXA AI",
     ctaTrial: "Probar 2 consultas gratis",
     pillarsTitle: "Por qué NUXA AI es distinta a un chat genérico",
@@ -163,8 +179,17 @@ const copy: Record<
       "Discover NUXA AI and its proprietary NEURO-PSI conversational engine: applied psychology and neuroscience lines available 24/7 in over 150 languages.",
     eyebrow: "NUXA AI · PROPRIETARY NEURO-PSI ENGINE",
     title: "NUXA AI",
-    subtitle: "Pioneer applied psychology platform with its own conversational engine",
+    subtitle: "Helps you make sense of what you feel with our proprietary NEURO-PSI engine",
     lead: "NUXA AI is not a generic chatbot: it combines language models with NEURO-PSI, our proprietary engine that adapts each reply to what you need right now — listening, clarity, or practical steps — without repeating unhelpful advice.",
+    promptPlaceholder: "Write your message…",
+    promptFooter: "NEURO-PSI engine · Sending takes you to free sign-up (2 free consultations, no card)",
+    promptSendLabel: "Send message to NUXA AI",
+    promptExamples: [
+      "I've been feeling anxious before sleep",
+      "How to set a boundary without guilt",
+      "I feel exhausted and burned out at work",
+      "I just need to sort out how I feel today",
+    ],
     ctaRegister: "Create account & activate NUXA AI",
     ctaTrial: "Try 2 free consultations",
     pillarsTitle: "Why NUXA AI is different from a generic chat",
@@ -272,8 +297,17 @@ const copy: Record<
       "Découvrez NUXA AI et son moteur conversationnel propre NEURO-PSI : toutes les lignes de psychologie appliquée et neurosciences 24h/24 en plus de 150 langues.",
     eyebrow: "NUXA AI · MOTEUR PROPRE NEURO-PSI",
     title: "NUXA AI",
-    subtitle: "Plateforme pionnière de psychologie appliquée avec son propre moteur conversationnel",
+    subtitle: "Vous aide à clarifier ce que vous ressentez grâce au moteur propre NEURO-PSI",
     lead: "NUXA AI n'est pas un chat générique : il associe des modèles de langage à NEURO-PSI, notre moteur propre qui adapte chaque réponse à votre besoin du moment — écoute, compréhension ou étapes concrètes — sans répéter ce qui ne vous aide pas.",
+    promptPlaceholder: "Écrivez votre message…",
+    promptFooter: "Moteur NEURO-PSI · L'envoi vous dirige vers l'inscription gratuite (2 consultations sans carte)",
+    promptSendLabel: "Envoyer le message à NUXA AI",
+    promptExamples: [
+      "Je ressens de l'anxiété avant de dormir",
+      "Comment poser une limite sans culpabiliser",
+      "Je me sens épuisé au travail",
+      "J'ai simplement besoin de clarifier mes émotions",
+    ],
     ctaRegister: "Créer un compte et activer NUXA AI",
     ctaTrial: "Essayer 2 consultations gratuites",
     pillarsTitle: "Pourquoi NUXA AI se distingue d'un chat générique",
@@ -390,6 +424,10 @@ const lineIcons = [
 
 export default function NuxaAiPage() {
   const { currentLanguage } = useLanguageContext();
+  const { isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
+  const [promptText, setPromptText] = useState("");
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const lang: Lang =
     currentLanguage === "en" || currentLanguage === "fr" ? currentLanguage : "es";
   const t = copy[lang];
@@ -398,8 +436,35 @@ export default function NuxaAiPage() {
     trackEvent("nuxa_ai_register_clicked", { source, language: lang });
   };
 
+  const handlePromptSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const trimmed = promptText.trim();
+    try {
+      if (trimmed) {
+        sessionStorage.setItem("nuxa_ai_pending_prompt", trimmed);
+      }
+    } catch {
+      // ignore storage restrictions
+    }
+    trackEvent("nuxa_ai_prompt_submitted", {
+      has_text: Boolean(trimmed),
+      authenticated: isAuthenticated,
+      language: lang,
+    });
+    if (isAuthenticated) {
+      setLocation("/chat");
+    } else {
+      setLocation("/registro?from=nuxa-ai");
+    }
+  };
+
+  const handleExampleClick = (example: string) => {
+    setPromptText(example);
+    textareaRef.current?.focus();
+  };
+
   return (
-    <div className="min-h-screen bg-[#f4f7f2] text-[#173e3d] flex flex-col">
+    <div className="min-h-screen bg-[#f6f8f4] text-[#173e3d] flex flex-col">
       <SEOHead
         title={t.seoTitle}
         description={t.seoDesc}
@@ -409,44 +474,81 @@ export default function NuxaAiPage() {
       <Header />
 
       <main className="flex-1 pt-16">
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-[#133636] text-[#f3f6ef] px-4 py-14 sm:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(158,200,178,0.18),transparent_55%)]"
-          />
-          <div className="relative mx-auto max-w-6xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#9ec8b2]/35 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#d6e69a]">
-              <Brain className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.eyebrow}
+        {/* Clean Claude-style centered NUXA AI prompt hero */}
+        <section className="border-b border-[#d6e3dc] bg-gradient-to-b from-white via-[#f8faf7] to-[#f3f6ef] px-4 py-10 sm:py-16">
+          <div className="mx-auto max-w-4xl">
+            <div className="flex justify-start">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#d6e3dc] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#173e3d] shadow-xs">
+                <Brain className="h-4 w-4 text-[#174f50]" aria-hidden="true" />
+                <span>NUXA AI</span>
+                <span className="rounded-md bg-[#e9efe8] px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#356358]">
+                  NEURO-PSI
+                </span>
+              </div>
             </div>
 
-            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-              {t.title}
-            </h1>
-            <p className="mt-3 max-w-3xl text-xl font-medium text-[#cfe3d8] sm:text-2xl">
-              {t.subtitle}
-            </p>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#d7e6de]/90 sm:text-lg">
-              {t.lead}
-            </p>
+            <div className="mt-8 flex flex-col items-center text-center sm:mt-10">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#cbded6] bg-white shadow-sm">
+                <Sparkles className="h-7 w-7 text-[#174f50]" aria-hidden="true" />
+              </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/registro"
-                onClick={() => handleRegisterClick("hero_register")}
-                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#d6e69a] px-7 py-3 text-sm font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0]"
+              <h1 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#133636] sm:text-5xl">
+                {t.title}
+              </h1>
+              <p className="mt-2 max-w-xl text-base text-[#49635f] sm:text-lg">
+                {t.subtitle}
+              </p>
+
+              {/* Prompt input card */}
+              <form
+                onSubmit={handlePromptSubmit}
+                className="mt-7 w-full max-w-2xl rounded-2xl border border-[#c3d8ce] bg-white p-3 text-left shadow-sm transition-shadow focus-within:border-[#174f50] focus-within:shadow-md sm:p-4"
+                data-testid="form-nuxa-ai-prompt"
               >
-                {t.ctaRegister}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/prueba-gratis"
-                onClick={() => handleRegisterClick("hero_trial")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9ec8b2]/45 px-6 py-3 text-sm font-semibold text-[#eef5ef] transition-colors hover:bg-white/10"
-              >
-                {t.ctaTrial}
-              </Link>
+                <textarea
+                  ref={textareaRef}
+                  rows={2}
+                  value={promptText}
+                  onChange={(e) => setPromptText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handlePromptSubmit();
+                    }
+                  }}
+                  placeholder={t.promptPlaceholder}
+                  aria-label={t.promptPlaceholder}
+                  className="w-full resize-none border-0 bg-transparent px-2 py-1 text-base text-[#173e3d] placeholder:text-[#7c948e] focus:outline-none"
+                  data-testid="input-nuxa-ai-prompt"
+                />
+                <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#ebf1ec] pt-2.5">
+                  <span className="text-[11px] text-[#5e7872] sm:text-xs">
+                    {t.promptFooter}
+                  </span>
+                  <button
+                    type="submit"
+                    aria-label={t.promptSendLabel}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#174f50] text-white transition-colors hover:bg-[#103d3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e8176] cursor-pointer"
+                    data-testid="button-send-nuxa-ai-prompt"
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </form>
+
+              {/* Clickable prompt examples */}
+              <div className="mt-4 flex max-w-2xl flex-wrap justify-center gap-2">
+                {t.promptExamples.map((example) => (
+                  <button
+                    key={example}
+                    type="button"
+                    onClick={() => handleExampleClick(example)}
+                    className="rounded-full border border-[#d6e3dc] bg-white px-3.5 py-1.5 text-xs font-medium text-[#2c514d] transition-colors hover:border-[#557d65] hover:bg-[#eef4ee] cursor-pointer"
+                  >
+                    {example}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
