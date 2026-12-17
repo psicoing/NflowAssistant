@@ -46,10 +46,52 @@ const SLIDES = [
     phoneLabel: "Assistant commercial IA",
     phoneDescription: "Informations sur NUXA",
   },
+  {
+    lang: "DE",
+    title: "NUXA",
+    tagline: "Ein Psychologe in deiner Tasche",
+    priceHint: "Ab 2,99 €/Monat",
+    subtitle: "Tägliche emotionale Unterstützung & Wohlbefinden am Arbeitsplatz 24/7",
+    cta: "Kostenlos testen, ohne Karte",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "Fortschrittliche Psychologie-KI: Studierende, Psychologen, Arbeiten & Wissenschaft",
+    aiMeta: "Starten · 20 €/Monat (130 Fragen)",
+    phoneLabel: "KI-Vertriebsassistent",
+    phoneDescription: "Informationen über NUXA",
+  },
+  {
+    lang: "中文",
+    title: "NUXA",
+    tagline: "口袋里的心理咨询师",
+    priceHint: "低至 2.99 €/月",
+    subtitle: "全天候日常情绪支持与职场心理健康 24/7",
+    cta: "免费试用，无需银行卡",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "前沿心理学 AI：面向学生、心理学者、学术论文与科研期刊",
+    aiMeta: "进入 · 20 €/月（130 个问题）",
+    phoneLabel: "AI 商务助理",
+    phoneDescription: "了解 NUXA 服务",
+  },
+  {
+    lang: "日本語",
+    title: "NUXA",
+    tagline: "ポケットの中の心理カウンセラー",
+    priceHint: "月額 2.99 €〜",
+    subtitle: "毎日の心のケアと職場のメンタルヘルスを24時間サポート",
+    cta: "カード不要で無料体験",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "高度な心理学AI：学生・心理職・論文・科学誌向けに",
+    aiMeta: "始める · 月額20 €（130質問）",
+    phoneLabel: "AI営業アシスタント",
+    phoneDescription: "NUXAのご案内",
+  },
 ];
 
-const TOTAL_DURATION_MS = 12000;
-const SLIDE_DURATION_MS = TOTAL_DURATION_MS / SLIDES.length;
+const SLIDE_DURATION_MS = 1500;
+const TOTAL_DURATION_MS = SLIDES.length * SLIDE_DURATION_MS;
 const NUXA_VOICE_PHONE = "+17817822371";
 const NUXA_VOICE_PHONE_DISPLAY = "+1 781 782 2371";
 
@@ -125,7 +167,7 @@ export default function SplashScreen({
         </div>
       </div>
 
-      <div key={activeSlide} className="w-full px-1 text-center animate-in fade-in duration-500">
+      <div key={activeSlide} className="w-full px-1 text-center animate-in fade-in duration-300">
         <div className="mb-3 flex items-center justify-center gap-2.5">
           <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">{slide.title}</h1>
           <span className="inline-block text-[11px] font-semibold tracking-widest text-indigo-300 bg-indigo-500/10 border border-indigo-400/20 rounded-full px-2.5 py-0.5">
