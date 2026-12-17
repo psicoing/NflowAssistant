@@ -63,6 +63,7 @@ const SectorPublico = lazy(() => import("@/pages/sector-publico"));
 const ControlShell = lazy(() => import("@/pages/control-shell"));
 const CompetenciaNuxa = lazy(() => import("@/pages/competencia-nuxa"));
 const TestBienestar = lazy(() => import("@/pages/test-bienestar"));
+const NuxaAiPage = lazy(() => import("@/pages/nuxa-ai"));
 const CalculadoraBurnout = lazy(() => import("@/pages/calculadora-burnout"));
 const RecursosIntro = lazy(() => import("@/pages/recursos-intro"));
 const SorteoRecursos = lazy(() => import("@/pages/sorteo-recursos"));
@@ -135,6 +136,7 @@ function AuthenticatedRouter() {
     >
       {seoPage ? <InternationalSeoPage /> : <Switch>
         <Route path="/" component={Home} />
+        <Route path="/nuxa-ai" component={NuxaAiPage} />
         <Route path="/ejemplos-chat" component={EjemplosChat} />
         <Route path="/novedades" component={Novedades} />
         <Route path="/recursos" component={RecursosGratis} />

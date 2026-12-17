@@ -18,7 +18,7 @@ export type DiscoveryEngine =
   | "unknown";
 export type DiscoveryReferral = { engine: DiscoveryEngine; market: "es" | "en-us" | "en-gb" | "fr" };
 const legacyPublic = new Set([
-  "/", "/blog", "/blog/1", "/blog/2", "/blog/3", "/recursos",
+  "/", "/nuxa-ai", "/blog", "/blog/1", "/blog/2", "/blog/3", "/recursos",
   "/recursos-gratuitos", "/precios", "/prueba-gratis", "/ejemplos-chat",
   "/nosotros", "/quienes-somos", "/app-movil", "/novedades",
   "/empresa-privada", "/sector-publico", "/control-parental", "/competencia-nuxa",

@@ -35,6 +35,7 @@ Equivalent adapted guides are linked from each language hub. External sources ar
 ## Public information and resources
 
 - Home: https://nuxa.life/
+- NUXA AI (proprietary NEURO-PSI engine and applied psychology lines): https://nuxa.life/nuxa-ai
 - Blog: https://nuxa.life/blog
 - Free resources overview (includes international crisis helpline directory modal): https://nuxa.life/recursos-gratuitos
 - Interactive free emotional wellbeing tools (no registration, local to device: ephemeral vent, difficult conversation builder, shareable mood cards, wellbeing & burnout self-checks, guided breathing, 5-4-3-2-1 grounding): https://nuxa.life/recursos

@@ -5,6 +5,7 @@ import { CONTENT_DATE } from "./types";
  * release, shared by sitemap dates and the explicit IndexNow allowlist. */
 export const updatedLegacySeoPages = [
   { path: "/", updatedAt: "2026-12-12" },
+  { path: "/nuxa-ai", updatedAt: "2026-12-12" },
   { path: "/recursos", updatedAt: "2026-12-12" },
   { path: "/recursos-gratuitos", updatedAt: "2026-12-12" },
   { path: "/blog", updatedAt: CONTENT_DATE },

@@ -1,0 +1,630 @@
+import { Link } from "wouter";
+import {
+  ArrowRight,
+  Brain,
+  CheckCircle2,
+  Compass,
+  Globe2,
+  HeartHandshake,
+  Layers,
+  Moon,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Briefcase,
+  MessageSquareHeart,
+  Activity,
+} from "lucide-react";
+import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
+import { SEOHead } from "@/components/SEOHead";
+import { useLanguageContext } from "@/components/LanguageProvider";
+import { trackEvent } from "@/lib/analytics";
+
+type Lang = "es" | "en" | "fr";
+
+const copy: Record<
+  Lang,
+  {
+    seoTitle: string;
+    seoDesc: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    lead: string;
+    ctaRegister: string;
+    ctaTrial: string;
+    pillarsTitle: string;
+    pillarsLead: string;
+    pillars: { title: string; text: string }[];
+    linesTitle: string;
+    linesLead: string;
+    lineCta: string;
+    lines: { id: string; tag: string; title: string; text: string }[];
+    boundaryTitle: string;
+    boundaryCards: { title: string; text: string; linkLabel: string; href: string; external?: boolean }[];
+    bottomTitle: string;
+    bottomLead: string;
+    bottomNote: string;
+  }
+> = {
+  es: {
+    seoTitle: "NUXA AI | Plataforma pionera de psicología aplicada con motor propio NEURO-PSI",
+    seoDesc:
+      "Conoce NUXA AI y su motor conversacional propio NEURO-PSI: todas las líneas de psicología aplicada y neurociencia disponibles 24/7 en más de 150 idiomas.",
+    eyebrow: "NUXA AI · MOTOR PROPIO NEURO-PSI",
+    title: "NUXA AI",
+    subtitle: "Plataforma pionera de psicología aplicada con motor conversacional propio",
+    lead: "NUXA AI no es un chat genérico: combina modelos de lenguaje con NEURO-PSI, nuestro motor propio que orienta cada conversación según lo que necesitas en ese momento —escucha, comprensión o pasos prácticos— sin repetir propuestas que no te ayudan.",
+    ctaRegister: "Crear cuenta y activar NUXA AI",
+    ctaTrial: "Probar 2 consultas gratis",
+    pillarsTitle: "Por qué NUXA AI es distinta a un chat genérico",
+    pillarsLead: "Cada turno pasa por la política conversacional propia de NEURO-PSI antes de responderte.",
+    pillars: [
+      {
+        title: "Escucha, comprensión o acción práctica",
+        text: "Distingue si hoy solo necesitas desahogarte sin ejercicios, entender qué está pasando o probar una herramienta concreta paso a paso.",
+      },
+      {
+        title: "Seguimiento real sin repetir errores",
+        text: "Registra qué propuso, qué probaste y cómo te fue. Si algo no te sirvió o lo rechazaste, no vuelve a insistir con lo mismo.",
+      },
+      {
+        title: "Corrección inmediata sin excusas",
+        text: "Si corriges una interpretación o cambias de prioridad, el motor ajusta el rumbo en el acto en lugar de defender la respuesta anterior.",
+      },
+      {
+        title: "Seguridad y límites claros",
+        text: "No diagnostica ni sustituye terapia clínica. Si algo te hace sentir peor, detiene la actividad y orienta hacia apoyo profesional humano.",
+      },
+    ],
+    linesTitle: "Todas las líneas de NEURO-PSI en un solo lugar",
+    linesLead: "Elige la línea que más encaja contigo ahora y da el paso al registro para empezar a trabajarla con NUXA AI.",
+    lineCta: "Empezar con esta línea",
+    lines: [
+      {
+        id: "ansiedad",
+        tag: "Regulación emocional",
+        title: "Ansiedad y sobrecarga diaria",
+        text: "Comprensión de los disparadores, técnicas de regulación somática y pautas claras para recuperar calma sin exigencias irreales.",
+      },
+      {
+        id: "estres-laboral",
+        tag: "Entorno laboral · ISO 45003",
+        title: "Estrés laboral y burnout",
+        text: "Gestión de carga mental, desconexión, prevención del desgaste profesional y bienestar psicosocial para personas y equipos.",
+      },
+      {
+        id: "sueno",
+        tag: "Descanso y mente",
+        title: "Sueño y ansiedad nocturna",
+        text: "Rutinas de desaceleración, manejo de pensamientos en bucle antes de dormir y hábitos de descanso sostenibles.",
+      },
+      {
+        id: "relaciones",
+        tag: "Vínculos y comunicación",
+        title: "Relaciones, pareja y límites sin culpa",
+        text: "Preparación de conversaciones difíciles, comunicación asertiva y cuidado de los límites personales en pareja, familia o trabajo.",
+      },
+      {
+        id: "autoestima",
+        tag: "Crecimiento personal",
+        title: "Autoestima, bloqueo y hábitos",
+        text: "Trabajo con la autocrítica, toma de decisiones en momentos de duda y pequeños cambios sostenibles en tu rutina.",
+      },
+      {
+        id: "duelo",
+        tag: "Transiciones vitales",
+        title: "Duelo, rupturas y cambios difíciles",
+        text: "Acompañamiento respetuoso en pérdidas, separaciones o etapas de incertidumbre, sin apresurar tus tiempos.",
+      },
+      {
+        id: "familia",
+        tag: "Familias y jóvenes",
+        title: "Familia, crianza y adolescencia",
+        text: "Orientación psicoeducativa para madres, padres y entorno familiar, con apoyo adaptado y entorno con control parental.",
+      },
+      {
+        id: "neuropsicologia",
+        tag: "Neurociencia aplicada",
+        title: "Neuropsicología, atención y memoria",
+        text: "Comprensión práctica de cómo responde tu cerebro al estrés, la fatiga cognitiva, la atención y la regulación del sistema nervioso.",
+      },
+    ],
+    boundaryTitle: "Un ecosistema claro: IA, recursos abiertos y atención humana",
+    boundaryCards: [
+      {
+        title: "NUXA AI (Motor NEURO-PSI)",
+        text: "Orientación psicoeducativa y bienestar emocional 24/7 en más de 150 idiomas para acompañarte al instante.",
+        linkLabel: "Ir al registro",
+        href: "/registro",
+      },
+      {
+        title: "Recursos gratuitos sin registro",
+        text: "Herramientas inmediatas en tu dispositivo: desahogo efímero, borrador de conversaciones difíciles, tarjetas de estado y respiración.",
+        linkLabel: "Abrir recursos",
+        href: "/recursos",
+      },
+      {
+        title: "Atención profesional humana",
+        text: "NUXA AI no sustituye a un psicólogo colegiado ni a servicios de urgencia. Cuando necesitas atención clínica humana, tienes acceso directo.",
+        linkLabel: "Ver INS NEURONMEG",
+        href: "https://www.neuronmeg.com",
+        external: true,
+      },
+    ],
+    bottomTitle: "Da el primer paso con NUXA AI",
+    bottomLead: "Crea tu cuenta en menos de un minuto o prueba 2 consultas gratis sin tarjeta.",
+    bottomNote: "Disponible 24/7 · Más de 150 idiomas · Sin permanencia",
+  },
+  en: {
+    seoTitle: "NUXA AI | Pioneer Applied Psychology Platform with Proprietary NEURO-PSI Engine",
+    seoDesc:
+      "Discover NUXA AI and its proprietary NEURO-PSI conversational engine: applied psychology and neuroscience lines available 24/7 in over 150 languages.",
+    eyebrow: "NUXA AI · PROPRIETARY NEURO-PSI ENGINE",
+    title: "NUXA AI",
+    subtitle: "Pioneer applied psychology platform with its own conversational engine",
+    lead: "NUXA AI is not a generic chatbot: it combines language models with NEURO-PSI, our proprietary engine that adapts each reply to what you need right now — listening, clarity, or practical steps — without repeating unhelpful advice.",
+    ctaRegister: "Create account & activate NUXA AI",
+    ctaTrial: "Try 2 free consultations",
+    pillarsTitle: "Why NUXA AI is different from a generic chat",
+    pillarsLead: "Every turn runs through NEURO-PSI's proprietary conversational policy before replying.",
+    pillars: [
+      {
+        title: "Listening, understanding, or practical action",
+        text: "Distinguishes whether you simply need to be heard today, want to understand what is happening, or prefer a concrete exercise.",
+      },
+      {
+        title: "Real follow-through without repeating dead ends",
+        text: "Tracks what was suggested, what you tried, and how it went — never repeating rejected or unhelpful proposals.",
+      },
+      {
+        title: "Immediate course correction",
+        text: "If you correct an interpretation or shift priorities, the engine adapts immediately instead of defending a previous reply.",
+      },
+      {
+        title: "Clear boundaries and safety",
+        text: "Never diagnoses or replaces clinical therapy. If anything makes you feel worse, it pauses and points toward human professional support.",
+      },
+    ],
+    linesTitle: "All NEURO-PSI lines in one place",
+    linesLead: "Pick the area that fits you right now and move straight into registration to explore it with NUXA AI.",
+    lineCta: "Start with this line",
+    lines: [
+      {
+        id: "ansiedad",
+        tag: "Emotional regulation",
+        title: "Anxiety & daily overwhelm",
+        text: "Understand triggers, somatic grounding techniques, and realistic steps to regain calm.",
+      },
+      {
+        id: "estres-laboral",
+        tag: "Workplace · ISO 45003",
+        title: "Work stress & burnout",
+        text: "Mental load management, unplugging, burnout prevention, and psychosocial wellbeing for individuals and teams.",
+      },
+      {
+        id: "sueno",
+        tag: "Rest & recovery",
+        title: "Sleep & nighttime anxiety",
+        text: "Wind-down routines, calming racing thoughts at night, and sustainable rest habits.",
+      },
+      {
+        id: "relaciones",
+        tag: "Relationships & communication",
+        title: "Relationships & healthy boundaries",
+        text: "Prepare difficult conversations, assertive communication, and guilt-free personal boundaries.",
+      },
+      {
+        id: "autoestima",
+        tag: "Personal growth",
+        title: "Self-esteem, blocks & habits",
+        text: "Work through self-criticism, decision fatigue, and small sustainable changes in daily life.",
+      },
+      {
+        id: "duelo",
+        tag: "Life transitions",
+        title: "Grief, breakups & major changes",
+        text: "Respectful guidance through loss, separation, or uncertain chapters at your own pace.",
+      },
+      {
+        id: "familia",
+        tag: "Families & youth",
+        title: "Family, parenting & adolescence",
+        text: "Psychoeducational guidance for parents and families, supported by dedicated parental controls.",
+      },
+      {
+        id: "neuropsicologia",
+        tag: "Applied neuroscience",
+        title: "Neuropsychology, focus & memory",
+        text: "Practical understanding of how your brain responds to stress, cognitive fatigue, focus, and nervous system regulation.",
+      },
+    ],
+    boundaryTitle: "A clear ecosystem: AI, free tools, and human care",
+    boundaryCards: [
+      {
+        title: "NUXA AI (NEURO-PSI Engine)",
+        text: "24/7 psychoeducational guidance and emotional wellbeing in over 150 languages.",
+        linkLabel: "Go to sign up",
+        href: "/registro",
+      },
+      {
+        title: "Free tools without sign-up",
+        text: "Instant private tools on your device: ephemeral vent, difficult conversation builder, mood cards, and guided breathing.",
+        linkLabel: "Open resources",
+        href: "/recursos",
+      },
+      {
+        title: "Human professional care",
+        text: "NUXA AI does not replace a licensed psychologist or emergency services. When human clinical care is needed, access is clear.",
+        linkLabel: "Visit INS NEURONMEG",
+        href: "https://www.neuronmeg.com",
+        external: true,
+      },
+    ],
+    bottomTitle: "Take your first step with NUXA AI",
+    bottomLead: "Create your account in under a minute or start with 2 free consultations, no card required.",
+    bottomNote: "Available 24/7 · 150+ languages · Cancel anytime",
+  },
+  fr: {
+    seoTitle: "NUXA AI | Plateforme pionnière de psychologie appliquée avec moteur propre NEURO-PSI",
+    seoDesc:
+      "Découvrez NUXA AI et son moteur conversationnel propre NEURO-PSI : toutes les lignes de psychologie appliquée et neurosciences 24h/24 en plus de 150 langues.",
+    eyebrow: "NUXA AI · MOTEUR PROPRE NEURO-PSI",
+    title: "NUXA AI",
+    subtitle: "Plateforme pionnière de psychologie appliquée avec son propre moteur conversationnel",
+    lead: "NUXA AI n'est pas un chat générique : il associe des modèles de langage à NEURO-PSI, notre moteur propre qui adapte chaque réponse à votre besoin du moment — écoute, compréhension ou étapes concrètes — sans répéter ce qui ne vous aide pas.",
+    ctaRegister: "Créer un compte et activer NUXA AI",
+    ctaTrial: "Essayer 2 consultations gratuites",
+    pillarsTitle: "Pourquoi NUXA AI se distingue d'un chat générique",
+    pillarsLead: "Chaque échange passe par la politique conversationnelle propre de NEURO-PSI.",
+    pillars: [
+      {
+        title: "Écoute, compréhension ou action pratique",
+        text: "Distingue si vous avez besoin d'être écouté, de comprendre ce que vous traversez ou de tester un exercice concret.",
+      },
+      {
+        title: "Suivi réel sans répétition inutile",
+        text: "Prend en compte ce qui a été essayé et ce qui vous a aidé, sans insister sur une piste refusée ou inefficace.",
+      },
+      {
+        title: "Ajustement immédiat",
+        text: "Si vous corrigez une interprétation, le moteur ajuste aussitôt le cap au lieu de défendre sa réponse précédente.",
+      },
+      {
+        title: "Cadre clair et sécurité",
+        text: "Ne pose aucun diagnostic et ne remplace pas un suivi clinique. En cas de malaise accru, il s'arrête et oriente vers un soutien humain.",
+      },
+    ],
+    linesTitle: "Toutes les lignes de NEURO-PSI au même endroit",
+    linesLead: "Choisissez le thème qui vous correspond aujourd'hui et passez directement à l'inscription pour l'explorer avec NUXA AI.",
+    lineCta: "Commencer avec cette ligne",
+    lines: [
+      {
+        id: "ansiedad",
+        tag: "Régulation émotionnelle",
+        title: "Anxiété et surcharge quotidienne",
+        text: "Comprendre les déclencheurs, techniques d'apaisement et repères concrets pour retrouver du calme.",
+      },
+      {
+        id: "estres-laboral",
+        tag: "Travail · ISO 45003",
+        title: "Stress professionnel et burnout",
+        text: "Gestion de la charge mentale, déconnexion et prévention de l'épuisement pour particuliers et équipes.",
+      },
+      {
+        id: "sueno",
+        tag: "Sommeil et récupération",
+        title: "Sommeil et anxiété nocturne",
+        text: "Routines d'apaisement, gestion des ruminations le soir et habitudes de repos durables.",
+      },
+      {
+        id: "relaciones",
+        tag: "Relations et communication",
+        title: "Relations, couple et limites saines",
+        text: "Préparer les conversations difficiles, communication assertive et respect de vos limites.",
+      },
+      {
+        id: "autoestima",
+        tag: "Développement personnel",
+        title: "Estime de soi, blocages et habitudes",
+        text: "Apaiser l'autocritique, clarifier vos choix et avancer par petits pas durables.",
+      },
+      {
+        id: "duelo",
+        tag: "Transitions de vie",
+        title: "Deuil, ruptures et changements",
+        text: "Un accompagnement respectueux dans les pertes, séparations ou périodes d'incertitude.",
+      },
+      {
+        id: "familia",
+        tag: "Familles et jeunes",
+        title: "Famille, parentalité et adolescence",
+        text: "Repères psychoéducatifs pour les parents et les familles, avec contrôle parental dédié.",
+      },
+      {
+        id: "neuropsicologia",
+        tag: "Neurosciences appliquées",
+        title: "Neuropsychologie, attention et mémoire",
+        text: "Comprendre concrètement l'effet du stress, de la fatigue cognitive et la régulation du système nerveux.",
+      },
+    ],
+    boundaryTitle: "Un écosystème clair : IA, ressources libres et suivi humain",
+    boundaryCards: [
+      {
+        title: "NUXA AI (Moteur NEURO-PSI)",
+        text: "Orientation psychoéducative et bien-être émotionnel 24h/24 dans plus de 150 langues.",
+        linkLabel: "S'inscrire",
+        href: "/registro",
+      },
+      {
+        title: "Ressources gratuites sans inscription",
+        text: "Outils immédiats sur votre appareil : défouloir éphémère, brouillon de conversations difficiles, cartes d'humeur et respiration.",
+        linkLabel: "Ouvrir les ressources",
+        href: "/recursos",
+      },
+      {
+        title: "Accompagnement humain professionnel",
+        text: "NUXA AI ne remplace pas un psychologue diplômé ni les urgences. L'accès vers un professionnel reste toujours clair.",
+        linkLabel: "Voir INS NEURONMEG",
+        href: "https://www.neuronmeg.com",
+        external: true,
+      },
+    ],
+    bottomTitle: "Faites le premier pas avec NUXA AI",
+    bottomLead: "Créez votre compte en moins d'une minute ou commencez par 2 consultations gratuites sans carte.",
+    bottomNote: "Disponible 24h/24 · Plus de 150 langues · Sans engagement",
+  },
+};
+
+const lineIcons = [
+  Activity,
+  Briefcase,
+  Moon,
+  MessageSquareHeart,
+  Sparkles,
+  Compass,
+  Users,
+  Brain,
+];
+
+export default function NuxaAiPage() {
+  const { currentLanguage } = useLanguageContext();
+  const lang: Lang =
+    currentLanguage === "en" || currentLanguage === "fr" ? currentLanguage : "es";
+  const t = copy[lang];
+
+  const handleRegisterClick = (source: string) => {
+    trackEvent("nuxa_ai_register_clicked", { source, language: lang });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f4f7f2] text-[#173e3d] flex flex-col">
+      <SEOHead
+        title={t.seoTitle}
+        description={t.seoDesc}
+        canonicalUrl="https://nuxa.life/nuxa-ai"
+        language={lang === "en" ? "en-US" : lang === "fr" ? "fr-FR" : "es-ES"}
+      />
+      <Header />
+
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-[#133636] text-[#f3f6ef] px-4 py-14 sm:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(158,200,178,0.18),transparent_55%)]"
+          />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#9ec8b2]/35 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#d6e69a]">
+              <Brain className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.eyebrow}
+            </div>
+
+            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+              {t.title}
+            </h1>
+            <p className="mt-3 max-w-3xl text-xl font-medium text-[#cfe3d8] sm:text-2xl">
+              {t.subtitle}
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#d7e6de]/90 sm:text-lg">
+              {t.lead}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/registro"
+                onClick={() => handleRegisterClick("hero_register")}
+                className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#d6e69a] px-7 py-3 text-sm font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0]"
+              >
+                {t.ctaRegister}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/prueba-gratis"
+                onClick={() => handleRegisterClick("hero_trial")}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9ec8b2]/45 px-6 py-3 text-sm font-semibold text-[#eef5ef] transition-colors hover:bg-white/10"
+              >
+                {t.ctaTrial}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Motor propio NEURO-PSI pillars */}
+        <section className="px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#55776a]">
+                <Layers className="h-4 w-4" aria-hidden="true" />
+                NEURO-PSI
+              </div>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#173e3d] sm:text-3xl">
+                {t.pillarsTitle}
+              </h2>
+              <p className="mt-2 text-base text-[#526b68]">{t.pillarsLead}</p>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {t.pillars.map((pillar, idx) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-2xl border border-[#d6e3dc] bg-white p-5 shadow-xs"
+                >
+                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#e9efe8] text-xs font-bold text-[#174f50]">
+                    0{idx + 1}
+                  </div>
+                  <h3 className="mt-3 text-base font-semibold text-[#173e3d]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526b68]">
+                    {pillar.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Todas las líneas de NEURO-PSI */}
+        <section className="border-y border-[#cbded6] bg-[#eef3ec] px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl">
+            <div className="max-w-3xl">
+              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#173e3d] sm:text-3xl">
+                {t.linesTitle}
+              </h2>
+              <p className="mt-2 text-base text-[#526b68]">{t.linesLead}</p>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {t.lines.map((line, idx) => {
+                const Icon = lineIcons[idx % lineIcons.length];
+                return (
+                  <Link
+                    key={line.id}
+                    href={`/registro?linea=${line.id}`}
+                    onClick={() => handleRegisterClick(`line_${line.id}`)}
+                    className="group flex flex-col justify-between rounded-2xl border border-[#d6e3dc] bg-[#f8faf7] p-5 transition-all hover:-translate-y-0.5 hover:border-[#557d65] hover:bg-white hover:shadow-sm"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#e4eee6] text-[#174f50]">
+                          <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#557d65]">
+                          {line.tag}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-base font-semibold text-[#173e3d]">
+                        {line.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#526b68]">
+                        {line.text}
+                      </p>
+                    </div>
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#174f50] group-hover:text-[#0f3a3b]">
+                      {t.lineCta}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Clear Ecosystem Boundaries */}
+        <section className="px-4 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#173e3d] sm:text-3xl">
+              {t.boundaryTitle}
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {t.boundaryCards.map((card, i) => (
+                <div
+                  key={card.title}
+                  className="flex flex-col justify-between rounded-2xl border border-[#d6e3dc] bg-white p-5"
+                >
+                  <div>
+                    <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#557d65]">
+                      {i === 0 ? (
+                        <Brain className="h-4 w-4" aria-hidden="true" />
+                      ) : i === 1 ? (
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      <span>0{i + 1}</span>
+                    </div>
+                    <h3 className="text-base font-semibold text-[#173e3d]">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#526b68]">{card.text}</p>
+                  </div>
+                  <div className="mt-4">
+                    {card.external ? (
+                      <a
+                        href={card.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174f50] hover:underline"
+                      >
+                        {card.linkLabel}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={card.href}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174f50] hover:underline"
+                      >
+                        {card.linkLabel}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section className="px-4 pb-16">
+          <div className="mx-auto max-w-6xl rounded-[1.75rem] bg-[#173e3d] px-6 py-10 text-center text-[#f3f6ef] sm:px-10 sm:py-12">
+            <div className="mx-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#d6e69a]">
+              <Globe2 className="h-4 w-4" aria-hidden="true" />
+              NUXA AI
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+              {t.bottomTitle}
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-[#d3e2da] sm:text-base">
+              {t.bottomLead}
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link
+                href="/registro"
+                onClick={() => handleRegisterClick("bottom_register")}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d6e69a] px-7 py-3 text-sm font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0]"
+              >
+                {t.ctaRegister}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/prueba-gratis"
+                onClick={() => handleRegisterClick("bottom_trial")}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9ec8b2]/45 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                {t.ctaTrial}
+              </Link>
+            </div>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-[#b9d4c7]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#d6e69a]" aria-hidden="true" />
+              {t.bottomNote}
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

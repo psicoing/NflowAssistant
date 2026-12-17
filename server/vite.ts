@@ -341,6 +341,41 @@ const routeMetadata: Record<string, RouteMeta> = {
         <p><a href="/prueba-gratis">Prueba NUXA gratis</a> · <a href="/precios">Ver planes y precios</a> · <a href="/ejemplos-chat">Ver ejemplos de conversación</a></p>
       </main>`,
   },
+  "/nuxa-ai": {
+    title: "NUXA AI | Plataforma pionera de psicología aplicada con motor propio NEURO-PSI",
+    description:
+      "Conoce NUXA AI y su motor conversacional propio NEURO-PSI: todas las líneas de psicología aplicada y neurociencia disponibles 24/7 en más de 150 idiomas.",
+    canonical: `${SITE_URL}/nuxa-ai`,
+    jsonLd: [
+      orgSchema,
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "NUXA AI — Plataforma de psicología aplicada con motor propio NEURO-PSI",
+        description:
+          "Plataforma pionera de psicología aplicada y bienestar emocional con motor conversacional propio NEURO-PSI.",
+        url: `${SITE_URL}/nuxa-ai`,
+        publisher: { "@id": orgSchema["@id"] },
+      },
+    ],
+    bodyHtml: `
+      <main>
+        <h1>NUXA AI — Motor propio NEURO-PSI</h1>
+        <p>NUXA AI combina modelos de lenguaje con NEURO-PSI, nuestro motor conversacional propio que distingue si necesitas escucha, comprensión o pasos prácticos, y sigue el resultado real sin repetir propuestas ineficaces. No diagnostica ni sustituye atención clínica profesional.</p>
+        <h2>Líneas de NEURO-PSI</h2>
+        <ul>
+          <li>Ansiedad y sobrecarga diaria</li>
+          <li>Estrés laboral y burnout (ISO 45003)</li>
+          <li>Sueño y ansiedad nocturna</li>
+          <li>Relaciones, pareja y límites sin culpa</li>
+          <li>Autoestima, bloqueo y hábitos</li>
+          <li>Duelo, rupturas y cambios difíciles</li>
+          <li>Familia, crianza y adolescencia</li>
+          <li>Neuropsicología, atención y memoria</li>
+        </ul>
+        <p><a href="/registro">Crear cuenta en NUXA AI</a> · <a href="/prueba-gratis">Probar 2 consultas gratis</a></p>
+      </main>`,
+  },
   "/precios": {
     title: "Plan y Suscripción - NUXA | Planes desde €2.99/mes + Pago Por Uso",
     description:

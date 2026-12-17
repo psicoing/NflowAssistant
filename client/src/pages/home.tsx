@@ -283,13 +283,16 @@ function HomepageConversionBlock() {
       trial: "Probar gratis ahora",
       call: "Llamar al asistente NUXA",
       pricing: "2 consultas gratuitas · Sin tarjeta · Después, desde 2,99 €/mes y sin permanencia",
-      essentials: "Lo esencial, desde el primer día",
-      freeTitle: "2 consultas gratis",
-      freeText: "Sin introducir datos de pago.",
-      languagesTitle: "Más de 150 idiomas",
-      languagesText: "Conecta desde cualquier lugar.",
-      availableTitle: "Siempre disponible",
-      availableText: "De día, de noche y cuando más importa.",
+      essentials: "NUXA AI",
+      aiTagline: "IA pionera en psicología aplicada con motor propio NEURO-PSI.",
+      freeTitle: "Motor propio NEURO-PSI",
+      freeText: "Distingue si necesitas escucha, claridad o pasos prácticos en cada conversación.",
+      languagesTitle: "Todas las líneas de psicología",
+      languagesText: "Ansiedad, estrés laboral, sueño, relaciones, autoestima y neurociencia.",
+      availableTitle: "2 consultas gratis · +150 idiomas",
+      availableText: "Disponible 24/7 sin tarjeta ni permanencia.",
+      discoverAi: "Descubre NUXA AI",
+      registerNow: "Ir a registro",
     },
     en: {
       eyebrow: "Start whenever you need",
@@ -298,13 +301,16 @@ function HomepageConversionBlock() {
       trial: "Try it free now",
       call: "Call the NUXA assistant",
       pricing: "2 free consultations · No card · Then from €2.99/month, cancel anytime",
-      essentials: "The essentials, from day one",
-      freeTitle: "2 free consultations",
-      freeText: "No payment details required.",
-      languagesTitle: "More than 150 languages",
-      languagesText: "Connect from anywhere.",
-      availableTitle: "Always available",
-      availableText: "Day, night and when it matters most.",
+      essentials: "NUXA AI",
+      aiTagline: "Pioneer applied psychology AI with proprietary NEURO-PSI engine.",
+      freeTitle: "Proprietary NEURO-PSI engine",
+      freeText: "Adapts each conversation to listening, clarity, or practical next steps.",
+      languagesTitle: "All psychology & neuroscience lines",
+      languagesText: "Anxiety, work stress, sleep, relationships, self-esteem, and more.",
+      availableTitle: "2 free consultations · 150+ languages",
+      availableText: "Available 24/7 with no card required.",
+      discoverAi: "Discover NUXA AI",
+      registerNow: "Sign up",
     },
     fr: {
       eyebrow: "Commencez quand vous en avez besoin",
@@ -313,13 +319,16 @@ function HomepageConversionBlock() {
       trial: "Essayer gratuitement",
       call: "Appeler l’assistant NUXA",
       pricing: "2 consultations gratuites · Sans carte · Puis dès 2,99 €/mois, sans engagement",
-      essentials: "L’essentiel, dès le premier jour",
-      freeTitle: "2 consultations gratuites",
-      freeText: "Aucune donnée de paiement requise.",
-      languagesTitle: "Plus de 150 langues",
-      languagesText: "Connectez-vous où que vous soyez.",
-      availableTitle: "Toujours disponible",
-      availableText: "De jour, de nuit et lorsque cela compte le plus.",
+      essentials: "NUXA AI",
+      aiTagline: "IA pionnière en psychologie appliquée avec moteur propre NEURO-PSI.",
+      freeTitle: "Moteur propre NEURO-PSI",
+      freeText: "Adapte chaque échange selon votre besoin : écoute, clarté ou étapes concrètes.",
+      languagesTitle: "Toutes les lignes de psychologie",
+      languagesText: "Anxiété, stress au travail, sommeil, relations, estime de soi et neurosciences.",
+      availableTitle: "2 consultations gratuites · 150+ langues",
+      availableText: "Disponible 24h/24 sans carte bancaire.",
+      discoverAi: "Découvrir NUXA AI",
+      registerNow: "S'inscrire",
     },
   } as const;
   const content = copy[currentLanguage as keyof typeof copy] || copy.es;
@@ -382,30 +391,63 @@ function HomepageConversionBlock() {
             </p>
           </div>
 
-          <div className="rounded-[1.5rem] border border-[#d6e3dc] bg-[#e9efe8] p-5 sm:p-6">
-            <p className="mb-4 text-sm font-semibold text-[#234844]">{content.essentials}</p>
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="flex items-start gap-3 rounded-xl bg-[#f4f6ef] p-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 flex-none text-[#557d65]" aria-hidden="true" />
+          <div
+            className="rounded-[1.5rem] border border-[#234d4c] bg-[#143737] p-5 text-[#eef5ef] shadow-md sm:p-6"
+            data-testid="card-nuxa-ai-home"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">
+                <span className="h-2 w-2 rounded-full bg-[#d6e69a]" aria-hidden="true" />
+                {content.essentials}
+              </span>
+              <span className="rounded-full border border-[#9ec8b2]/30 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d6e69a]">
+                NEURO-PSI
+              </span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#cfe2d8] sm:text-sm">
+              {content.aiTagline}
+            </p>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 flex-none text-[#d6e69a]" aria-hidden="true" />
                 <div>
-                  <p className="text-sm font-semibold text-[#234844]">{content.freeTitle}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#647b75]">{content.freeText}</p>
+                  <p className="text-sm font-semibold text-white">{content.freeTitle}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#c6dad0]">{content.freeText}</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl bg-[#f4f6ef] p-3">
-                <Globe2 className="mt-0.5 h-5 w-5 flex-none text-[#557d65]" aria-hidden="true" />
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <Globe2 className="mt-0.5 h-5 w-5 flex-none text-[#d6e69a]" aria-hidden="true" />
                 <div>
-                  <p className="text-sm font-semibold text-[#234844]">{content.languagesTitle}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#647b75]">{content.languagesText}</p>
+                  <p className="text-sm font-semibold text-white">{content.languagesTitle}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#c6dad0]">{content.languagesText}</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl bg-[#f4f6ef] p-3">
-                <Clock3 className="mt-0.5 h-5 w-5 flex-none text-[#557d65]" aria-hidden="true" />
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <Clock3 className="mt-0.5 h-5 w-5 flex-none text-[#d6e69a]" aria-hidden="true" />
                 <div>
-                  <p className="text-sm font-semibold text-[#234844]">{content.availableTitle}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#647b75]">{content.availableText}</p>
+                  <p className="text-sm font-semibold text-white">{content.availableTitle}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#c6dad0]">{content.availableText}</p>
                 </div>
               </div>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/nuxa-ai"
+                onClick={() => trackEvent("nuxa_ai_card_clicked", { target: "nuxa_ai_page" })}
+                className="group inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full bg-[#d6e69a] px-4 py-2 text-xs font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0] sm:text-sm"
+                data-testid="button-discover-nuxa-ai"
+              >
+                {content.discoverAi}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/registro"
+                onClick={() => trackEvent("nuxa_ai_card_clicked", { target: "register" })}
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#9ec8b2]/40 px-4 py-2 text-xs font-semibold text-[#eef5ef] transition-colors hover:bg-white/10 sm:text-sm"
+                data-testid="button-register-nuxa-ai"
+              >
+                {content.registerNow}
+              </Link>
             </div>
           </div>
         </div>
