@@ -41,7 +41,7 @@ const copy: Record<
     promptPlaceholder: string;
     promptFooter: string;
     promptSendLabel: string;
-    promptExamples: string[];
+    promptExamples: { label: string; prompt: string }[];
     ctaRegister: string;
     ctaTrial: string;
     pillarsTitle: string;
@@ -64,16 +64,36 @@ const copy: Record<
       "Accede a NUXA AI y su motor conversacional propio NEURO-PSI por 20 €/mes con un tope de 130 preguntas mensuales en más de 150 idiomas.",
     eyebrow: "NUXA AI · MOTOR PROPIO NEURO-PSI",
     title: "NUXA AI",
-    subtitle: "Te ayuda a ordenar lo que sientes con nuestro motor propio NEURO-PSI",
+    subtitle: "IA avanzada de psicología y neurociencia para estudiantes, psicólogos, trabajos y revistas científicas",
     lead: "NUXA AI no es un chat genérico: combina modelos de lenguaje con NEURO-PSI, nuestro motor propio que orienta cada conversación según lo que necesitas en ese momento —escucha, comprensión o pasos prácticos— sin repetir propuestas que no te ayudan.",
-    promptPlaceholder: "Escribe tu mensaje…",
+    promptPlaceholder: "Pregunta a NUXA AI sobre psicología, estudios, trabajos o revistas científicas…",
     promptFooter: "Suscripción NUXA AI: 20 €/mes · hasta 130 preguntas al mes (sin prueba gratuita)",
     promptSendLabel: "Continuar al acceso de pago NUXA AI",
     promptExamples: [
-      "Llevo días con ansiedad antes de dormir",
-      "Cómo poner un límite sin sentirme culpable",
-      "Me siento agotado y saturado en el trabajo",
-      "Solo necesito ordenar lo que siento hoy",
+      {
+        label: "Habilidades de NUXA AI",
+        prompt: "Explícame las habilidades de NUXA AI y su motor NEURO-PSI en psicología aplicada.",
+      },
+      {
+        label: "Información avanzada",
+        prompt: "Dame información avanzada y actualizada en psicología y neurociencia aplicada.",
+      },
+      {
+        label: "Para estudiantes",
+        prompt: "Ayúdame a estudiar y estructurar un tema universitario de psicología con conceptos clave.",
+      },
+      {
+        label: "Para psicólogos",
+        prompt: "Consulta de apoyo para psicólogos: síntesis de enfoques y evidencia actual sobre un tema.",
+      },
+      {
+        label: "Trabajos",
+        prompt: "Ayúdame a estructurar un trabajo académico (TFG/TFM o ensayo) de psicología con marco teórico.",
+      },
+      {
+        label: "Revistas científicas",
+        prompt: "Oriéntame sobre literatura y hallazgos recientes en revistas científicas de psicología y neurociencia.",
+      },
     ],
     ctaRegister: "Suscribirme a NUXA AI — 20 €/mes",
     ctaTrial: "130 preguntas / mes · Cancela cuando quieras",
@@ -182,16 +202,36 @@ const copy: Record<
       "Discover NUXA AI and its proprietary NEURO-PSI conversational engine: applied psychology and neuroscience lines available 24/7 in over 150 languages.",
     eyebrow: "NUXA AI · PROPRIETARY NEURO-PSI ENGINE",
     title: "NUXA AI",
-    subtitle: "Helps you make sense of what you feel with our proprietary NEURO-PSI engine",
+    subtitle: "Advanced psychology & neuroscience AI for students, psychologists, academic work, and scientific journals",
     lead: "NUXA AI is not a generic chatbot: it combines language models with NEURO-PSI, our proprietary engine that adapts each reply to what you need right now — listening, clarity, or practical steps — without repeating unhelpful advice.",
-    promptPlaceholder: "Write your message…",
+    promptPlaceholder: "Ask NUXA AI about psychology, academic papers, clinical frameworks, or scientific journals…",
     promptFooter: "NUXA AI subscription: €20/month · up to 130 questions per month (no free trial)",
     promptSendLabel: "Continue to NUXA AI subscription",
     promptExamples: [
-      "I've been feeling anxious before sleep",
-      "How to set a boundary without guilt",
-      "I feel exhausted and burned out at work",
-      "I just need to sort out how I feel today",
+      {
+        label: "NUXA AI capabilities",
+        prompt: "Explain NUXA AI's capabilities and how the NEURO-PSI engine works in applied psychology.",
+      },
+      {
+        label: "Advanced information",
+        prompt: "Provide advanced, evidence-based information in applied psychology and neuroscience.",
+      },
+      {
+        label: "For students",
+        prompt: "Help me study and structure a university psychology topic with key frameworks.",
+      },
+      {
+        label: "For psychologists",
+        prompt: "Professional reference for psychologists: synthesize current approaches and evidence on a topic.",
+      },
+      {
+        label: "Academic papers",
+        prompt: "Help me outline a psychology academic paper or thesis with theoretical framework.",
+      },
+      {
+        label: "Scientific journals",
+        prompt: "Guide me through recent findings and literature in psychology and neuroscience journals.",
+      },
     ],
     ctaRegister: "Subscribe to NUXA AI — €20/month",
     ctaTrial: "130 questions / month · Cancel anytime",
@@ -300,16 +340,36 @@ const copy: Record<
       "Découvrez NUXA AI et son moteur conversationnel propre NEURO-PSI : toutes les lignes de psychologie appliquée et neurosciences 24h/24 en plus de 150 langues.",
     eyebrow: "NUXA AI · MOTEUR PROPRE NEURO-PSI",
     title: "NUXA AI",
-    subtitle: "Vous aide à clarifier ce que vous ressentez grâce au moteur propre NEURO-PSI",
+    subtitle: "IA avancée en psychologie et neurosciences pour étudiants, psychologues, travaux et revues scientifiques",
     lead: "NUXA AI n'est pas un chat générique : il associe des modèles de langage à NEURO-PSI, notre moteur propre qui adapte chaque réponse à votre besoin du moment — écoute, compréhension ou étapes concrètes — sans répéter ce qui ne vous aide pas.",
-    promptPlaceholder: "Écrivez votre message…",
+    promptPlaceholder: "Interrogez NUXA AI sur la psychologie, des travaux académiques ou des revues scientifiques…",
     promptFooter: "Abonnement NUXA AI : 20 €/mois · jusqu'à 130 questions par mois (sans essai gratuit)",
     promptSendLabel: "Continuer vers l'abonnement NUXA AI",
     promptExamples: [
-      "Je ressens de l'anxiété avant de dormir",
-      "Comment poser une limite sans culpabiliser",
-      "Je me sens épuisé au travail",
-      "J'ai simplement besoin de clarifier mes émotions",
+      {
+        label: "Capacités de NUXA AI",
+        prompt: "Expliquez les capacités de NUXA AI et le fonctionnement du moteur NEURO-PSI.",
+      },
+      {
+        label: "Information avancée",
+        prompt: "Fournissez une synthèse avancée fondée sur les preuves en psychologie et neurosciences.",
+      },
+      {
+        label: "Pour étudiants",
+        prompt: "Aidez-moi à structurer et réviser un sujet universitaire de psychologie.",
+      },
+      {
+        label: "Pour psychologues",
+        prompt: "Synthèse professionnelle pour psychologues : approches et données actuelles sur un thème.",
+      },
+      {
+        label: "Travaux académiques",
+        prompt: "Aidez-moi à structurer un mémoire ou travail universitaire en psychologie.",
+      },
+      {
+        label: "Revues scientifiques",
+        prompt: "Présentez les avancées récentes issues de revues scientifiques en psychologie et neurosciences.",
+      },
     ],
     ctaRegister: "S'abonner à NUXA AI — 20 €/mois",
     ctaTrial: "130 questions / mois · Sans engagement",
@@ -601,16 +661,16 @@ export default function NuxaAiPage() {
                 <span>20 €/mes · Hasta 130 preguntas/mes</span>
               </div>
 
-              {/* Clickable prompt examples */}
+              {/* Clickable NUXA AI capability buttons */}
               <div className="mt-4 flex max-w-2xl flex-wrap justify-center gap-2">
                 {t.promptExamples.map((example) => (
                   <button
-                    key={example}
+                    key={example.label}
                     type="button"
-                    onClick={() => handleExampleClick(example)}
-                    className="rounded-full border border-[#d6e3dc] bg-white px-3.5 py-1.5 text-xs font-medium text-[#2c514d] transition-colors hover:border-[#557d65] hover:bg-[#eef4ee] cursor-pointer"
+                    onClick={() => handleExampleClick(example.prompt)}
+                    className="rounded-full border border-[#d6e3dc] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1d4542] transition-colors hover:border-[#174f50] hover:bg-[#e9f2ec] cursor-pointer"
                   >
-                    {example}
+                    {example.label}
                   </button>
                 ))}
               </div>
