@@ -8,10 +8,12 @@ const SLIDES = [
     lang: "ES",
     title: "NUXA",
     tagline: "Un psicólogo en tu bolsillo",
-    subtitle: "Tu app de salud mental y riesgos laborales",
+    subtitle: "Apoyo emocional diario y bienestar laboral 24/7",
     cta: "Pruébala gratis y sin tarjeta",
-    aiLabel: "NUXA AI · NEURO-PSI",
-    aiMeta: "20 €/mes · 130 preguntas",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "IA avanzada de psicología: estudiantes, psicólogos, trabajos y ciencia",
+    aiMeta: "Entrar · 20 €/mes (130 preguntas)",
     phoneLabel: "Asistente comercial de IA",
     phoneDescription: "Información sobre NUXA",
   },
@@ -19,10 +21,12 @@ const SLIDES = [
     lang: "EN",
     title: "NUXA",
     tagline: "A psychologist in your pocket",
-    subtitle: "Your mental health & workplace wellbeing app",
+    subtitle: "Daily emotional support & workplace wellbeing 24/7",
     cta: "Try it free, no card required",
-    aiLabel: "NUXA AI · NEURO-PSI",
-    aiMeta: "€20/mo · 130 questions",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "Advanced psychology AI: students, psychologists, papers & science",
+    aiMeta: "Enter · €20/mo (130 questions)",
     phoneLabel: "AI sales assistant",
     phoneDescription: "Information about NUXA",
   },
@@ -30,10 +34,12 @@ const SLIDES = [
     lang: "FR",
     title: "NUXA",
     tagline: "Un psychologue dans votre poche",
-    subtitle: "Votre application de santé mentale et de risques psychosociaux",
+    subtitle: "Soutien émotionnel quotidien et bien-être au travail 24h/24",
     cta: "Essayez-la gratuitement, sans carte",
-    aiLabel: "NUXA AI · NEURO-PSI",
-    aiMeta: "20 €/mois · 130 questions",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "IA avancée de psychologie : étudiants, psychologues, travaux et science",
+    aiMeta: "Entrer · 20 €/mois (130 questions)",
     phoneLabel: "Assistant commercial IA",
     phoneDescription: "Informations sur NUXA",
   },
@@ -86,11 +92,8 @@ export default function SplashScreen({
       role="status"
       aria-live="polite"
     >
-      <div className="my-auto flex w-full shrink-0 flex-col items-center">
-      <p key={`tagline-${activeSlide}`} className="mb-5 max-w-md px-6 text-center font-serif text-base sm:text-lg font-normal italic leading-relaxed tracking-[0.025em] text-indigo-100/95 animate-in fade-in duration-500">
-        {slide.tagline}
-      </p>
-      <div className="mb-4 flex items-center gap-2.5 sm:mb-5">
+      <div className="my-auto flex w-full max-w-2xl shrink-0 flex-col items-center">
+      <div className="mb-3 flex items-center gap-2.5 sm:mb-4">
         {[
           { code: "eu", label: "Unión Europea" },
           { code: "gb", label: "Reino Unido" },
@@ -103,69 +106,96 @@ export default function SplashScreen({
             srcSet={`https://flagcdn.com/w80/${flag.code}.png 2x`}
             alt={flag.label}
             title={flag.label}
-            className="w-8 h-6 object-cover rounded-sm shadow-md ring-1 ring-white/20"
+            className="w-7 h-5 object-cover rounded-sm shadow-md ring-1 ring-white/20"
           />
         ))}
       </div>
 
-      <div className="mb-4 flex items-center gap-6 sm:mb-5">
-        <div className="flex items-center gap-3">
-          <img src="/favicon.png" alt="NUXA" className="w-14 h-14 rounded-2xl shadow-lg shadow-indigo-500/30" />
-          <img src="/icon-boy.png" alt="NUXA" className="w-14 h-14 rounded-2xl shadow-lg shadow-indigo-500/30" />
+      <div className="mb-3 flex items-center gap-5 sm:mb-4">
+        <div className="flex items-center gap-2.5">
+          <img src="/favicon.png" alt="NUXA" className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-indigo-500/30" />
+          <img src="/icon-boy.png" alt="NUXA" className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-indigo-500/30" />
         </div>
         {/* Official credential seal */}
         <div translate="no" lang="en" className="opacity-90">
-          <PsychologySeal size={90} />
+          <PsychologySeal size={82} />
         </div>
       </div>
 
-      <div key={activeSlide} className="max-w-lg px-3 text-center animate-in fade-in duration-500">
-        <span className="inline-block text-[11px] font-semibold tracking-widest text-indigo-300 bg-indigo-500/10 border border-indigo-400/20 rounded-full px-3 py-1 mb-4">
-          {slide.lang}
-        </span>
-        <h1 className="text-4xl font-bold text-white mb-3 tracking-tight">{slide.title}</h1>
-        <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-4">{slide.subtitle}</p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-          <Link
-            href="/prueba-gratis"
-            onClick={(e) => {
-              trackEvent("free_trial_cta_clicked", {
-                language: slide.lang.toLowerCase(),
-                placement: "splash",
-              });
-              if (onNavigate) {
-                e.preventDefault();
-                onNavigate("/prueba-gratis");
-              }
-            }}
-            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-indigo-500/25 transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-950"
-          >
-            {slide.cta}
-          </Link>
-          <Link
-            href="/nuxa-ai"
-            onClick={(e) => {
-              trackEvent("nuxa_ai_cta_clicked", {
-                language: slide.lang.toLowerCase(),
-                placement: "splash",
-              });
-              if (onNavigate) {
-                e.preventDefault();
-                onNavigate("/nuxa-ai");
-              }
-            }}
-            className="inline-flex flex-col items-center justify-center rounded-xl border border-[#9ec8b2]/65 bg-[#143737]/90 px-4 py-2 text-center shadow-[0_0_16px_rgba(158,200,178,0.22)] transition-all hover:-translate-y-0.5 hover:border-[#d6e69a] hover:bg-[#194747] focus:outline-none focus:ring-2 focus:ring-[#d6e69a] focus:ring-offset-2 focus:ring-offset-slate-950"
-            data-testid="button-splash-nuxa-ai"
-          >
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold tracking-wide text-[#d6e69a]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d6e69a]" aria-hidden="true" />
-              {slide.aiLabel}
-            </span>
-            <span className="text-[11px] font-medium text-[#d7e6de]">
-              {slide.aiMeta}
-            </span>
-          </Link>
+      <div key={activeSlide} className="w-full px-1 text-center animate-in fade-in duration-500">
+        <div className="mb-3 flex items-center justify-center gap-2.5">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">{slide.title}</h1>
+          <span className="inline-block text-[11px] font-semibold tracking-widest text-indigo-300 bg-indigo-500/10 border border-indigo-400/20 rounded-full px-2.5 py-0.5">
+            {slide.lang}
+          </span>
         </div>
+
+        {/* Two clearly separated product cards */}
+        <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* Card 1: Un psicólogo en tu bolsillo */}
+          <div className="flex flex-col justify-between rounded-2xl border border-indigo-400/35 bg-indigo-950/55 p-4 text-left backdrop-blur-xs">
+            <div>
+              <p className="font-serif text-base sm:text-lg italic text-indigo-100">
+                {slide.tagline}
+              </p>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300">
+                {slide.subtitle}
+              </p>
+            </div>
+            <Link
+              href="/prueba-gratis"
+              onClick={(e) => {
+                trackEvent("free_trial_cta_clicked", {
+                  language: slide.lang.toLowerCase(),
+                  placement: "splash",
+                });
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate("/prueba-gratis");
+                }
+              }}
+              className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            >
+              {slide.cta}
+            </Link>
+          </div>
+
+          {/* Card 2: NUXA AI */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#9ec8b2]/55 bg-[#123333]/85 p-4 text-left shadow-[0_0_20px_rgba(158,200,178,0.14)] backdrop-blur-xs">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold tracking-tight text-white">
+                  <span className="h-2 w-2 rounded-full bg-[#d6e69a]" aria-hidden="true" />
+                  {slide.aiLabel}
+                </span>
+                <span className="rounded-full border border-[#9ec8b2]/35 bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#d6e69a]">
+                  {slide.aiBadge}
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#cfe2d8]">
+                {slide.aiSubtitle}
+              </p>
+            </div>
+            <Link
+              href="/nuxa-ai"
+              onClick={(e) => {
+                trackEvent("nuxa_ai_cta_clicked", {
+                  language: slide.lang.toLowerCase(),
+                  placement: "splash",
+                });
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate("/nuxa-ai");
+                }
+              }}
+              className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-[#d6e69a] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#133636] transition-transform hover:-translate-y-0.5 hover:bg-[#e3f0b0] focus:outline-none focus:ring-2 focus:ring-[#d6e69a]"
+              data-testid="button-splash-nuxa-ai"
+            >
+              {slide.aiMeta}
+            </Link>
+          </div>
+        </div>
+
         <a
           href={`tel:${NUXA_VOICE_PHONE}`}
           onClick={() =>
@@ -175,18 +205,15 @@ export default function SplashScreen({
             })
           }
           aria-label={`${slide.phoneLabel}. ${slide.phoneDescription}: ${NUXA_VOICE_PHONE_DISPLAY}`}
-          className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cyan-400/70 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.22)] transition-colors hover:border-cyan-300 hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-950"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/60 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.18)] transition-colors hover:border-cyan-300 hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-300"
         >
           <span aria-hidden="true">☎</span>
           <span>
-            <span className="block text-[11px] font-medium uppercase tracking-wide text-cyan-300/80">
+            <span className="block text-[10px] font-medium uppercase tracking-wide text-cyan-300/80">
               {slide.phoneLabel}
             </span>
             <span className="block text-xs font-normal text-cyan-100">
-              {slide.phoneDescription}
-            </span>
-            <span className="block text-base tracking-wide" dir="ltr">
-              {NUXA_VOICE_PHONE_DISPLAY}
+              {slide.phoneDescription} · <span dir="ltr" className="font-semibold">{NUXA_VOICE_PHONE_DISPLAY}</span>
             </span>
           </span>
         </a>
