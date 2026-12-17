@@ -258,11 +258,20 @@ function AppContent() {
   }
 
   if (showSplash && !isStandaloneTool && !isSeoPublicDocument) {
-    return <SplashScreen onFinish={() => {
-      markSplashShown(isAuthenticated); // sessionStorage siempre; localStorage si tiene cuenta
-      setShowSplash(false);
-      setLocation("/");
-    }} />;
+    return (
+      <SplashScreen
+        onFinish={() => {
+          markSplashShown(isAuthenticated); // sessionStorage siempre; localStorage si tiene cuenta
+          setShowSplash(false);
+          setLocation("/");
+        }}
+        onNavigate={(targetPath) => {
+          markSplashShown(isAuthenticated);
+          setShowSplash(false);
+          setLocation(targetPath);
+        }}
+      />
+    );
   }
 
   return (
