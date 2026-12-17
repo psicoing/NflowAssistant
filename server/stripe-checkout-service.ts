@@ -6,6 +6,7 @@ export const CHECKOUT_PRODUCTS: Record<string, CheckoutProduct> = {
   basic: { key: "basic", amount: 299, months: 1, limit: 10 },
   individual: { key: "individual", amount: 599, months: 1, limit: 20 },
   premium: { key: "premium", amount: 3200, months: 12, limit: 30 },
+  nuxa_ai: { key: "nuxa_ai", amount: 2000, months: 1, limit: 130 },
   pack10: { key: "pack10", amount: 299, questions: 10 },
   pack20: { key: "pack20", amount: 599, questions: 20 },
   pack100: { key: "pack100", amount: 3200, questions: 100 },

@@ -1,13 +1,15 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ArrowRight,
   Brain,
   CheckCircle2,
   Compass,
+  CreditCard,
   Globe2,
   HeartHandshake,
   Layers,
+  Loader2,
   Moon,
   Send,
   ShieldCheck,
@@ -23,6 +25,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { useLanguageContext } from "@/components/LanguageProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { trackEvent } from "@/lib/analytics";
+import { requireCheckoutLogin } from "@/lib/checkout-navigation";
 
 type Lang = "es" | "en" | "fr";
 
@@ -56,24 +59,24 @@ const copy: Record<
   }
 > = {
   es: {
-    seoTitle: "NUXA AI | Plataforma pionera de psicología aplicada con motor propio NEURO-PSI",
+    seoTitle: "NUXA AI | Psicología aplicada con motor propio NEURO-PSI — 20 €/mes",
     seoDesc:
-      "Conoce NUXA AI y su motor conversacional propio NEURO-PSI: todas las líneas de psicología aplicada y neurociencia disponibles 24/7 en más de 150 idiomas.",
+      "Accede a NUXA AI y su motor conversacional propio NEURO-PSI por 20 €/mes con un tope de 130 preguntas mensuales en más de 150 idiomas.",
     eyebrow: "NUXA AI · MOTOR PROPIO NEURO-PSI",
     title: "NUXA AI",
     subtitle: "Te ayuda a ordenar lo que sientes con nuestro motor propio NEURO-PSI",
     lead: "NUXA AI no es un chat genérico: combina modelos de lenguaje con NEURO-PSI, nuestro motor propio que orienta cada conversación según lo que necesitas en ese momento —escucha, comprensión o pasos prácticos— sin repetir propuestas que no te ayudan.",
     promptPlaceholder: "Escribe tu mensaje…",
-    promptFooter: "Motor NEURO-PSI · Al enviar te llevamos a crear tu cuenta gratis (2 consultas sin tarjeta)",
-    promptSendLabel: "Enviar mensaje a NUXA AI",
+    promptFooter: "Suscripción NUXA AI: 20 €/mes · hasta 130 preguntas al mes (sin prueba gratuita)",
+    promptSendLabel: "Continuar al acceso de pago NUXA AI",
     promptExamples: [
       "Llevo días con ansiedad antes de dormir",
       "Cómo poner un límite sin sentirme culpable",
       "Me siento agotado y saturado en el trabajo",
       "Solo necesito ordenar lo que siento hoy",
     ],
-    ctaRegister: "Crear cuenta y activar NUXA AI",
-    ctaTrial: "Probar 2 consultas gratis",
+    ctaRegister: "Suscribirme a NUXA AI — 20 €/mes",
+    ctaTrial: "130 preguntas / mes · Cancela cuando quieras",
     pillarsTitle: "Por qué NUXA AI es distinta a un chat genérico",
     pillarsLead: "Cada turno pasa por la política conversacional propia de NEURO-PSI antes de responderte.",
     pillars: [
@@ -151,9 +154,9 @@ const copy: Record<
     boundaryCards: [
       {
         title: "NUXA AI (Motor NEURO-PSI)",
-        text: "Orientación psicoeducativa y bienestar emocional 24/7 en más de 150 idiomas para acompañarte al instante.",
-        linkLabel: "Ir al registro",
-        href: "/registro",
+        text: "Suscripción mensual de 20 €/mes con un tope de 130 preguntas al mes en más de 150 idiomas.",
+        linkLabel: "Suscribirme — 20 €/mes",
+        href: "#checkout",
       },
       {
         title: "Recursos gratuitos sin registro",
@@ -169,9 +172,9 @@ const copy: Record<
         external: true,
       },
     ],
-    bottomTitle: "Da el primer paso con NUXA AI",
-    bottomLead: "Crea tu cuenta en menos de un minuto o prueba 2 consultas gratis sin tarjeta.",
-    bottomNote: "Disponible 24/7 · Más de 150 idiomas · Sin permanencia",
+    bottomTitle: "Activa NUXA AI — 20 €/mes",
+    bottomLead: "Acceso completo al motor NEURO-PSI con un tope de 130 preguntas al mes, sin permanencia.",
+    bottomNote: "20 €/mes · Hasta 130 preguntas/mes · Más de 150 idiomas · Cancela cuando quieras",
   },
   en: {
     seoTitle: "NUXA AI | Pioneer Applied Psychology Platform with Proprietary NEURO-PSI Engine",
@@ -182,16 +185,16 @@ const copy: Record<
     subtitle: "Helps you make sense of what you feel with our proprietary NEURO-PSI engine",
     lead: "NUXA AI is not a generic chatbot: it combines language models with NEURO-PSI, our proprietary engine that adapts each reply to what you need right now — listening, clarity, or practical steps — without repeating unhelpful advice.",
     promptPlaceholder: "Write your message…",
-    promptFooter: "NEURO-PSI engine · Sending takes you to free sign-up (2 free consultations, no card)",
-    promptSendLabel: "Send message to NUXA AI",
+    promptFooter: "NUXA AI subscription: €20/month · up to 130 questions per month (no free trial)",
+    promptSendLabel: "Continue to NUXA AI subscription",
     promptExamples: [
       "I've been feeling anxious before sleep",
       "How to set a boundary without guilt",
       "I feel exhausted and burned out at work",
       "I just need to sort out how I feel today",
     ],
-    ctaRegister: "Create account & activate NUXA AI",
-    ctaTrial: "Try 2 free consultations",
+    ctaRegister: "Subscribe to NUXA AI — €20/month",
+    ctaTrial: "130 questions / month · Cancel anytime",
     pillarsTitle: "Why NUXA AI is different from a generic chat",
     pillarsLead: "Every turn runs through NEURO-PSI's proprietary conversational policy before replying.",
     pillars: [
@@ -269,9 +272,9 @@ const copy: Record<
     boundaryCards: [
       {
         title: "NUXA AI (NEURO-PSI Engine)",
-        text: "24/7 psychoeducational guidance and emotional wellbeing in over 150 languages.",
-        linkLabel: "Go to sign up",
-        href: "/registro",
+        text: "Monthly subscription at €20/month with up to 130 questions per month in over 150 languages.",
+        linkLabel: "Subscribe — €20/month",
+        href: "#checkout",
       },
       {
         title: "Free tools without sign-up",
@@ -287,9 +290,9 @@ const copy: Record<
         external: true,
       },
     ],
-    bottomTitle: "Take your first step with NUXA AI",
-    bottomLead: "Create your account in under a minute or start with 2 free consultations, no card required.",
-    bottomNote: "Available 24/7 · 150+ languages · Cancel anytime",
+    bottomTitle: "Activate NUXA AI — €20/month",
+    bottomLead: "Full access to the NEURO-PSI engine with up to 130 questions per month, cancel anytime.",
+    bottomNote: "€20/month · Up to 130 questions/month · 150+ languages · Cancel anytime",
   },
   fr: {
     seoTitle: "NUXA AI | Plateforme pionnière de psychologie appliquée avec moteur propre NEURO-PSI",
@@ -300,16 +303,16 @@ const copy: Record<
     subtitle: "Vous aide à clarifier ce que vous ressentez grâce au moteur propre NEURO-PSI",
     lead: "NUXA AI n'est pas un chat générique : il associe des modèles de langage à NEURO-PSI, notre moteur propre qui adapte chaque réponse à votre besoin du moment — écoute, compréhension ou étapes concrètes — sans répéter ce qui ne vous aide pas.",
     promptPlaceholder: "Écrivez votre message…",
-    promptFooter: "Moteur NEURO-PSI · L'envoi vous dirige vers l'inscription gratuite (2 consultations sans carte)",
-    promptSendLabel: "Envoyer le message à NUXA AI",
+    promptFooter: "Abonnement NUXA AI : 20 €/mois · jusqu'à 130 questions par mois (sans essai gratuit)",
+    promptSendLabel: "Continuer vers l'abonnement NUXA AI",
     promptExamples: [
       "Je ressens de l'anxiété avant de dormir",
       "Comment poser une limite sans culpabiliser",
       "Je me sens épuisé au travail",
       "J'ai simplement besoin de clarifier mes émotions",
     ],
-    ctaRegister: "Créer un compte et activer NUXA AI",
-    ctaTrial: "Essayer 2 consultations gratuites",
+    ctaRegister: "S'abonner à NUXA AI — 20 €/mois",
+    ctaTrial: "130 questions / mois · Sans engagement",
     pillarsTitle: "Pourquoi NUXA AI se distingue d'un chat générique",
     pillarsLead: "Chaque échange passe par la politique conversationnelle propre de NEURO-PSI.",
     pillars: [
@@ -387,9 +390,9 @@ const copy: Record<
     boundaryCards: [
       {
         title: "NUXA AI (Moteur NEURO-PSI)",
-        text: "Orientation psychoéducative et bien-être émotionnel 24h/24 dans plus de 150 langues.",
-        linkLabel: "S'inscrire",
-        href: "/registro",
+        text: "Abonnement mensuel de 20 €/mois avec jusqu'à 130 questions par mois dans plus de 150 langues.",
+        linkLabel: "S'abonner — 20 €/mois",
+        href: "#checkout",
       },
       {
         title: "Ressources gratuites sans inscription",
@@ -405,9 +408,9 @@ const copy: Record<
         external: true,
       },
     ],
-    bottomTitle: "Faites le premier pas avec NUXA AI",
-    bottomLead: "Créez votre compte en moins d'une minute ou commencez par 2 consultations gratuites sans carte.",
-    bottomNote: "Disponible 24h/24 · Plus de 150 langues · Sans engagement",
+    bottomTitle: "Activez NUXA AI — 20 €/mois",
+    bottomLead: "Accès complet au moteur NEURO-PSI jusqu'à 130 questions par mois, sans engagement.",
+    bottomNote: "20 €/mois · Jusqu'à 130 questions/mois · 150+ langues · Sans engagement",
   },
 };
 
@@ -424,21 +427,20 @@ const lineIcons = [
 
 export default function NuxaAiPage() {
   const { currentLanguage } = useLanguageContext();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, needsPayment, isLoading } = useAuth();
   const [, setLocation] = useLocation();
   const [promptText, setPromptText] = useState("");
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const autoTriggeredRef = useRef(false);
   const lang: Lang =
     currentLanguage === "en" || currentLanguage === "fr" ? currentLanguage : "es";
   const t = copy[lang];
 
-  const handleRegisterClick = (source: string) => {
-    trackEvent("nuxa_ai_register_clicked", { source, language: lang });
-  };
-
-  const handlePromptSubmit = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const trimmed = promptText.trim();
+  const startNuxaAiCheckout = async (source: string, messageOverride?: string) => {
+    setCheckoutError("");
+    const trimmed = (messageOverride ?? promptText).trim();
     try {
       if (trimmed) {
         sessionStorage.setItem("nuxa_ai_pending_prompt", trimmed);
@@ -446,16 +448,61 @@ export default function NuxaAiPage() {
     } catch {
       // ignore storage restrictions
     }
-    trackEvent("nuxa_ai_prompt_submitted", {
+
+    trackEvent("nuxa_ai_checkout_initiated", {
+      source,
       has_text: Boolean(trimmed),
       authenticated: isAuthenticated,
       language: lang,
     });
-    if (isAuthenticated) {
+
+    if (isAuthenticated && !needsPayment) {
       setLocation("/chat");
-    } else {
-      setLocation("/registro?from=nuxa-ai");
+      return;
     }
+
+    if (!isAuthenticated) {
+      requireCheckoutLogin("/nuxa-ai?checkout=1");
+      return;
+    }
+
+    setCheckoutLoading(true);
+    try {
+      const res = await fetch("/api/stripe/create-checkout-session", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: "nuxa_ai" }),
+      });
+      if (res.status === 401) {
+        requireCheckoutLogin("/nuxa-ai?checkout=1");
+        return;
+      }
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setCheckoutError(data.message || data.error || "No se pudo iniciar el pago con Stripe.");
+    } catch {
+      setCheckoutError("Error de conexión al iniciar el pago. Inténtalo de nuevo.");
+    } finally {
+      setCheckoutLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isLoading || autoTriggeredRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("checkout") === "1" && isAuthenticated) {
+      autoTriggeredRef.current = true;
+      startNuxaAiCheckout("return_from_login");
+    }
+  }, [isLoading, isAuthenticated, needsPayment]);
+
+  const handlePromptSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    startNuxaAiCheckout("prompt_box");
   };
 
   const handleExampleClick = (example: string) => {
@@ -527,14 +574,30 @@ export default function NuxaAiPage() {
                   </span>
                   <button
                     type="submit"
+                    disabled={checkoutLoading}
                     aria-label={t.promptSendLabel}
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#174f50] text-white transition-colors hover:bg-[#103d3e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e8176] cursor-pointer"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#174f50] text-white transition-colors hover:bg-[#103d3e] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e8176] cursor-pointer"
                     data-testid="button-send-nuxa-ai-prompt"
                   >
-                    <Send className="h-4 w-4" aria-hidden="true" />
+                    {checkoutLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </button>
                 </div>
+                {checkoutError && (
+                  <p className="mt-2 text-xs font-medium text-red-700" role="alert">
+                    {checkoutError}
+                  </p>
+                )}
               </form>
+
+              {/* Transparent subscription pill */}
+              <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#cbded6] bg-[#eef4ee] px-3.5 py-1 text-xs font-semibold text-[#174f50]">
+                <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>20 €/mes · Hasta 130 preguntas/mes</span>
+              </div>
 
               {/* Clickable prompt examples */}
               <div className="mt-4 flex max-w-2xl flex-wrap justify-center gap-2">
@@ -602,11 +665,11 @@ export default function NuxaAiPage() {
               {t.lines.map((line, idx) => {
                 const Icon = lineIcons[idx % lineIcons.length];
                 return (
-                  <Link
+                  <button
                     key={line.id}
-                    href={`/registro?linea=${line.id}`}
-                    onClick={() => handleRegisterClick(`line_${line.id}`)}
-                    className="group flex flex-col justify-between rounded-2xl border border-[#d6e3dc] bg-[#f8faf7] p-5 transition-all hover:-translate-y-0.5 hover:border-[#557d65] hover:bg-white hover:shadow-sm"
+                    type="button"
+                    onClick={() => startNuxaAiCheckout(`line_${line.id}`, line.title)}
+                    className="group flex flex-col justify-between rounded-2xl border border-[#d6e3dc] bg-[#f8faf7] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#557d65] hover:bg-white hover:shadow-sm cursor-pointer"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -628,7 +691,7 @@ export default function NuxaAiPage() {
                       {t.lineCta}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </div>
-                  </Link>
+                  </button>
                 );
               })}
             </div>
@@ -662,7 +725,16 @@ export default function NuxaAiPage() {
                     <p className="mt-2 text-sm leading-relaxed text-[#526b68]">{card.text}</p>
                   </div>
                   <div className="mt-4">
-                    {card.external ? (
+                    {card.href === "#checkout" ? (
+                      <button
+                        type="button"
+                        onClick={() => startNuxaAiCheckout("ecosystem_card")}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#174f50] hover:underline cursor-pointer"
+                      >
+                        {card.linkLabel}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : card.external ? (
                       <a
                         href={card.href}
                         target="_blank"
@@ -702,21 +774,21 @@ export default function NuxaAiPage() {
               {t.bottomLead}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link
-                href="/registro"
-                onClick={() => handleRegisterClick("bottom_register")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d6e69a] px-7 py-3 text-sm font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0]"
+              <button
+                type="button"
+                disabled={checkoutLoading}
+                onClick={() => startNuxaAiCheckout("bottom_subscribe")}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d6e69a] px-7 py-3 text-sm font-semibold text-[#133636] transition-colors hover:bg-[#e3f0b0] disabled:opacity-60 cursor-pointer"
+                data-testid="button-subscribe-nuxa-ai-bottom"
               >
+                {checkoutLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <CreditCard className="h-4 w-4" aria-hidden="true" />
+                )}
                 {t.ctaRegister}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/prueba-gratis"
-                onClick={() => handleRegisterClick("bottom_trial")}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#9ec8b2]/45 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                {t.ctaTrial}
-              </Link>
+              </button>
             </div>
             <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-[#b9d4c7]">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#d6e69a]" aria-hidden="true" />

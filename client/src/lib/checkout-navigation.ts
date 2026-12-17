@@ -1,5 +1,6 @@
 const KEY = "nuxa_checkout_return";
 const allowed = (value: string) => value === "/activar-cuenta" ||
+  value === "/nuxa-ai?checkout=1" ||
   /^\/registro\/planes\?plan=(basico|pro|anual)$/.test(value);
 
 /** Persist only an allowlisted choice, never an email, payment token or external URL. */

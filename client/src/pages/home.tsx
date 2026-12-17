@@ -289,10 +289,10 @@ function HomepageConversionBlock() {
       freeText: "Distingue si necesitas escucha, claridad o pasos prácticos en cada conversación.",
       languagesTitle: "Todas las líneas de psicología",
       languagesText: "Ansiedad, estrés laboral, sueño, relaciones, autoestima y neurociencia.",
-      availableTitle: "2 consultas gratis · +150 idiomas",
-      availableText: "Disponible 24/7 sin tarjeta ni permanencia.",
+      availableTitle: "20 €/mes · Hasta 130 preguntas",
+      availableText: "Suscripción mensual completa en +150 idiomas, sin permanencia.",
       discoverAi: "Descubre NUXA AI",
-      registerNow: "Ir a registro",
+      registerNow: "20 €/mes",
     },
     en: {
       eyebrow: "Start whenever you need",
@@ -307,10 +307,10 @@ function HomepageConversionBlock() {
       freeText: "Adapts each conversation to listening, clarity, or practical next steps.",
       languagesTitle: "All psychology & neuroscience lines",
       languagesText: "Anxiety, work stress, sleep, relationships, self-esteem, and more.",
-      availableTitle: "2 free consultations · 150+ languages",
-      availableText: "Available 24/7 with no card required.",
+      availableTitle: "€20/month · Up to 130 questions",
+      availableText: "Full monthly subscription in 150+ languages, cancel anytime.",
       discoverAi: "Discover NUXA AI",
-      registerNow: "Sign up",
+      registerNow: "€20/mo",
     },
     fr: {
       eyebrow: "Commencez quand vous en avez besoin",
@@ -325,10 +325,10 @@ function HomepageConversionBlock() {
       freeText: "Adapte chaque échange selon votre besoin : écoute, clarté ou étapes concrètes.",
       languagesTitle: "Toutes les lignes de psychologie",
       languagesText: "Anxiété, stress au travail, sommeil, relations, estime de soi et neurosciences.",
-      availableTitle: "2 consultations gratuites · 150+ langues",
-      availableText: "Disponible 24h/24 sans carte bancaire.",
+      availableTitle: "20 €/mois · Jusqu'à 130 questions",
+      availableText: "Abonnement mensuel complet en 150+ langues, sans engagement.",
       discoverAi: "Découvrir NUXA AI",
-      registerNow: "S'inscrire",
+      registerNow: "20 €/mois",
     },
   } as const;
   const content = copy[currentLanguage as keyof typeof copy] || copy.es;
@@ -441,8 +441,8 @@ function HomepageConversionBlock() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
               <Link
-                href="/registro"
-                onClick={() => trackEvent("nuxa_ai_card_clicked", { target: "register" })}
+                href="/nuxa-ai"
+                onClick={() => trackEvent("nuxa_ai_card_clicked", { target: "nuxa_ai_pricing" })}
                 className="inline-flex min-h-10 items-center justify-center rounded-full border border-[#9ec8b2]/40 px-4 py-2 text-xs font-semibold text-[#eef5ef] transition-colors hover:bg-white/10 sm:text-sm"
                 data-testid="button-register-nuxa-ai"
               >

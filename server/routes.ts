@@ -3372,7 +3372,7 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
     try {
       if (!await checkoutStore.user(req.session.userId)) throw new CheckoutError(401, "account_required", "Inicia sesión en NUXA antes de pagar.");
       const { referralCode, plan = 'basic' } = req.body;
-      if (!["basic", "individual", "premium"].includes(plan)) {
+      if (!["basic", "individual", "premium", "nuxa_ai"].includes(plan)) {
         return res.status(400).json({ message: "Plan inválido" });
       }
       console.log(`Creating Stripe checkout session - plan: ${plan}`);
@@ -3407,6 +3407,11 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
           name: 'NUXA Plan Premium',
           interval: 'month',
           intervalCount: 12 // Facturado cada 12 meses
+        },
+        nuxa_ai: {
+          amount: 2000, // €20 in cents
+          name: 'NUXA AI — Suscripción Mensual (130 preguntas)',
+          interval: 'month'
         }
       };
 
