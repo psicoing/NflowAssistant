@@ -88,6 +88,35 @@ const SLIDES = [
     phoneLabel: "AI営業アシスタント",
     phoneDescription: "NUXAのご案内",
   },
+  {
+    lang: "العربية",
+    rtl: true,
+    title: "NUXA",
+    tagline: "أخصائي نفسي في جيبك",
+    priceHint: "ابتداءً من 2.99 €/شهرياً",
+    subtitle: "دعم عاطفي يومي وصحة نفسية في العمل على مدار الساعة 24/7",
+    cta: "جرّبها مجاناً بدون بطاقة",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "ذكاء اصطناعي متقدم في علم النفس: للطلاب، الأخصائيين، الأبحاث والمجلات العلمية",
+    aiMeta: "دخول · 20 €/شهرياً (130 سؤالاً)",
+    phoneLabel: "المساعد التجاري بالذكاء الاصطناعي",
+    phoneDescription: "معلومات عن NUXA",
+  },
+  {
+    lang: "हिन्दी",
+    title: "NUXA",
+    tagline: "आपकी जेब में एक मनोवैज्ञानिक",
+    priceHint: "€2.99/माह से शुरू",
+    subtitle: "दैनिक भावनात्मक सहयोग और कार्यस्थल कल्याण 24/7",
+    cta: "बिना कार्ड के मुफ़्त आज़माएँ",
+    aiLabel: "NUXA AI",
+    aiBadge: "NEURO-PSI",
+    aiSubtitle: "उन्नत मनोविज्ञान AI: छात्रों, मनोवैज्ञानिकों, शोध पत्रों और विज्ञान के लिए",
+    aiMeta: "शुरू करें · €20/माह (130 प्रश्न)",
+    phoneLabel: "AI वाणिज्यिक सहायक",
+    phoneDescription: "NUXA के बारे में जानकारी",
+  },
 ];
 
 const SLIDE_DURATION_MS = 1500;
@@ -138,12 +167,16 @@ export default function SplashScreen({
       aria-live="polite"
     >
       <div className="my-auto flex w-full max-w-2xl shrink-0 flex-col items-center">
-      <div className="mb-3 flex items-center gap-2.5 sm:mb-4">
+      <div className="mb-3 flex flex-wrap items-center justify-center gap-2 sm:mb-4 sm:gap-2.5">
         {[
           { code: "eu", label: "Unión Europea" },
           { code: "gb", label: "Reino Unido" },
           { code: "us", label: "Estados Unidos" },
           { code: "ca", label: "Canadá" },
+          { code: "cn", label: "China" },
+          { code: "jp", label: "Japón" },
+          { code: "ae", label: "Emiratos Árabes Unidos" },
+          { code: "in", label: "India" },
         ].map((flag) => (
           <img
             key={flag.code}
@@ -176,9 +209,12 @@ export default function SplashScreen({
         </div>
 
         {/* Two clearly separated product cards */}
-        <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          dir={"rtl" in slide && slide.rtl ? "rtl" : "ltr"}
+          className="mx-auto grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2"
+        >
           {/* Card 1: Un psicólogo en tu bolsillo */}
-          <div className="flex flex-col justify-between rounded-2xl border border-indigo-400/35 bg-indigo-950/55 p-4 text-left backdrop-blur-xs">
+          <div className={`flex flex-col justify-between rounded-2xl border border-indigo-400/35 bg-indigo-950/55 p-4 backdrop-blur-xs ${"rtl" in slide && slide.rtl ? "text-right" : "text-left"}`}>
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-serif text-base sm:text-lg italic text-indigo-100">
@@ -211,7 +247,7 @@ export default function SplashScreen({
           </div>
 
           {/* Card 2: NUXA AI */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#9ec8b2]/55 bg-[#123333]/85 p-4 text-left shadow-[0_0_20px_rgba(158,200,178,0.14)] backdrop-blur-xs">
+          <div className={`flex flex-col justify-between rounded-2xl border border-[#9ec8b2]/55 bg-[#123333]/85 p-4 shadow-[0_0_20px_rgba(158,200,178,0.14)] backdrop-blur-xs ${"rtl" in slide && slide.rtl ? "text-right" : "text-left"}`}>
             <div>
               <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold tracking-tight text-white">
                 <span className="h-2 w-2 rounded-full bg-[#d6e69a]" aria-hidden="true" />
