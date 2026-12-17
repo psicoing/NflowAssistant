@@ -216,7 +216,8 @@ function AppContent() {
     () =>
       !isStandaloneTool &&
       !isSeoPublicDocument &&
-      (isPreviewWebview || (location === "/" && !hasSplashBeenShown())),
+      location === "/" &&
+      (isPreviewWebview || !hasSplashBeenShown()),
   );
   // Returning from Google must not re-open the preview splash and lose the
   // destination after an otherwise successful local login.

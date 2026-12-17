@@ -4,8 +4,11 @@ const allowed = (value: string) => value === "/activar-cuenta" ||
   /^\/registro\/planes\?plan=(basico|pro|anual)$/.test(value);
 
 /** Persist only an allowlisted choice, never an email, payment token or external URL. */
-export function requireCheckoutLogin(returnTo: string) {
+export function saveCheckoutReturn(returnTo: string) {
   if (allowed(returnTo)) sessionStorage.setItem(KEY, returnTo);
+}
+export function requireCheckoutLogin(returnTo: string) {
+  saveCheckoutReturn(returnTo);
   window.location.href = "/login";
 }
 export function requireCheckoutRegistration(returnTo: string) {

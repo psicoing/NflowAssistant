@@ -25,7 +25,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { useLanguageContext } from "@/components/LanguageProvider";
 import { useAuth } from "@/hooks/useAuth";
 import { trackEvent } from "@/lib/analytics";
-import { requireCheckoutLogin } from "@/lib/checkout-navigation";
+import { saveCheckoutReturn } from "@/lib/checkout-navigation";
 
 type Lang = "es" | "en" | "fr";
 
@@ -462,7 +462,8 @@ export default function NuxaAiPage() {
     }
 
     if (!isAuthenticated) {
-      requireCheckoutLogin("/nuxa-ai?checkout=1");
+      saveCheckoutReturn("/nuxa-ai?checkout=1");
+      setLocation("/login");
       return;
     }
 
@@ -475,7 +476,8 @@ export default function NuxaAiPage() {
         body: JSON.stringify({ plan: "nuxa_ai" }),
       });
       if (res.status === 401) {
-        requireCheckoutLogin("/nuxa-ai?checkout=1");
+        saveCheckoutReturn("/nuxa-ai?checkout=1");
+        setLocation("/login");
         return;
       }
       const data = await res.json();

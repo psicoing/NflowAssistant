@@ -3460,6 +3460,11 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
         }
       }
 
+      const checkoutOrigin =
+        process.env.NODE_ENV === "production"
+          ? "https://nuxa.life"
+          : `${req.get("x-forwarded-proto") || req.protocol}://${req.get("host")}`;
+
       const session = await (await checkoutService()).create(req.session.userId, CHECKOUT_PRODUCTS[plan], {
         mode: "subscription",
         line_items: [
@@ -3468,8 +3473,8 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
             quantity: 1,
           },
         ],
-        success_url: "https://nuxa.life/stripe-return?session_id={CHECKOUT_SESSION_ID}",
-        cancel_url: "https://nuxa.life/cancel",
+        success_url: `${checkoutOrigin}/stripe-return?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: plan === "nuxa_ai" ? `${checkoutOrigin}/nuxa-ai` : `${checkoutOrigin}/cancel`,
         metadata
       });
       

@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { CheckCircle, AlertTriangle, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { queryClient } from "@/lib/queryClient";
 import SoporteActivacionBanner from "@/components/SoporteActivacionBanner";
 
 export default function StripeReturn() {
@@ -40,7 +41,9 @@ export default function StripeReturn() {
           });
 
           // If session fails (401), try email-based activation
+          let usedSessionAuth = true;
           if (response.status === 401) {
+            usedSessionAuth = false;
             console.log('⚠️ Session expired (401), trying session-based activation...');
             response = await fetch('/api/stripe/activate-by-session', {
               method: 'POST',
@@ -59,18 +62,27 @@ export default function StripeReturn() {
             console.log('Stripe subscription activation result:', result);
             
             setStatus('success');
-            setMessage('Tu cuenta NUXA ha sido activada exitosamente. Ya puedes acceder al chat de apoyo psicológico.');
+            setMessage('Tu suscripción NUXA ha sido activada. Entrando al chat con el motor NEURO-PSI…');
             
             toast({
-              title: "¡Cuenta Activada!",
-              description: "Tu suscripción está activa. Redirigiendo al login...",
+              title: "¡Suscripción activada!",
+              description: usedSessionAuth
+                ? "Entrando al chat completo de NEURO-PSI…"
+                : "Tu suscripción está activa. Inicia sesión para entrar al chat.",
               duration: 5000,
             });
 
-            // Redirect to login after a delay
+            // Refresh auth status before entering /chat so needsPayment is cleared
+            await queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+
+            // Redirect directly to the NEURO-PSI chat when session is active
             setTimeout(() => {
-              window.location.href = '/login';
-            }, 3000);
+              if (usedSessionAuth) {
+                setLocation('/chat');
+              } else {
+                setLocation('/login');
+              }
+            }, 1500);
           } else {
             throw new Error('Failed to activate subscription');
           }
