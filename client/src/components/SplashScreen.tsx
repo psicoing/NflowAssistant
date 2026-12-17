@@ -163,15 +163,10 @@ export default function SplashScreen({
           {/* Card 2: NUXA AI */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#9ec8b2]/55 bg-[#123333]/85 p-4 text-left shadow-[0_0_20px_rgba(158,200,178,0.14)] backdrop-blur-xs">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold tracking-tight text-white">
-                  <span className="h-2 w-2 rounded-full bg-[#d6e69a]" aria-hidden="true" />
-                  {slide.aiLabel}
-                </span>
-                <span className="rounded-full border border-[#9ec8b2]/35 bg-white/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#d6e69a]">
-                  {slide.aiBadge}
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-bold tracking-tight text-white">
+                <span className="h-2 w-2 rounded-full bg-[#d6e69a]" aria-hidden="true" />
+                {slide.aiLabel}
+              </span>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#cfe2d8]">
                 {slide.aiSubtitle}
               </p>
