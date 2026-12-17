@@ -408,7 +408,7 @@ export default function NuxaAiPage() {
       />
       <Header />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden bg-[#133636] text-[#f3f6ef] px-4 py-14 sm:py-20">
           <div
