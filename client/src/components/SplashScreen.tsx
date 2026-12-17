@@ -180,43 +180,53 @@ export default function SplashScreen({
       role="status"
       aria-live="polite"
     >
-      {/* Top-right closing countdown ring (click to skip splash) */}
-      <button
-        type="button"
-        onClick={() => onFinishRef.current()}
-        title="Entrar ahora"
-        aria-label={`Saltar bienvenida (${secondsLeft}s)`}
-        className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-slate-950/60 backdrop-blur-xs transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#d6e69a] cursor-pointer"
-        data-testid="button-splash-countdown"
-      >
-        <svg className="h-12 w-12 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
-          <circle
-            cx="22"
-            cy="22"
-            r={RING_RADIUS}
-            fill="none"
-            stroke="rgba(255,255,255,0.16)"
-            strokeWidth="2.5"
-          />
-          <circle
-            cx="22"
-            cy="22"
-            r={RING_RADIUS}
-            fill="none"
-            stroke="#d6e69a"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray={RING_CIRCUMFERENCE}
-            strokeDashoffset={ringStarted ? RING_CIRCUMFERENCE : 0}
-            style={{
-              transition: `stroke-dashoffset ${TOTAL_DURATION_MS}ms linear`,
-            }}
-          />
-        </svg>
-        <span className="absolute text-xs font-semibold tabular-nums text-white/90">
-          {secondsLeft}
-        </span>
-      </button>
+      {/* Top-right closing countdown ring + Skip intro button */}
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 flex flex-col items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => onFinishRef.current()}
+          title="Skip intro"
+          aria-label={`Skip intro (${secondsLeft}s)`}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950/60 backdrop-blur-xs transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#d6e69a] cursor-pointer"
+          data-testid="button-splash-countdown"
+        >
+          <svg className="h-12 w-12 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+            <circle
+              cx="22"
+              cy="22"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="rgba(255,255,255,0.16)"
+              strokeWidth="2.5"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="#d6e69a"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray={RING_CIRCUMFERENCE}
+              strokeDashoffset={ringStarted ? RING_CIRCUMFERENCE : 0}
+              style={{
+                transition: `stroke-dashoffset ${TOTAL_DURATION_MS}ms linear`,
+              }}
+            />
+          </svg>
+          <span className="absolute text-xs font-semibold tabular-nums text-white/90">
+            {secondsLeft}
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onFinishRef.current()}
+          className="rounded-full border border-white/20 bg-slate-950/65 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-slate-200 backdrop-blur-xs transition-colors hover:border-[#d6e69a]/70 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#d6e69a] cursor-pointer"
+          data-testid="button-splash-skip-intro"
+        >
+          Skip intro
+        </button>
+      </div>
 
       <div className="my-auto flex w-full max-w-2xl shrink-0 flex-col items-center">
       <div className="mb-3 flex flex-wrap items-center justify-center gap-2 sm:mb-4 sm:gap-2.5">
