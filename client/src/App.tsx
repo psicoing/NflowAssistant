@@ -64,6 +64,7 @@ const ControlShell = lazy(() => import("@/pages/control-shell"));
 const CompetenciaNuxa = lazy(() => import("@/pages/competencia-nuxa"));
 const TestBienestar = lazy(() => import("@/pages/test-bienestar"));
 const NuxaAiPage = lazy(() => import("@/pages/nuxa-ai"));
+const SecondaryPage = lazy(() => import("@/pages/secondary/SecondaryPage"));
 const CalculadoraBurnout = lazy(() => import("@/pages/calculadora-burnout"));
 const RecursosIntro = lazy(() => import("@/pages/recursos-intro"));
 const SorteoRecursos = lazy(() => import("@/pages/sorteo-recursos"));
@@ -91,7 +92,7 @@ function AuthenticatedRouter() {
     if (isPublishedSeoPath(location)) return;
 
     // Always allow access to public routes
-    const publicRoutes = ["/", "/nuxa-ai", "/ejemplos-chat", "/novedades", "/recursos", "/blog", "/precios", "/app-movil", "/login", "/registro", "/registro/planes", "/prueba-gratis", "/activar-cuenta", "/activacion-exitosa", "/admin/login", "/admin/dashboard", "/partners/login", "/partners/register", "/partners", "/partners-comerciales", "/partners/dashboard", "/nosotros", "/quienes-somos", "/control-parental", "/legal/terminos", "/legal/privacidad", "/legal/cookies", "/legal/aviso-legal", "/download-csv", "/empresa-privada", "/sector-publico", "/control-shell", "/recursos-gratuitos", "/competencia-nuxa", "/sorteo-recursos", "/test-bienestar", "/calculadora-burnout", "/programa-partners", "/recompensas", "/bienestar-emocional", "/ansiedad", "/ansiedad-antes-de-dormir", "/estres-laboral", "/duelo", "/soledad", "/autoestima", "/ruptura-de-pareja", "/limites-sin-culpa", "/ansiedad-adolescentes", "/sign-in", "/sign-up", "/acceso-google"];
+    const publicRoutes = ["/", "/nuxa-ai", "/secondary", "/ejemplos-chat", "/novedades", "/recursos", "/blog", "/precios", "/app-movil", "/login", "/registro", "/registro/planes", "/prueba-gratis", "/activar-cuenta", "/activacion-exitosa", "/admin/login", "/admin/dashboard", "/partners/login", "/partners/register", "/partners", "/partners-comerciales", "/partners/dashboard", "/nosotros", "/quienes-somos", "/control-parental", "/legal/terminos", "/legal/privacidad", "/legal/cookies", "/legal/aviso-legal", "/download-csv", "/empresa-privada", "/sector-publico", "/control-shell", "/recursos-gratuitos", "/competencia-nuxa", "/sorteo-recursos", "/test-bienestar", "/calculadora-burnout", "/programa-partners", "/recompensas", "/bienestar-emocional", "/ansiedad", "/ansiedad-antes-de-dormir", "/estres-laboral", "/duelo", "/soledad", "/autoestima", "/ruptura-de-pareja", "/limites-sin-culpa", "/ansiedad-adolescentes", "/sign-in", "/sign-up", "/acceso-google"];
     if (isClerkScopedPath(location)) return;
     // Allow magic link access routes
     if (location.startsWith("/acceso/")) {
@@ -137,6 +138,7 @@ function AuthenticatedRouter() {
       {seoPage ? <InternationalSeoPage /> : <Switch>
         <Route path="/" component={Home} />
         <Route path="/nuxa-ai" component={NuxaAiPage} />
+        <Route path="/secondary" component={SecondaryPage} />
         <Route path="/ejemplos-chat" component={EjemplosChat} />
         <Route path="/novedades" component={Novedades} />
         <Route path="/recursos" component={RecursosGratis} />

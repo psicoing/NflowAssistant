@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Feather, Globe, GraduationCap, Heart, Leaf, MessageSquare, Moon, Share2, Shield, Sparkles, Target, Waves } from "lucide-react";
 import { useLanguageContext } from "@/components/LanguageProvider";
 import { kidsCopy, type KidsLang } from "./nuxa-kids/nuxa-kids-data";
@@ -106,7 +107,7 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
               </span>
             </div>
           </div>
-          <div className="shrink-0">
+          <div className="flex flex-col gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onOpen("nuxa-kids")}
@@ -116,6 +117,14 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
               {kt.enterCta}
               <ArrowRight size={17} aria-hidden="true" />
             </button>
+            <Link
+              href="/secondary"
+              data-testid="link-nuxa-secondary-from-resources"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#8ec6aa] bg-white/90 px-5 py-2 text-xs font-bold text-[#143d3c] transition-colors hover:bg-[#e8f4ee]"
+            >
+              NUXA SECONDARY · ESO (12–16)
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </article>

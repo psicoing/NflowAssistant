@@ -26,6 +26,7 @@ import { hasMonthlyEntitlement, paidQuestionBalance } from "./paid-question-bala
 import { registerStripeCommercialContactRoutes } from "./stripe-commercial-contacts";
 import { registerProbadoresCommercialContactRoutes } from "./probadores-commercial-contacts";
 import { registerInvestorContactRoutes } from "./investor-contacts";
+import { registerSecondaryRoutes } from "./secondary/routes";
 import { shouldRunStartupDataBootstrap } from "./startup-policy";
 import { ChatHistoryAccessError, establishChatUserSession, installChatHistoryGuards } from "./chat-history-security";
 import { accountRegistrationHandler } from "./account-registration";
@@ -4368,6 +4369,8 @@ h1{color:#15803d;font-size:22px;margin:0 0 12px;}p{color:#4b5563;font-size:15px;
     console.log(`[voice-demo] Estado llamada saliente (callSid=${callSid}, status=${status})`);
     res.sendStatus(204);
   });
+
+  registerSecondaryRoutes(app);
 
   const httpServer = existingServer ?? createServer(app);
   return httpServer;

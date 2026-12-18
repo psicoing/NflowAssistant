@@ -576,3 +576,82 @@ export const chatCreditAlerts = pgTable("nuxa_chat_credit_alerts", {
   sentAt: timestamp("sent_at", { withTimezone: true }),
   retryAfter: timestamp("retry_after", { withTimezone: true }),
 });
+
+// ---------------------------------------------------------------------------
+// NUXA SECONDARY (Fase 1 MVP) — 100% additive tables, non-diagnostic educational support
+// ---------------------------------------------------------------------------
+export const secondaryProfiles = pgTable("secondary_profiles", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  profileRole: text("profile_role").notNull(), // "student" | "guardian"
+  displayName: text("display_name").notNull(),
+  gradeLevel: text("grade_level"), // "1ESO" | "2ESO" | "3ESO" | "4ESO"
+  consentStatus: text("consent_status").notNull().default("accepted"), // "accepted" | "pending"
+  consentRecordedAt: timestamp("consent_recorded_at", { withTimezone: true }).defaultNow().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const secondaryFamilyRelationships = pgTable("secondary_family_relationships", {
+  id: serial("id").primaryKey(),
+  studentProfileId: integer("student_profile_id").notNull().references(() => secondaryProfiles.id, { onDelete: "cascade" }),
+  guardianProfileId: integer("guardian_profile_id").references(() => secondaryProfiles.id, { onDelete: "set null" }),
+  inviteCode: text("invite_code").notNull().unique(),
+  status: text("status").notNull().default("pending"), // "pending" | "active" | "revoked"
+  consentAcceptedAt: timestamp("consent_accepted_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
+}, (table) => [
+  index("secondary_family_student_idx").on(table.studentProfileId),
+  index("secondary_family_guardian_idx").on(table.guardianProfileId),
+]);
+
+export const secondaryTasks = pgTable("secondary_tasks", {
+  id: serial("id").primaryKey(),
+  studentProfileId: integer("student_profile_id").notNull().references(() => secondaryProfiles.id, { onDelete: "cascade" }),
+  subject: text("subject").notNull(),
+  title: text("title").notNull(),
+  taskType: text("task_type").notNull().default("task"), // "task" | "exam"
+  dueDate: text("due_date"), // YYYY-MM-DD
+  estimatedMinutes: integer("estimated_minutes").default(30),
+  priority: text("priority").notNull().default("medium"), // "low" | "medium" | "high"
+  status: text("status").notNull().default("pending"), // "pending" | "in_progress" | "done"
+  stepsJson: json("steps_json").$type<Array<{ text: string; done: boolean }>>().default([]),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("secondary_tasks_student_idx").on(table.studentProfileId)]);
+
+export const secondaryExerciseSessions = pgTable("secondary_exercise_sessions", {
+  id: serial("id").primaryKey(),
+  studentProfileId: integer("student_profile_id").notNull().references(() => secondaryProfiles.id, { onDelete: "cascade" }),
+  blockType: text("block_type").notNull(), // "organization" | "synthesis" | "review_checklist" | "time_management" | "self_knowledge"
+  title: text("title").notNull(),
+  responsesJson: json("responses_json").$type<Record<string, unknown>>().default({}),
+  completedAt: timestamp("completed_at", { withTimezone: true }).defaultNow().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("secondary_exercises_student_idx").on(table.studentProfileId)]);
+
+export const secondaryWeeklyObservations = pgTable("secondary_weekly_observations", {
+  id: serial("id").primaryKey(),
+  studentProfileId: integer("student_profile_id").notNull().references(() => secondaryProfiles.id, { onDelete: "cascade" }),
+  guardianProfileId: integer("guardian_profile_id").notNull().references(() => secondaryProfiles.id, { onDelete: "cascade" }),
+  weekStartDate: text("week_start_date").notNull(), // YYYY-MM-DD
+  variablesJson: json("variables_json").$type<Record<string, "bien" | "necesita_ayuda" | "presenta_dificultades" | "no_observado">>().notNull(),
+  notes: text("notes").default(""),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("secondary_observations_student_idx").on(table.studentProfileId)]);
+
+export const secondaryAuditEvents = pgTable("secondary_audit_events", {
+  id: serial("id").primaryKey(),
+  actorUserId: integer("actor_user_id").notNull(),
+  targetProfileId: integer("target_profile_id"),
+  action: text("action").notNull(),
+  metadataJson: json("metadata_json").$type<Record<string, unknown>>().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("secondary_audit_actor_idx").on(table.actorUserId)]);
+
+export type SecondaryProfile = typeof secondaryProfiles.$inferSelect;
+export type SecondaryFamilyRelationship = typeof secondaryFamilyRelationships.$inferSelect;
+export type SecondaryTask = typeof secondaryTasks.$inferSelect;
+export type SecondaryExerciseSession = typeof secondaryExerciseSessions.$inferSelect;
+export type SecondaryWeeklyObservation = typeof secondaryWeeklyObservations.$inferSelect;
