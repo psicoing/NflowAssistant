@@ -58,6 +58,7 @@ import { ResourceEphemeralVent } from "@/components/resources/resource-ephemeral
 import { ResourceDifficultConversations } from "@/components/resources/resource-difficult-conversations";
 import { ResourceWhatsAppCards } from "@/components/resources/resource-whatsapp-cards";
 import { WellbeingBanner } from "@/components/resources/wellbeing-banner";
+import { NuxaKidsHub } from "@/components/resources/nuxa-kids/NuxaKidsHub";
 
 interface Emotion {
   id: string;
@@ -195,7 +196,13 @@ const alertasClinicas = [
 
 export default function RecursosGratis() {
   const { toast } = useToast();
-  const [currentView, setCurrentView] = useState<ResourceView>('main');
+  const [currentView, setCurrentView] = useState<ResourceView>(() => {
+    if (typeof window !== "undefined") {
+      const view = new URLSearchParams(window.location.search).get("view");
+      if (view === "nuxa-kids") return "nuxa-kids";
+    }
+    return "main";
+  });
   const [wheelSelectedEmotion, setWheelSelectedEmotion] = useState<any>(null);
   const [wheelLayer, setWheelLayer] = useState<'core' | 'middle' | 'outer'>('core');
   const [selectedBodyZone, setSelectedBodyZone] = useState<string | null>(null);
@@ -751,6 +758,17 @@ export default function RecursosGratis() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [currentView]);
+
+  // NUXA KIDS View (Fase 1 + Fase 2)
+  if (currentView === 'nuxa-kids') {
+    return (
+      <div className="nuxa-resources min-h-screen bg-[#f7faf6]">
+        <Header />
+        <NuxaKidsHub onBack={() => setCurrentView('main')} />
+        <Footer />
+      </div>
+    );
+  }
 
   // Emotion History View
   if (currentView === 'emotion-history') {
