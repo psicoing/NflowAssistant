@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Activity, ArrowRight, BookOpen, Briefcase, Calendar, Clock, Eye, Feather, Globe, GraduationCap, Heart, Leaf, MessageSquare, Moon, Share2, Shield, Sparkles, Target, Waves } from "lucide-react";
 import { useLanguageContext } from "@/components/LanguageProvider";
 import { kidsCopy, type KidsLang } from "./nuxa-kids/nuxa-kids-data";
+import { AudienceSelector } from "./audience-selector";
 import { ResourceOverview } from "./resource-overview";
 import "./resources.css";
 
@@ -69,14 +70,17 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
         <div className="nr-reassurance"><Shield size={17} /><span>Sin presión, sin juicios. Elige tu propio ritmo.</span></div>
       </div>
 
-      {/* Featured NUXA KIDS unit entry (Fase 1) */}
-      <article
-        aria-labelledby="nuxa-kids-entry-title"
-        className="mb-8 rounded-[1.5rem] border border-[#b9dac8] bg-gradient-to-br from-[#ecf8f2] via-[#f7fbf5] to-[#fff7e8] p-5 shadow-xs sm:p-7"
-        data-testid="card-nuxa-kids-entry"
-      >
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
+      {/* Selector de recursos por perfiles de usuario (6 categorías) */}
+      <AudienceSelector onOpenResource={onOpen} onSelectNeed={handleSelectNeed} />
+
+      {/* Featured educational units: NUXA KIDS + NUXA SECONDARY */}
+      <div className="mb-8 grid gap-4 lg:grid-cols-2">
+        <article
+          aria-labelledby="nuxa-kids-entry-title"
+          className="flex flex-col justify-between rounded-[1.5rem] border border-[#b9dac8] bg-gradient-to-br from-[#ecf8f2] via-[#f7fbf5] to-[#fff7e8] p-5 shadow-xs sm:p-6"
+          data-testid="card-nuxa-kids-entry"
+        >
+          <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8ec6aa] bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-[#175553]">
                 <GraduationCap size={14} aria-hidden="true" />
@@ -86,10 +90,10 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
                 {kt.readingModuleTitle}
               </span>
             </div>
-            <h2 id="nuxa-kids-entry-title" className="mt-3 text-2xl font-bold tracking-tight text-[#143d3c] sm:text-3xl">
+            <h2 id="nuxa-kids-entry-title" className="mt-3 text-2xl font-bold tracking-tight text-[#143d3c]">
               {kt.title}
             </h2>
-            <p className="mt-1 text-base font-semibold text-[#2b655e]">
+            <p className="mt-1 text-sm font-semibold text-[#2b655e]">
               {kt.subtitle}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#4b6763]">
@@ -107,7 +111,7 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
               </span>
             </div>
           </div>
-          <div className="flex flex-col gap-2 shrink-0">
+          <div className="mt-5">
             <button
               type="button"
               onClick={() => onOpen("nuxa-kids")}
@@ -117,17 +121,70 @@ export function ResourceCatalogue({ onOpen, onAssistance, streak }: { onOpen: (a
               {kt.enterCta}
               <ArrowRight size={17} aria-hidden="true" />
             </button>
+          </div>
+        </article>
+
+        <article
+          aria-labelledby="nuxa-secondary-entry-title"
+          className="flex flex-col justify-between rounded-[1.5rem] border border-[#b6d3d8] bg-gradient-to-br from-[#eaf4f6] via-[#f6faf9] to-[#f4f7ef] p-5 shadow-xs sm:p-6"
+          data-testid="card-nuxa-secondary-entry"
+        >
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8ab8c2] bg-white/90 px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-[#154856]">
+                <GraduationCap size={14} aria-hidden="true" />
+                {kidsLang === "en"
+                  ? "SECONDARY EDUCATION · AGES 12–16"
+                  : kidsLang === "fr"
+                  ? "ENSEIGNEMENT SECONDAIRE · 12–16 ANS"
+                  : "SECUNDARIA · 12 A 16 AÑOS (ESO)"}
+              </span>
+              <span className="rounded-full bg-[#e0eff2] px-2.5 py-0.5 text-[11px] font-semibold text-[#154856]">
+                {kidsLang === "en" ? "Free · No sign-up" : kidsLang === "fr" ? "Gratuit · Sans inscription" : "Gratuito · Sin registro"}
+              </span>
+            </div>
+            <h2 id="nuxa-secondary-entry-title" className="mt-3 text-2xl font-bold tracking-tight text-[#143d3c]">
+              NUXA SECONDARY
+            </h2>
+            <p className="mt-1 text-sm font-semibold text-[#1e5c6b]">
+              {kidsLang === "en"
+                ? "Understanding how teens learn, organize, and study."
+                : kidsLang === "fr"
+                ? "Comprendre comment les adolescents s'organisent et apprennent."
+                : "Acompañamiento educativo para adolescentes y familias."}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#4b6763]">
+              {kidsLang === "en"
+                ? "Weekly planner with step breakdown, 5 study & self-awareness blocks, and 5-minute weekly family check-in."
+                : kidsLang === "fr"
+                ? "Planificateur hebdomadaire en étapes, 5 blocs d'étude et de connaissance de soi, et suivi familial hebdomadaire."
+                : "Planificador semanal con división en pasos, 5 bloques de estudio y autoconocimiento, y seguimiento familiar semanal."}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-[#bdd9df] bg-white/90 px-2.5 py-1 text-[#154856]">
+                NUXA STUDENT
+              </span>
+              <span className="rounded-full border border-[#e7d4b3] bg-white/90 px-2.5 py-1 text-[#7b5211]">
+                NUXA FAMILY
+              </span>
+            </div>
+          </div>
+          <div className="mt-5">
             <Link
               href="/secondary"
               data-testid="link-nuxa-secondary-from-resources"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#8ec6aa] bg-white/90 px-5 py-2 text-xs font-bold text-[#143d3c] transition-colors hover:bg-[#e8f4ee]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#154856] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0f3641]"
             >
-              NUXA SECONDARY · ESO (12–16)
-              <ArrowRight size={14} aria-hidden="true" />
+              {kidsLang === "en"
+                ? "Open NUXA SECONDARY"
+                : kidsLang === "fr"
+                ? "Accéder à NUXA SECONDARY"
+                : "Entrar en NUXA SECONDARY"}
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
       <div className="nr-needs" aria-label="Filtrar recursos por necesidad">
         {needs.map(({ label, icon: Icon, note }) => (
           <button key={label} className={`nr-need ${need === label ? "is-selected" : ""}`} type="button" aria-pressed={need === label} onClick={() => setNeed(label)}>
